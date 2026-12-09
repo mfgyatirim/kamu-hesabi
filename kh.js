@@ -253,21 +253,34 @@ const pdfTextCanvas=(left,right,opts={})=>{
  if(opts.botRule){x.fillStyle='#d5dae1';x.fillRect(0,h-1,w,1)}
  return c.toDataURL('image/png');
 };
-const pdfSave=async btn=>{if(btn._busy)return;btn._busy=1;const t0=btn.textContent;btn.textContent='PDF hazırlanıyor…';
+const pdfSave=async btn=>{if(btn._busy)return;btn._busy=1;const t0=btn.textContent;
  const root=document.documentElement;const oldCS=root.style.colorScheme;const oldThm=root.dataset.theme;const oldY=window.scrollY;
- const keep=[],styleKeep=[];
+ const keep=[],styleKeep=[];let cancelled=false;
+
+ /* Önce sakin ilerleme penceresini aç — kullanıcı arka plandaki mizanpaj/tema geçişini hiç görmez */
+ const ov=document.createElement('div');ov.id='khPdfOverlay';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','PDF hazırlanıyor');
+ ov.innerHTML='<div class="kh-pdf-box"><div class="kh-pdf-spin"></div><h3>PDF Raporu Hazırlanıyor</h3><p>Grafikler ve tablolar A4 baskı düzenine uyarlanıyor…</p><div class="kh-pdf-track"><div class="kh-pdf-bar" id="khPdfBar"></div></div><div class="kh-pdf-meta"><span id="khPdfStep">Başlatılıyor…</span><span id="khPdfPct">%0</span></div><button type="button" class="kh-pdf-cancel" id="khPdfCancel">İptal</button></div>';
+ document.body.append(ov);
+ const setProg=(pct,txt)=>{const b=document.getElementById('khPdfBar'),s=document.getElementById('khPdfStep'),p=document.getElementById('khPdfPct');if(b)b.style.width=Math.max(4,Math.min(100,pct))+'%';if(s&&txt)s.textContent=txt;if(p)p.textContent='%'+Math.round(pct)};
+ ov.querySelector('#khPdfCancel').addEventListener('click',()=>{cancelled=true;setProg(100,'İptal ediliyor…')});
+ /* Overlay'in ekrana boyanmasını bekle */
+ await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+
  try{
+  setProg(6,'PDF bileşenleri yükleniyor…');
   await ldS('vendor/html2canvas.min.js');await ldS('vendor/jspdf.umd.min.js');
+  if(cancelled)return;
   if(document.fonts&&document.fonts.ready)await document.fonts.ready;
   root.dataset.theme='light';root.style.colorScheme='light';root.classList.add('pdf-export');
-  /* SVG ve layout'un yeni 920px A4 genişliğinde yeniden çizilmesini bekle */
-  await new Promise(r=>setTimeout(r,240));
+  window.scrollTo(0,0);
+  /* SVG ve layout'un 952px A4 genişliğinde yeniden çizilmesini bekle */
+  await new Promise(r=>setTimeout(r,220));
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  if(cancelled)return;
 
   const pr=document.createElement('i');pr.style.display='none';document.body.append(pr);
   const col=v=>{pr.style.color='';pr.style.color=v;return getComputedStyle(pr).color||'#333'};
   const rv=v=>v.replace(/var\((--[\w-]+)\)/g,(_,n)=>col(`var(${n})`));
-  /* Tüm SVG ve satır içi var(--...) stillerini gerçek RGB renklere çöz (html2canvas solukluk sorununu sıfırlar) */
   document.querySelectorAll('main svg, main svg *').forEach(e=>{
    for(const at of ['fill','stroke']){const v=e.getAttribute(at);if(v&&v.includes('var(')){keep.push([e,at,v]);e.setAttribute(at,rv(v))}}
    if(/^(text|tspan)$/.test(e.tagName)){
@@ -290,18 +303,16 @@ const pdfSave=async btn=>{if(btn._busy)return;btn._busy=1;const t0=btn.textConte
   const ttl=document.title.replace(/^Kamu Hesabı:\s*/,'');
   const ds=new Date().toLocaleDateString('tr-TR');
 
-  /* Sayfa 1 başlık şeridi */
   const coverUrl=pdfTextCanvas('KAMU HESABI'+(ttl&&ttl!=='Kamu Hesabı'?'  ·  '+ttl:''),ds,{bar:true,botRule:true,h:34,lf:'700 13px "Libre Caslon Text",Georgia,serif',lc:'#111317',rf:'500 10px Inter,sans-serif',rc:'#464d56'});
   const runHeadUrl=pdfTextCanvas('Kamu Hesabı'+(ttl&&ttl!=='Kamu Hesabı'?' · '+ttl:''),'',{botRule:true,h:20,lf:'600 9.5px Inter,sans-serif',lc:'#464d56'});
   const addRunningHeader=p=>{if(p===1){pdf.addImage(coverUrl,'PNG',M,7,CW,10.5)}else{pdf.addImage(runHeadUrl,'PNG',M,7,CW,6.2)}};
   let page=1,y=20;
   addRunningHeader(1);
 
-  const ignoreEl=el=>el.matches&&el.matches('.conv,.dls,#tip,.sub,.pdfb,.pdfpr,.pdfsep,.pdfrow,.ctbl,.seg-tabs,.hero-search-wrap,.topic-bar,.news-toggle,#khProg,.kh-unit-bar');
-  const cap=(el,bg)=>{const isW=el.classList&&el.classList.contains('wrap');return html2canvas(el,{scale:2,backgroundColor:bg,logging:false,useCORS:true,imageTimeout:0,x:isW?0:-16,width:isW?el.offsetWidth:el.offsetWidth+32,ignoreElements:ignoreEl})};
+  const ignoreEl=el=>el.matches&&el.matches('#khPdfOverlay,.conv,.dls,#tip,.sub,.pdfb,.pdfpr,.pdfsep,.pdfrow,.ctbl,.seg-tabs,.hero-search-wrap,.topic-bar,.news-toggle,#khProg,.kh-unit-bar,.kh-new-bar,#khNotifPop');
+  const cap=(el,bg)=>html2canvas(el,{scale:1.75,backgroundColor:bg,logging:false,useCORS:true,imageTimeout:0,scrollX:0,scrollY:0,ignoreElements:ignoreEl});
 
-  /* Bölümleri mantıklı atomik bloklara ayır: başlıklar yalnız kalmaz, grafik/tablo ortadan kesilmez */
-  const secs=[...document.querySelectorAll('main section.band:not(.rel)')].filter(x=>x.offsetHeight>0);
+  const secs=[...document.querySelectorAll('main section.band:not(.rel):not([data-no-pdf])')].filter(x=>x.offsetHeight>0);
   const units=[];
   for(const sec of secs){
    const bg=sec.classList.contains('alt')?'#f7f8fa':'#ffffff';
@@ -312,11 +323,9 @@ const pdfSave=async btn=>{if(btn._busy)return;btn._busy=1;const t0=btn.textConte
    let i=0;
    while(i<kids.length){
     const grp=[kids[i]];
-    /* Başlık veya kicker tek başına sayfa dibinde kalmasın — hemen altındaki içerikle grupla */
     while(/^H[1-4]$/.test(grp[grp.length-1].tagName)||grp[grp.length-1].classList.contains('section-kicker')||grp[grp.length-1].classList.contains('dek')||grp[grp.length-1].classList.contains('keys')){
      if(i+1<kids.length){i++;grp.push(kids[i])}else break;
     }
-    /* Kaynak notu varsa hemen üstündeki bloğa yapıştır */
     if(i+1<kids.length&&kids[i+1].matches('p.src,p.note')){i++;grp.push(kids[i])}
     units.push({els:grp,bg,secGap:i===kids.length-1});
     i++;
@@ -324,19 +333,18 @@ const pdfSave=async btn=>{if(btn._busy)return;btn._busy=1;const t0=btn.textConte
   }
 
   for(let idx=0;idx<units.length;idx++){
-   btn.textContent='PDF hazırlanıyor… '+Math.round((idx/units.length)*95)+'%';
+   if(cancelled)return;
+   setProg(10+(idx/Math.max(units.length,1))*82,`Bölüm ${idx+1} / ${units.length} hazırlanıyor…`);
+   await new Promise(r=>setTimeout(r,16));
    const u=units[idx];
    const canvases=[];
-   for(const el of u.els)canvases.push(await cap(el,u.bg));
-   /* Grup yüksekliğini hesapla — tüm bloklar aynı 920px ölçekte */
+   for(const el of u.els){if(cancelled)return;canvases.push(await cap(el,u.bg))}
    const items=canvases.map(cv=>{const k=CW/cv.width;return{cv,k,hmm:cv.height*k}});
    const totalH=items.reduce((a,it)=>a+it.hmm,0)+(items.length-1)*1.8;
 
-   /* Bölüm ayracı (ince çizgi) */
    if(idx>0&&y>TOP+2&&totalH<=PH-BOT-y){
     pdf.setDrawColor(213,218,225);pdf.setLineWidth(0.25);pdf.line(M,y-1.5,PW-M,y-1.5);y+=2;
    }
-   /* Tüm grup mevcut sayfaya sığmıyor ama temiz bir sayfaya sığıyorsa yeni sayfaya geç */
    if(totalH>PH-BOT-y&&totalH<=UH){pdf.addPage();page++;addRunningHeader(page);y=TOP}
 
    for(let j=0;j<items.length;j++){
@@ -350,7 +358,6 @@ const pdfSave=async btn=>{if(btn._busy)return;btn._busy=1;const t0=btn.textConte
      pdf.addImage(cv.toDataURL('image/png'),'PNG',M,y,CW,hmm,undefined,'FAST');
      y+=hmm+1.8;continue;
     }
-    /* Tek başına A4 sayfasından büyük nadir bloklar (ör. 81 il tablosu) için dilimle */
     let off=0;
     while(off<cv.height){
      let room=PH-BOT-y;if(room<35){pdf.addPage();page++;addRunningHeader(page);y=TOP;room=UH}
@@ -366,7 +373,8 @@ const pdfSave=async btn=>{if(btn._busy)return;btn._busy=1;const t0=btn.textConte
    if(u.secGap)y+=4.5;
   }
 
-  /* Tüm sayfalara Türkçe alt bilgi (Sayfa X / Toplam) bas */
+  if(cancelled)return;
+  setProg(96,'Sayfa numaraları ekleniyor…');
   const totalPages=pdf.getNumberOfPages();
   for(let p=1;p<=totalPages;p++){
    pdf.setPage(p);
@@ -374,9 +382,10 @@ const pdfSave=async btn=>{if(btn._busy)return;btn._busy=1;const t0=btn.textConte
    pdf.addImage(footUrl,'PNG',M,PH-10.5,CW,6);
   }
 
+  setProg(100,'İndirme başlatılıyor…');
   const fn='kamu-hesabi-'+(location.pathname.split('/').pop()||'index.html').replace('.html','')+'.pdf';
-  await khSave(fn,pdf.output('blob'));btn.textContent=t0;
- }catch(e){console.warn(e);btn.textContent='PDF oluşturulamadı, tekrar deneyin'}
+  await khSave(fn,pdf.output('blob'));
+ }catch(e){console.warn(e);btn.textContent='PDF oluşturulamadı, tekrar deneyin';setTimeout(()=>{btn.textContent=t0},3500)}
  finally{
   styleKeep.forEach(([e,s])=>e.setAttribute('style',s));
   keep.forEach(([e,at,v])=>v==null?e.removeAttribute(at):e.setAttribute(at,v));
@@ -384,6 +393,8 @@ const pdfSave=async btn=>{if(btn._busy)return;btn._busy=1;const t0=btn.textConte
   if(oldThm)root.dataset.theme=oldThm;else delete root.dataset.theme;
   root.style.colorScheme=oldCS;
   window.scrollTo(0,oldY);
+  ov.remove();
+  if(btn.textContent!=='PDF oluşturulamadı, tekrar deneyin')btn.textContent=t0;
   btn._busy=0;
  }
 };
