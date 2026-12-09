@@ -1,11 +1,11 @@
 {
-  "id": "2026-12-09-v2",
+  "id": "2026-12-09-v3",
   "tarih": "2026-12-09",
   "etiket": "Yeni Veri",
-  "baslik": "Kasım TÜFE (%30,08) ve 2026 İlk 10 Ay Kurum Gerçekleşmeleri Eklendi",
-  "ozet": "266 kurumun Ocak–Ekim 2026 harcama gerçekleşmeleri, Kasım 2026 enflasyonu ve Ekim borç stoku güncellendi.",
-  "link": "degisiklik.html",
-  "linkMetin": "Değişiklik günlüğü →",
+  "baslik": "Yeni: Aylık Bütçe Karnesi, Alım Gücü & Harçlar ve 2 İl Kıyaslama",
+  "ozet": "60 saniyede Aylık Bütçe Karnesi, 2002–2026 Asgari Ücret / IMEI / Pasaport harçları, 81 İl Karnesi ve paylaşılabilir senaryo linkleri eklendi.",
+  "link": "karne.html",
+  "linkMetin": "Bütçe Karnesine git →",
   "yaklasan": [
     {
       "tarih": "2026-12-10",

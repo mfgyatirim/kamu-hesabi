@@ -1,0 +1,69 @@
+name: Aylik Veri Guncellik Hatirlatici
+
+on:
+  schedule:
+    # Her ayin 3'unde (TUIK enflasyon) ve 15'inde (HMB butce) TSİ 11:00 (08:00 UTC)
+    - cron: '0 8 3,15 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  hatirlat:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu cek
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Guncellik kontrolunu calistir
+        id: check
+        run: |
+          node scripts/guncellik-kontrol.mjs --json > report.json
+          node scripts/guncellik-kontrol.mjs --markdown > report.md
+          cat report.md
+
+      - name: Yeni veri varsa GitHub Issue ac
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const report = JSON.parse(fs.readFileSync('report.json', 'utf8'));
+            const body = fs.readFileSync('report.md', 'utf8');
+            const dueCount = report.guncellemeGerekliSayisi || 0;
+            const soonCount = (report.gelecek7Gun || []).length;
+            if (dueCount === 0 && soonCount === 0 && context.eventName !== 'workflow_dispatch') {
+              core.info('Bugun bekleyen veya yaklasan veri yok; issue acilmadi.');
+              return;
+            }
+            const title = `Veri Güncelleme Hatırlatıcısı (${report.kontrolTarihi}): ${dueCount} güncel yayın, ${soonCount} yaklaşan`;
+            const { data: openIssues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 20
+            });
+            const existing = openIssues.find(i => i.title.startsWith(`Veri Güncelleme Hatırlatıcısı (${report.kontrolTarihi})`));
+            if (existing) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body
+              });
+              core.info(`Mevcut issue guncellendi: #${existing.number}`);
+            } else {
+              const { data: created } = await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body
+              });
+              core.info(`Yeni issue acildi: #${created.number}`);
+            }

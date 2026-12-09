@@ -29,6 +29,7 @@ const BILDIRIM_PATH = path.join(ROOT, "data", "bildirim.json");
 const args = process.argv.slice(2);
 const tarihArg = args.find((a) => a.startsWith("--tarih="));
 const asJson = args.includes("--json");
+const asMd = args.includes("--markdown");
 const syncBildirim = args.includes("--sync-bildirim");
 
 const TODAY = tarihArg ? tarihArg.slice(8) : new Date().toISOString().slice(0, 10);
@@ -121,6 +122,29 @@ const report = {
 
 if (asJson) {
   console.log(JSON.stringify(report, null, 2));
+  process.exit(0);
+}
+
+if (asMd) {
+  const lines = [`## Kamu Hesabı — Otomatik Veri Güncellik Hatırlatıcısı (${TODAY})`, ""];
+  if (guncellemeGerekli.length > 0) {
+    lines.push(`### Güncellenmesi Gereken Resmî Yayınlar (${guncellemeGerekli.length})`, "");
+    for (const r of guncellemeGerekli) {
+      lines.push(`- [ ] **${r.tarih}** · **${r.kurum}** — ${r.ad} (\`${r.sayfa}\`, son güncelleme: ${r.sayfaSonGuncelleme})`);
+    }
+    lines.push("");
+  } else {
+    lines.push("Bugün itibarıyla gecikmiş resmî veri güncellemesi bulunmuyor.", "");
+  }
+  if (gelecek7Gun.length > 0) {
+    lines.push(`### Önümüzdeki 7 Günde Açıklanacak Veriler (${gelecek7Gun.length})`, "");
+    for (const r of gelecek7Gun) {
+      lines.push(`- **${r.tarih}** · **${r.kurum}** — ${r.ad} (\`${r.sayfa}\`)`);
+    }
+    lines.push("");
+  }
+  lines.push(`---`, `_Bu hatırlatma GitHub Actions tarafından otomatik oluşturuldu. Yeni verileri işledikten sonra \`node scripts/build.mjs\` çalıştırıp \`main\` dalına gönderebilirsiniz._`);
+  console.log(lines.join("\n"));
   process.exit(0);
 }
 
