@@ -15,6 +15,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -82,7 +83,10 @@ if (fs.existsSync(BILDIRIM_PATH)) {
   }
 }
 
-// 2. Process all HTML pages: clean external fonts, inject SEO/OG/Twitter/Favicon
+// 2. Process all HTML pages: clean external fonts, inject SEO/OG/Twitter/Favicon + cache-busting hashes
+const cssHash = crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "site.css"))).digest("hex").slice(0, 8);
+const jsHash = crypto.createHash("sha256").update(fs.readFileSync(KH_PATH)).digest("hex").slice(0, 8);
+
 const htmlFiles = fs
   .readdirSync(ROOT)
   .filter((f) => f.endsWith(".html"))
@@ -152,6 +156,8 @@ for (const file of htmlFiles) {
   ].join("\n");
 
   html = html.replace(/(<title>[^<]+<\/title>)/i, `$1\n${seoBlock}`);
+  html = html.replace(/href="site\.css(?:\?v=[a-f0-9]+)?"/gi, `href="site.css?v=${cssHash}"`);
+  html = html.replace(/src="kh\.js(?:\?v=[a-f0-9]+)?"/gi, `src="kh.js?v=${jsHash}"`);
   fs.writeFileSync(fullPath, html, "utf8");
   processed++;
 
