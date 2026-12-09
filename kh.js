@@ -19,7 +19,7 @@ const obs=(s,d)=>{s._draw=d;if(s._ro)d();else{s._ro=new ResizeObserver(()=>s._dr
 const nice=m=>{const p=10**Math.floor(Math.log10(m)),f=m/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p};
 const lgF=(s,ser)=>s._hid&&s._hid.size?ser.filter(se=>!s._hid.has(se.n)):ser;
 const svgCols0=(id,cats,series0,o0)=>{const s=$(id);if(!s)return;if(s._hid&&series0.map(x=>x.n).join('|')!==(s._ser0||[]).map(x=>x.n).join('|'))s._hid.clear();s._ser0=series0;const draw=()=>{const series=lgF(s,series0);const o=s._hid&&s._hid.size?{...o0,top:undefined,topY:undefined}:o0;const W=s.clientWidth,H=s.clientHeight;if(!W)return;const narrow=W<520;const L=narrow?40:52,R=8,T=18,B=28;const iw=W-L-R,ih=H-T-B;const dmax=Math.max(...cats.map((c,i)=>o.stack?series.reduce((a,se)=>a+(se.v[i]||0),0):Math.max(...series.map(se=>se.v[i]||0))));const dm2=o.ref?Math.max(dmax,...[].concat(o.ref).map(r=>r.v*1.08)):dmax;const step=o.vmax?o.vmax/4:nice(dm2/4);const nt=o.vmax?4:Math.ceil(dm2*1.06/step);const vmax=step*nt;const y=v=>T+ih-v/vmax*ih;let g='';for(let k=0;k<=nt;k++){const v=step*k;g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(${k?'--rule':'--base'})"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${o.ax(v)}</text>`}const bw=iw/cats.length;const ns=o.stack?1:series.length;const bar=Math.min(24,(bw*0.72)/ns);cats.forEach((c,i)=>{const cx=L+bw*i+bw/2;let acc=0;series.forEach((se,j)=>{const v=se.v[i];if(v==null)return;const x=o.stack?cx-bar/2:cx-ns*bar/2+j*bar+1;const h=v/vmax*ih;const top=o.stack?y(acc+v):y(v);const hh=o.stack?h-(acc?2:0):h;if(hh<=0.5){acc+=v;return}const r=Math.min(4,bar/2,hh/2);const pat=(o.proj&&o.proj[i])?` fill-opacity=".45"`:'';const tipT=esc(`<b>${c}</b><br>${se.n}: ${o.f(v)}`+(o.tipx?o.tipx(i):''));g+=`<path d="M${x},${top+hh}V${top+r}q0,-${r} ${r},-${r}h${bar-2-2*r}q${r},0 ${r},${r}V${top+hh}Z" fill="${se.c}"${pat} data-tip="${tipT}"/>`;if(o.proj&&o.proj[i])g+=`<path d="M${x},${top+hh}V${top}h${bar-2}V${top+hh}Z" fill="url(#hatch${id})" pointer-events="none"/>`;acc+=v});if(o.sep){const sv=o.sep(i);if(sv!=null){const sy=y(sv);g+=`<line x1="${cx-bar/2-4}" x2="${cx+bar/2+2}" y1="${sy}" y2="${sy}" stroke="var(--ink)" stroke-width="2.5" pointer-events="none"/>`}}if(o.every?((cats.length-1-i)%(narrow?o.every*2:o.every)===0):(!narrow||i%2===0||i===cats.length-1))g+=`<text x="${cx}" y="${H-8}" text-anchor="middle">${narrow&&o.short?o.short(c):c}</text>`;if(o.top&&(i===cats.length-1||(!narrow&&o.topAll))){const tv=o.top(i);g+=`<text class="k" x="${cx}" y="${y(o.topY(i))-6}" text-anchor="middle">${tv}</text>`}});if(o.ref){[].concat(o.ref).forEach(rf=>{const ry=y(rf.v);g+=`<line x1="${L}" x2="${W-R}" y1="${ry}" y2="${ry}" stroke="${rf.c||'var(--red)'}" stroke-width="1.5"/><text class="k" x="${rf.x==='l'?L+4:W-R}" y="${ry-7}" text-anchor="${rf.x==='l'?'start':'end'}">${rf.t}</text>`})}s.innerHTML=`<defs><pattern id="hatch${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="5" fill="var(--bg)" fill-opacity=".7"/></pattern></defs>`+g};obs(s,draw)};
-const svgLines=(id,cats,series0,o)=>{csvReg(id,cats,series0);const s=$(id);if(!s)return;if(s._hid&&series0.map(x=>x.n).join('|')!==(s._ser0||[]).map(x=>x.n).join('|'))s._hid.clear();s._ser0=series0;const draw=()=>{const series=lgF(s,series0);const W=s.clientWidth,H=s.clientHeight;if(!W)return;const narrow=W<520;const L=narrow?36:44,R=narrow?44:56,T=18,B=28;const iw=W-L-R,ih=H-T-B;const vmax=o.max,vmin=o.min||0;const y=v=>T+ih-(v-vmin)/(vmax-vmin)*ih;const x=i=>L+iw*i/(cats.length-1);let g='';o.ticks.forEach((v,k)=>{g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(${k?'--rule':'--base'})"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${o.ax(v)}</text>`});cats.forEach((c,i)=>{if(o.labAt?o.labAt(i,narrow):o.every?((cats.length-1-i)%(narrow?o.every*2:o.every)===0):(!narrow||i%2===0||i===cats.length-1))g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${o.lab?o.lab(c):narrow&&o.short?o.short(c):c}</text>`});series.forEach(se=>{g+=`<path d="${se.v.map((v,i)=>(i?'L':'M')+x(i)+','+y(v)).join('')}" fill="none" stroke="${se.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;se.v.forEach((v,i)=>{const last=i===se.v.length-1;g+=`<circle cx="${x(i)}" cy="${y(v)}" r="${last?5:9}" fill="${last?se.c:'transparent'}" stroke="${last?'var(--bg)':'none'}" stroke-width="2" data-tip="${esc(`<b>${cats[i]}</b><br>${se.n}: ${o.f(v)}`)}"/>`});const lv=se.v[se.v.length-1];if(!o.noEnd)g+=`<text class="k" x="${x(se.v.length-1)+9}" y="${y(lv)+4}">${o.f(lv,1)}</text>`});if(o.note){const n=o.note;g+=`<text x="${x(n.i)}" y="${y(n.v)-14}" text-anchor="middle" class="k">${n.t}</text>`}s.innerHTML=g};obs(s,draw)};
+const svgLines=(id,cats,series0,o)=>{csvReg(id,cats,series0);const s=$(id);if(!s)return;if(s._hid&&series0.map(x=>x.n).join('|')!==(s._ser0||[]).map(x=>x.n).join('|'))s._hid.clear();s._ser0=series0;const draw=()=>{const series=lgF(s,series0);const W=s.clientWidth,H=s.clientHeight;if(!W)return;const narrow=W<520;const L=narrow?36:44,R=narrow?46:60,T=18,B=28;const iw=W-L-R,ih=H-T-B;const vmax=o.max,vmin=o.min||0;const y=v=>T+ih-(v-vmin)/(vmax-vmin)*ih;const x=i=>L+iw*i/(cats.length-1);let g='';o.ticks.forEach((v,k)=>{g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(${k?'--rule':'--base'})"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${o.ax(v)}</text>`});cats.forEach((c,i)=>{if(o.labAt?o.labAt(i,narrow):o.every?((cats.length-1-i)%(narrow?o.every*2:o.every)===0):(!narrow||i%2===0||i===cats.length-1))g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${o.lab?o.lab(c):narrow&&o.short?o.short(c):c}</text>`});const endLabs=[];series.forEach(se=>{let d='',started=false,lastI=-1;se.v.forEach((v,i)=>{if(v==null)return;d+=(started?'L':'M')+x(i)+','+y(v);started=true;lastI=i});g+=`<path d="${d}" fill="none" stroke="${se.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;se.v.forEach((v,i)=>{if(v==null)return;const last=i===lastI;g+=`<circle cx="${x(i)}" cy="${y(v)}" r="${last?5:9}" fill="${last?se.c:'transparent'}" stroke="${last?'var(--bg)':'none'}" stroke-width="2" data-tip="${esc(`<b>${cats[i]}</b><br>${se.n}: ${o.f(v)}`)}"/>`});if(!o.noEnd&&lastI>=0){const lv=se.v[lastI];endLabs.push({x0:x(lastI),y0:y(lv),y:y(lv),txt:o.f(lv,1),c:se.c})}});if(endLabs.length){endLabs.sort((a,b)=>a.y0-b.y0);const gap=15,topLim=T+6,botLim=T+ih-2;for(let pass=0;pass<6;pass++){for(let i=1;i<endLabs.length;i++){const diff=endLabs[i].y-endLabs[i-1].y;if(diff<gap){const push=(gap-diff)/2;endLabs[i-1].y-=push;endLabs[i].y+=push}}if(endLabs[0].y<topLim)endLabs[0].y=topLim;for(let i=1;i<endLabs.length;i++)if(endLabs[i].y<endLabs[i-1].y+gap)endLabs[i].y=endLabs[i-1].y+gap;if(endLabs[endLabs.length-1].y>botLim)endLabs[endLabs.length-1].y=botLim;for(let i=endLabs.length-2;i>=0;i--)if(endLabs[i].y>endLabs[i+1].y-gap)endLabs[i].y=endLabs[i+1].y-gap}endLabs.forEach(lb=>{if(Math.abs(lb.y-lb.y0)>3)g+=`<line x1="${lb.x0+4}" y1="${lb.y0}" x2="${lb.x0+9}" y2="${lb.y}" stroke="${lb.c}" stroke-width="1.2" opacity=".65" pointer-events="none"/>`;g+=`<text class="k" x="${lb.x0+10}" y="${lb.y+4}" style="fill:${lb.c}">${lb.txt}</text>`})}if(o.note){const n=o.note;g+=`<text x="${x(n.i)}" y="${y(n.v)-14}" text-anchor="middle" class="k">${n.t}</text>`}s.innerHTML=g};obs(s,draw)};
 
 const stackBar=(el,parts)=>{const t=parts.reduce((a,p)=>a+p[1],0);$(el).innerHTML=`<div class="sbar">${parts.map(p=>`<i style="flex:${p[1]};background:${p[2]}" data-tip="${esc(`<b>${p[0]}</b><br>%${nf(p[1]/t*100,1)}`)}"></i>`).join('')}</div><div class="keys">${parts.map(p=>`<span><i style="background:${p[2]}"></i>${esc(p[0])} %${nf(p[1]/t*100,1)}</span>`).join('')}</div>`};
 const dumb=(el,data,o)=>{const mn=o.min||0;const max=(o.max||Math.max(...data.flatMap(r=>[r[1],r[2]])))-mn;const P=v=>(v-mn)/max*100;$(el).innerHTML=data.map(r=>`<div class="drow" data-tip="${esc(`<b>${r[0]}</b><br>${o.a}: ${o.f(r[1])}<br>${o.b}: ${o.f(r[2])}${r[3]!=null?`<br>${o.c}: ${o.f(r[3])}`:''}`)}"><span>${esc(r[0])}</span><span class="dtrack"><i class="dl" style="left:${P(Math.min(r[1],r[2]))}%;width:${Math.abs(r[2]-r[1])/max*100}%"></i>${r[3]!=null?`<i class="dc" style="left:${P(r[3])}%"></i>`:''}<i class="da" style="left:${P(r[1])}%"></i><i class="db" style="left:${P(r[2])}%"></i></span><span class="n">${o.f(o.big==="b"?r[2]:r[1])}<small>${o.big==="b"?o.a+": "+o.f(r[1]):o.b+": "+o.f(r[2])}</small></span></div>`).join('')};
@@ -177,7 +177,8 @@ const pngSave=(s,fig)=>{const pr=document.createElement('i');pr.style.display='n
    else{if(!e.getAttribute('fill')&&c.fill)e.setAttribute('fill',c.fill);if(!e.getAttribute('stroke')&&c.stroke&&c.stroke!=='none')e.setAttribute('stroke',c.stroke)}}});
  cl.querySelectorAll('pattern *').forEach(e=>{for(const at of ['fill','stroke'])if(e.getAttribute(at))e.setAttribute(at,rv(e.getAttribute(at)))});
  const xml=new XMLSerializer().serializeToString(cl);const img=new Image();const url='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
- const cvd=fig.previousElementSibling;const cvm=cvd&&cvd.classList.contains('conv')?cvd.querySelector('button[aria-pressed=true]')?.dataset.m:null;const t=csvHead(fig)+(cvm&&cvm!=='cari'?' — '+CVN[cvm]:'');let kq=fig.previousElementSibling;while(kq&&!kq.classList.contains('keys')&&!/^H[234]$/.test(kq.tagName))kq=kq.previousElementSibling;const leg=kq&&kq.classList.contains('keys')?[...kq.querySelectorAll('span')].map(sp=>[sp.textContent.trim(),getComputedStyle(sp.querySelector('i')||sp).backgroundColor]):[];
+ const plainTxt=el=>[...el.childNodes].filter(n=>!(n.classList&&n.classList.contains('kh-ibtn'))).map(n=>n.textContent).join('').trim();
+ const cvd=fig.previousElementSibling;const cvm=cvd&&cvd.classList.contains('conv')?cvd.querySelector('button[aria-pressed=true]')?.dataset.m:null;const t=csvHead(fig)+(cvm&&cvm!=='cari'?' — '+CVN[cvm]:'');let kq=fig.previousElementSibling;while(kq&&!kq.classList.contains('keys')&&!/^H[234]$/.test(kq.tagName))kq=kq.previousElementSibling;const leg=kq&&kq.classList.contains('keys')?[...kq.querySelectorAll('span')].map(sp=>[plainTxt(sp),getComputedStyle(sp.querySelector('i')||sp).backgroundColor]):[];
  img.onload=()=>{const k=2,P=24,fs=20,ink=cs.getPropertyValue('--ink').trim()||'#111',mute=cs.getPropertyValue('--mute').trim()||'#666',bg=cs.getPropertyValue('--bg').trim()||'#fff';
   const c=document.createElement('canvas');const x=c.getContext('2d');x.font=`700 ${fs}px Inter, Helvetica, Arial, sans-serif`;
   const words=t.split(' '),lines=[];let cur='';const maxW=W;words.forEach(w=>{const tt=cur?cur+' '+w:w;if(x.measureText(tt).width>maxW&&cur){lines.push(cur);cur=w}else cur=tt});if(cur)lines.push(cur);
@@ -190,7 +191,7 @@ const pngSave=(s,fig)=>{const pr=document.createElement('i');pr.style.display='n
   c.toBlob(b=>{khSave((t.toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g,q=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u',â:'a',î:'i',û:'u'})[q]).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'grafik')+'.png',b)},'image/png')};
  img.onerror=()=>{pr.remove();alert('Resim oluşturulamadı.')};img.src=url};
 /* tablo CSV */
-const csvHead=el=>{let h=null,e=el;while(e&&!h&&e.tagName!=='SECTION'){let q=e.previousElementSibling;while(q&&!h){if(/^H[34]$/.test(q.tagName))h=q;else if(q.querySelector&&q.querySelector('.fig,table'))break;q=q.previousElementSibling}e=e.parentElement}if(!h)h=el.closest('section')?.querySelector('h2');return(h?h.textContent:'tablo').trim()};
+const csvHead=el=>{let h=null,e=el;while(e&&!h&&e.tagName!=='SECTION'){let q=e.previousElementSibling;while(q&&!h){if(/^H[34]$/.test(q.tagName))h=q;else if(q.querySelector&&q.querySelector('.fig,table'))break;q=q.previousElementSibling}e=e.parentElement}if(!h)h=el.closest('section')?.querySelector('h2');return h?[...h.childNodes].filter(n=>!(n.classList&&n.classList.contains('kh-ibtn'))).map(n=>n.textContent).join('').trim():'tablo'};
 const csvSave=(t,lines)=>{const b=new Blob(['﻿'+lines.join('\n')],{type:'text/csv;charset=utf-8'});khSave((t.toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g,c=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u',â:'a',î:'i',û:'u'})[c]).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'tablo')+'.csv',b)};
 const csvCell=x=>{x=x.replace(/\s+/g,' ').trim();const m=x.replace(/[−–]/g,'-').match(/^([+-]?)%?\s?([+-]?[\d.]+(?:,\d+)?)\s?%?$/);if(m&&/\d/.test(m[2])&&!/^\d{4}$/.test(m[2])&&!/\.\d{1,2}$/.test(m[2])){const v=m[2].replace(/\./g,'').replace(',','.').replace(/^\+/,'');return (m[1]==='-'&&!v.startsWith('-')?'-':'')+v}return csvQ(x)};
 const tblInit=()=>{if(document.getElementById('csvBtn'))return;document.querySelectorAll('main table').forEach(tb=>{if(tb._csvA||tb.closest('.fig'))return;const w=tb.closest('.tw')||tb;
@@ -323,7 +324,7 @@ const pdfSave=async btn=>{if(btn._busy)return;btn._busy=1;const t0=btn.textConte
   let page=1,y=20;
   addRunningHeader(1);
 
-  const ignoreEl=el=>el.matches&&el.matches('#khPdfOverlay,#khTop,.shareb,.conv,.dls,#tip,.sub,.pdfb,.pdfpr,.pdfsep,.pdfrow,.ctbl,.seg-tabs,.hero-search-wrap,.topic-bar,.news-toggle,#khProg,.kh-unit-bar,.kh-new-bar,#khNotifPop');
+  const ignoreEl=el=>el.matches&&el.matches('#khPdfOverlay,#khTop,#khInfoPop,.kh-ibtn,.shareb,.conv,.dls,#tip,.sub,.pdfb,.pdfpr,.pdfsep,.pdfrow,.ctbl,.seg-tabs,.hero-search-wrap,.topic-bar,.news-toggle,#khProg,.kh-unit-bar,.kh-new-bar,#khNotifPop');
   const cap=(el,bg)=>html2canvas(el,{scale:1.75,backgroundColor:bg,logging:false,useCORS:true,imageTimeout:0,scrollX:0,scrollY:0,ignoreElements:ignoreEl});
 
   const secs=[...document.querySelectorAll('main section.band:not(.rel):not([data-no-pdf])')].filter(x=>x.offsetHeight>0);
@@ -576,9 +577,144 @@ document.querySelectorAll('.mainnav details').forEach(d=>d.addEventListener('tog
     addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd,{passive:true});upd();
   };
 
+  /* Grafik ve kavram bilgi kutucukları (i): tıklanınca sade Türkçe tanım */
+  const KH_INFO=[
+    [/ilans[ıi]z pazarl[ıi]k|21\/b/i,'İlansız pazarlık (21/b)','4734 sayılı Kamu İhale Kanunu\'nun 21/b maddesi uyarınca; doğal afet, salgın, can-mal kaybı tehlikesi, savunma/güvenlik veya öngörülemeyen acil durumlarda ilan yapılmadan, idarenin seçtiği en az üç firmanın davet edilmesiyle yapılan ihale usulüdür.'],
+    [/tüm pazarl[ıi]k|pazarl[ıi]k usul/i,'Pazarlık usulü (4734 md. 21)','Açık ihalede teklif çıkmaması (21/a), acil ve öngörülemeyen durumlar (21/b), savunma-güvenlik (21/c), Ar-Ge (21/d), özgün/karmaşık teknik işler (21/e) ve eşik altı alımlar (21/f) gibi özel hallerde uygulanan istisnai ihale yöntemidir.'],
+    [/doğrudan temin/i,'Doğrudan temin','Belirli parasal sınırın altındaki veya tek kaynaktan karşılanabilen alımlarda ihale komisyonu kurulmadan ve ilan yapılmadan doğrudan piyasa araştırmasıyla gerçekleştirilen alım yöntemidir.'],
+    [/istisna al[ıi]m/i,'İstisna alımlar','4734 sayılı Kamu İhale Kanunu\'nun 3. maddesi veya özel kanunlarla standart ihale kurallarının dışına çıkarılan (KİT, enerji, savunma, TOKİ vb.) kamu alımlarıdır.'],
+    [/aç[ıi]k ihale/i,'Açık ihale','Önceden ilan edilerek yeterlilik şartlarını taşıyan bütün isteklilerin teklif verebildiği, rekabetin en yüksek olduğu temel kamu ihalesi usulüdür.'],
+    [/cari transfer/i,'Cari transferler','Devletin mal veya hizmet karşılığı olmadan yaptığı karşılıksız ödemelerdir: SGK açık finansmanı, sosyal yardımlar, belediyelere vergi payları, tarım destekleri ve KİT görevlendirme bedelleri bu kalemdedir.'],
+    [/sermaye gider/i,'Sermaye giderleri','Yol, hastane, okul, baraj, bina, makine-teçhizat ve yazılım gibi kalıcı kamu yatırımlarına yapılan doğrudan bütçe harcamalarıdır.'],
+    [/sermaye transfer/i,'Sermaye transferleri','Devletin yatırım veya sermaye birikimi amacıyla belediyelere, KİT\'lere, TOKİ\'ye veya afet konutu projelerine aktardığı karşılıksız sermaye ödemeleridir.'],
+    [/mal ve hizmet al[ıi]m/i,'Mal ve hizmet alımı','Kamu kurumlarının elektrik, doğalgaz, kira, yakıt, ilaç, kırtasiye, temizlik, güvenlik, bakım-onarım ve danışmanlık gibi günlük işletme harcamalarıdır.'],
+    [/sgk devlet primi|sosyal güvenlik devlet primi/i,'SGK devlet primi','Devletin kendi çalıştırdığı memur ve işçiler için işveren sıfatıyla Sosyal Güvenlik Kurumu\'na ödediği sigorta ve sağlık primleridir.'],
+    [/borç verme/i,'Borç verme','Bütçeden KİT\'lere (sermaye artırımı dahil), belediyelere veya öğrencilere (KYK kredileri) geri ödenmek üzere aktarılan kaynaklardır.'],
+    [/yedek ödenek/i,'Yedek ödenek','Yıl içinde ortaya çıkabilecek ek personel, yatırım veya afet ihtiyaçlarını karşılamak için Strateji ve Bütçe Başkanlığı bütçesinde tutulan ve yıl içinde kurumlara dağıtılan ödenektir.'],
+    [/tamamlay[ıi]c[ıi] ödenek/i,'Tamamlayıcı ödenek','Yıl içinde bütçe ödeneğini aşan harcamaların, sonradan Kesin Hesap Kanunu ile TBMM onayına sunularak yasal hale getirilmesidir.'],
+    [/gizli hizmet/i,'Gizli hizmet gideri','Devletin istihbarat, ulusal güvenlik ve dış politika kapsamındaki harcamaları için ayrılan, kurum ve harcama detayı yayımlanmayan (örtülü ödenek dahil) kalemdir.'],
+    [/faiz d[ıi]ş[ıi] denge/i,'Faiz dışı denge','Bütçe gelirlerinden faiz hariç giderler çıkarıldığında kalan tutardır. Artı olması, devletin borç faizleri dışında kendi gelirleriyle giderlerini karşılayabildiğini gösterir.'],
+    [/dolays[ıi]z/i,'Dolaysız vergiler','Gelir, kâr ve servet üzerinden doğrudan kişi veya şirketlerden alınan vergilerdir: Gelir vergisi, kurumlar vergisi, motorlu taşıtlar vergisi (MTV) ve veraset vergisi.'],
+    [/dolayl[ıi]/i,'Dolaylı vergiler','Mal ve hizmetlerin fiyatına eklenerek tüketim sırasında toplanan vergilerdir: KDV, ÖTV, BSMV, damga vergisi, harçlar ve gümrük vergileri. Gelire bakılmaksızın herkes aynı oranda öder.'],
+    [/gelir vergisi/i,'Gelir vergisi','Gerçek kişilerin ücret, ticari kazanç, kira ve menkul sermaye gelirleri üzerinden alınan vergidir. Türkiye\'de büyük bölümü maaşlardan kaynağında (stopajla) kesilir.'],
+    [/kurumlar vergisi/i,'Kurumlar vergisi','Anonim, limited ve benzeri sermaye şirketlerinin yıllık safi kazançları üzerinden ödediği vergidir (genel oran %25; banka ve finans kurumlarında %30).'],
+    [/ithalde kdv/i,'İthalde KDV','Yurt dışından Türkiye\'ye getirilen mallardan gümrük aşamasında tahsil edilen katma değer vergisidir.'],
+    [/yurt içi kdv|dahilde kdv/i,'Yurt içi KDV','Türkiye içinde yapılan mal teslimleri ve hizmet satışlarından tahsil edilen katma değer vergisidir (iadeler düşülmüş net tutar).'],
+    [/\bkdv\b/i,'Katma Değer Vergisi (KDV)','Mal ve hizmetlerin üretimden tüketime her aşamasında eklenen, nihai yükü tüketici üzerinde kalan dolaylı vergidir (genel oran %20; indirimli oranlar %1 ve %10).'],
+    [/\bötv\b/i,'Özel Tüketim Vergisi (ÖTV)','Akaryakıt, motorlu taşıtlar, tütün, alkollü içecekler ve dayanıklı tüketim malları gibi belirli ürünlerden maktu veya oransal olarak alınan dolaylı vergidir.'],
+    [/\bbsmv\b/i,'Banka ve Sigorta Muameleleri Vergisi (BSMV)','Banka kredilerinin faizleri, döviz/finans işlemleri ve sigorta poliçeleri üzerinden alınan dolaylı işlem vergisidir.'],
+    [/vergi takozu/i,'Vergi takozu','Bir çalışanın işverene toplam maliyeti içinde gelir vergisi ile işçi ve işveren SGK primlerinin toplam payını gösteren OECD karşılaştırma ölçütüdür.'],
+    [/vergi harcamas[ıi]/i,'Vergi harcaması','Devletin belirli sektörleri, yatırımları veya grupları desteklemek amacıyla muafiyet, istisna ve indirim yoluyla almaktan vazgeçtiği vergi tutarıdır.'],
+    [/eşel mobil/i,'Eşel mobil sistemi','Uluslararası petrol fiyatı veya kur arttığında pompa fiyatının yükselmesini sınırlamak için akaryakıttaki ÖTV tutarının geçici olarak düşürülmesi uygulamasıdır.'],
+    [/\bkkdf\b/i,'Kaynak Kullanımını Destekleme Fonu (KKDF)','Tüketici kredilerinin faizinden (%15) ve vadeli ithalattan kesilen, doğrudan genel bütçeye gelir yazılan vergi benzeri kesintidir.'],
+    [/ab tan[ıi]ml[ıi] borç/i,'AB tanımlı genel yönetim borcu','Yalnızca merkezi yönetimi değil, belediyeleri, SGK\'yı ve bütçe dışı fonları da kapsayan; ülkeler arası kıyaslamada kullanılan konsolide brüt kamu borcu ölçütüdür.'],
+    [/çevirme oran[ıi]/i,'Borç çevirme oranı','Hazine\'nin vadesi gelen anapara borcuna karşılık piyasadan yeniden ne kadar borçlandığını gösterir. %100\'ün üzeri net yeni borçlanmaya işaret eder.'],
+    [/\bkkm\b|kur korumal[ıi]/i,'Kur Korumalı Mevduat (KKM)','TL mevduat getirisinin döviz kuru artışının altında kalması halinde aradaki farkın Hazine veya Merkez Bankası tarafından ödendiği mevduat uygulamasıdır.'],
+    [/swap hariç|net rezerv/i,'Swap hariç net rezerv','Merkez Bankası\'nın net döviz ve altın rezervlerinden, yerli/yabancı bankalarla yapılan ödünç döviz takası (swap) yükümlülükleri düşüldükten sonra kalan kendi rezervidir.'],
+    [/brüt rezerv/i,'Brüt uluslararası rezervler','Merkez Bankası\'nın kasasındaki toplam döviz ve altın varlıklarıdır; bankaların zorunlu karşılıklarını ve swap emanetlerini de içerir.'],
+    [/\bcds\b|risk primi/i,'5 yıllık CDS (Risk primi)','Bir ülkenin dış borcunu ödeyememe riskine karşı yatırımcıların ödediği yıllık sigorta maliyetidir (baz puan cinsinden; 100 baz puan = %1).'],
+    [/eurobond/i,'Eurobond','Hazine\'nin uluslararası piyasalarda dolar veya avro cinsinden ihraç ettiği uzun vadeli dış borçlanma tahvilleridir.'],
+    [/\bköi\b|kamu-özel işbirliği/i,'Kamu-Özel İşbirliği (KÖİ)','Köprü, otoyol, havalimanı ve şehir hastanesi gibi büyük projelerin özel şirketlerce yapılıp işletildiği; devletin kira, hizmet bedeli veya trafik/yolcu garantisi verdiği modeldir.'],
+    [/borç üstlenim/i,'Hazine borç üstlenim taahhüdü','KÖİ projelerinde sözleşmenin erken feshedilmesi durumunda özel şirketin dış kredisini Hazine\'nin üstlenmeyi taahhüt ettiği koşullu yükümlülüktür.'],
+    [/\bkit\b|kamu işletme/i,'Kamu İktisadi Teşebbüsü (KİT)','BOTAŞ, EÜAŞ, TCDD, TMO, ÇAYKUR ve Eti Maden gibi sermayesi devlete ait ticari kamu kuruluşlarıdır.'],
+    [/görevlendirme bedeli|görev zarar/i,'Görevlendirme bedeli','BOTAŞ, EÜAŞ veya TMO gibi KİT\'ler devlet politikası gereği maliyetinin altında satış yaptığında (ör. sübvansiyonlu elektrik/gaz) oluşan farkın bütçeden karşılanmasıdır.'],
+    [/döner sermaye/i,'Döner sermaye','Devlet hastaneleri, üniversiteler ve bazı kamu kurumlarının sundukları hizmetlerden elde ettikleri geliri kendi bütçeleri içinde harcadıkları bütçe dışı işletmelerdir.'],
+    [/bütçe d[ıi]ş[ıi] kurum/i,'Bütçe dışı kurumlar','Merkezi yönetim bütçe kanununun dışında kendi gelirleriyle harcama yapan döner sermayeler, fonlar (SSDF, SYDTF, İşsizlik Fonu) ve benzeri kamu birimleridir.'],
+    [/\bssdf\b|savunma sanayii destekleme/i,'Savunma Sanayii Destekleme Fonu (SSDF)','Gelir ve kurumlar vergisi payları ile bedelli askerlik gibi gelirlerle beslenen, savunma sanayii projelerini finanse eden bütçe dışı fondur.'],
+    [/\bsydtf\b|sosyal yard[ıi]mlaşma/i,'Sosyal Yardımlaşma ve Dayanışmayı Teşvik Fonu (SYDTF)','Vergi payları ve çeşitli kesintilerle finanse edilen, vakıflar aracılığıyla hanelere sosyal yardım dağıtan bütçe dışı fondur.'],
+    [/\bkgf\b|kefalet/i,'Hazine Destekli Kefalet Sistemi (KGF / İGE)','Teminat eksiği olan işletmelere bankalardan kredi açılabilmesi için Hazine desteğiyle kefalet sağlanan sistemdir; ödenmeyen krediler tazmin edilir.'],
+    [/4\/a|ssk/i,'4/a (SSK)','Özel sektörde veya kamuda hizmet akdiyle ücretli olarak çalışan işçilerin bağlı olduğu sosyal güvenlik statüsüdür.'],
+    [/4\/b|bağ-kur/i,'4/b (Bağ-Kur)','Esnaf, serbest meslek sahipleri, şirket ortakları ve tarımda kendi hesabına çalışanların bağlı olduğu sosyal güvenlik statüsüdür.'],
+    [/4\/c|emekli sand[ıi]ğ[ıi]/i,'4/c (Emekli Sandığı)','Kamu kurumlarında kadrolu devlet memuru olarak çalışanların bağlı olduğu sosyal güvenlik statüsüdür.'],
+    [/aktif sigortal[ıi]|prim ödeyen/i,'Aktif sigortalı','Hâlen çalışarak SGK\'ya düzenli prim ödeyen sigortalı sayısıdır. Aktif/pasif oranı emeklilik sisteminin finansal dengesini gösterir.'],
+    [/at[ıi]l işgücü/i,'Atıl işgücü oranı','Dar tanımlı işsizlere ek olarak zamana bağlı eksik istihdam edilenleri ve iş aramayı bırakmış ama çalışmaya hazır potansiyel işgücünü kapsayan geniş işsizlik ölçütüdür.'],
+    [/kay[ıi]t d[ıi]ş[ıi]/i,'Kayıt dışı istihdam','Çalıştığı işten dolayı herhangi bir sosyal güvenlik kuruluşuna (SGK) kayıtlı olmayan çalışanların toplam istihdam içindeki payıdır.'],
+    [/\bgss\b|genel sağlık/i,'Genel Sağlık Sigortası (GSS)','Tüm vatandaşların sağlık hizmetlerinden yararlanmasını sağlayan kamu sigortasıdır; geliri düşük hanelerin primini devlet öder.'],
+    [/\bşartl[ıi] görüş/i,'Sayıştay şartlı görüşü','Denetlenen kamu idaresinin mali tablolarında belirli kalemlerde önemli hata veya eksiklik tespit edildiği, bu istisnalar dışında tabloların doğru olduğu anlamına gelir.'],
+    [/olumlu görüş/i,'Sayıştay olumlu görüşü','Denetlenen kamu idaresinin mali tablolarının tüm önemli yönleriyle doğru ve güvenilir bilgi sunduğu anlamına gelir.'],
+    [/istinaf/i,'İstinaf (Bölge Adliye Mahkemeleri)','İlk derece mahkemelerinin kararlarının hem hukuka hem vakıalara göre yeniden incelendiği ara üst yargı aşamasıdır.'],
+    [/öncü dava/i,'AİHM öncü davası','Benzer ihlallerin kaynağı olan yapısal bir hukuki veya idari soruna işaret eden, çözümü için mevzuat ya da uygulama değişikliği gerektiren AİHM kararıdır.'],
+    [/alan bazl[ıi]/i,'Alan bazlı tarım desteği','Çiftçilere ektikleri dekar başına ödenen mazot, gübre, toprak analizi, fındık ve sertifikalı tohum gibi desteklerdir.'],
+    [/fark ödemesi/i,'Fark ödemesi (prim desteği)','Üreticiyi desteklemek amacıyla hububat, pamuk, ayçiçeği ve zeytinyağı gibi stratejik ürünlerde üretilen kilogram başına ödenen doğrudan primdir.'],
+    [/\bpse\b|üretici destek tahmini/i,'OECD Üretici Destek Tahmini (PSE)','Bütçeden ödenen tarım desteklerine ek olarak gümrük vergileri ve piyasa düzenlemeleriyle çiftçiye sağlanan fiyat desteğini birlikte ölçen uluslararası göstergedir.'],
+    [/son kaynak/i,'Son kaynak tedarik tarifesi','Yıllık elektrik tüketimi EPDK\'nın belirlediği sınırı aşan (2027\'de konutlarda 3.000 kWh) abonelerin sübvansiyonsuz piyasa maliyetinden elektrik ödediği tarifedir.'],
+    [/d[ıi]şa bağ[ıi]ml[ıi]l[ıi]k/i,'Enerjide dışa bağımlılık','Bir ülkenin tükettiği toplam enerjinin (doğalgaz, petrol, kömür) ne kadarının ithalatla karşılandığını gösteren orandır.'],
+    [/cari denge|cari aç[ıi]k/i,'Cari işlemler dengesi','Mal dış ticareti, turizm/hizmet gelirleri ve faiz/kâr transferleri dahil ülkenin dış dünyayla tüm gelir-gider farkıdır.'],
+    [/net yutak/i,'Arazi kullanımı ve orman yutağı (LULUCF)','Ormanların ve toprak örtüsünün atmosferden emerek tuttuğu net sera gazı miktarıdır; toplam salımdan düşüldüğünde net salım bulunur.'],
+    [/\bgsyh\b|milli gelir/i,'Gayrisafi Yurt İçi Hasıla (GSYH)','Bir ülkenin sınırları içinde bir yılda üretilen tüm mal ve hizmetlerin toplam parasal değeridir; kamu borcu ve harcamasının ekonomi büyüklüğüne oranında temel ölçüttür.'],
+    [/\btüfe\b/i,'Tüketici Fiyat Endeksi (TÜFE)','Hanehalklarının tükettiği mal ve hizmet sepetindeki ortalama fiyat değişimini (tüketici enflasyonunu) ölçen TÜİK endeksidir.'],
+    [/\bdask\b/i,'Doğal Afet Sigortaları Kurumu (DASK)','Konutlar için zorunlu deprem sigortasını yürüten ve hasar tazminatı ödeyen kamu tüzel kişiliğidir.'],
+    [/gerçekleşme/i,'Bütçe gerçekleşmesi','Yıl başında planlanan ödenek veya tahminden farklı olarak, devletin ilgili dönemde fiilen harcadığı veya tahsil ettiği kesin tutardır.'],
+    [/bütçe ödeneği|başlang[ıi]ç ödeneği|bütçe hedefi/i,'Başlangıç ödeneği / Bütçe hedefi','TBMM\'de kabul edilen Bütçe Kanunu ile yıl başında harcama yetkisi verilen (veya tahsil edilmesi hedeflenen) tutardır.'],
+    [/bütçe teklifi|2027 teklif/i,'Bütçe teklifi','Cumhurbaşkanlığı tarafından Ekim ayında TBMM\'ye sunulan ve henüz kanunlaşma/görüşme sürecindeki gelecek yıl bütçe tasarısıdır.'],
+    [/\btvf\b|varl[ıi]k fonu/i,'Türkiye Varlık Fonu (TVF)','Ziraat, Halkbank, VakıfBank, THY, BOTAŞ, TPAO, Türk Telekom ve Turkcell gibi stratejik kamu varlıklarını tek çatı altında yöneten kamu fonudur.']
+  ];
+  const findInfo=txt=>{
+    const hits=[],used=new Set();
+    for(const [re,t,d] of KH_INFO){if(re.test(txt)&&!used.has(t)){used.add(t);hits.push([t,d]);if(hits.length>=3)break}}
+    return hits;
+  };
+  const infoInit=()=>{
+    const root=document.querySelector('main');if(!root||root._khInfo)return;root._khInfo=1;
+    const pop=document.createElement('div');pop.id='khInfoPop';pop.className='kh-ipop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Kavram açıklaması');pop.hidden=true;
+    document.body.append(pop);
+    let cur=null;
+    const close=()=>{if(cur){cur.setAttribute('aria-expanded','false');cur=null}pop.hidden=true};
+    const openPop=(btn,items)=>{
+      if(cur===btn){close();return}
+      close();cur=btn;btn.setAttribute('aria-expanded','true');
+      pop.innerHTML=items.map(([t,d])=>`<div class="kh-ii"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('')+`<div class="kh-if"><a href="yontem.html#sozluk">Yöntem ve sözlük →</a><button type="button" class="kh-ix" aria-label="Kapat">Kapat</button></div>`;
+      pop.querySelector('.kh-ix').addEventListener('click',close);
+      pop.hidden=false;
+      const r=btn.getBoundingClientRect();
+      const pw=Math.min(340,innerWidth-16);
+      pop.style.width=pw+'px';
+      let x=r.left+scrollX-12;
+      if(x+pw>scrollX+innerWidth-8)x=scrollX+innerWidth-8-pw;
+      if(x<scrollX+8)x=scrollX+8;
+      let y=r.bottom+scrollY+6;
+      pop.style.left=x+'px';pop.style.top=y+'px';
+    };
+    const mkBtn=(items,label)=>{
+      const b=document.createElement('button');b.type='button';b.className='kh-ibtn';
+      b.textContent='i';b.title=label+' nedir?';
+      b.setAttribute('aria-label',label+' hakkında bilgi');b.setAttribute('aria-expanded','false');b.setAttribute('aria-haspopup','dialog');
+      b.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();openPop(b,items)});
+      b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.stopPropagation();e.preventDefault();openPop(b,items)}});
+      return b;
+    };
+    /* 1. Grafik renk açıklamalarındaki (.keys > span) kavramların yanına (i) ekle */
+    root.querySelectorAll('.keys > span').forEach(sp=>{
+      if(sp.querySelector('.kh-ibtn'))return;
+      const txt=sp.textContent.trim();
+      if(!txt||txt.length<3||/^(T:|20\d\d|\*)/.test(txt))return;
+      const hits=findInfo(txt);
+      if(hits.length)sp.append(mkBtn([hits[0]],hits[0][0]));
+    });
+    /* 2. Grafik / tablo başlıklarında (h3) geçen kavramlar için başlık yanına (i) ekle (lejantta zaten yoksa) */
+    root.querySelectorAll('main h3').forEach(h3=>{
+      if(h3.querySelector('.kh-ibtn'))return;
+      let next=h3.nextElementSibling,hasVisual=false,legTxt='';
+      for(let step=0;step<4&&next;step++){
+        if(next.classList.contains('keys'))legTxt+=' '+next.textContent;
+        if(next.matches('.fig,.rows,.tw,.sbar,[id^="sb"],[id^="r"],[id^="ch"]')){hasVisual=true;break}
+        if(/^H[23]$/.test(next.tagName))break;
+        next=next.nextElementSibling;
+      }
+      if(!hasVisual)return;
+      const legTitles=new Set(findInfo(legTxt).map(x=>x[0]));
+      const hits=findInfo(h3.textContent).filter(x=>!legTitles.has(x[0]));
+      if(hits.length)h3.append(mkBtn(hits,hits[0][0]));
+    });
+    document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!e.target.closest('.kh-ibtn'))close()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){const b=cur;close();if(b)b.focus()}});
+    addEventListener('scroll',()=>{if(!pop.hidden)close()},{passive:true});
+  };
+
   const boot=()=>{
     setTimeout(initHeaderTools,30);
     setTimeout(initUnitBar,120);
+    setTimeout(infoInit,140);
     initProgress();
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();

@@ -621,4 +621,21 @@ body.has-unit-bar .conv .cvn{display:inline-block;margin-left:0;font-size:12px;b
 #khTop:hover{border-color:var(--red);color:var(--red)}
 @media(max-width:640px){#khTop{right:14px;bottom:64px;width:38px;height:38px}}
 
-@media print{#khProg,.kh-unit-bar,.hero-search-wrap,.topic-bar,.news-toggle,.thmbtn,.seg-tabs,.notifbtn,.kh-new-bar,.kh-notif-pop,#khTop,.shareb{display:none!important}}
+/* Grafik ve lejant kavram bilgi kutucuğu (i) */
+.kh-ibtn{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:5px;padding:0;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--mute);font:italic 700 11px/1 Georgia,'Libre Caslon Text',serif;cursor:pointer;vertical-align:middle;flex-shrink:0;transition:border-color .15s,color .15s,background .15s}
+.kh-ibtn:hover,.kh-ibtn:focus-visible,.kh-ibtn[aria-expanded="true"]{border-color:var(--red);color:var(--red);background:rgba(200,16,46,.08);outline:none}
+.kh-ipop{position:absolute;z-index:80;background:var(--card-bg);color:var(--ink);border:1px solid var(--card-border);border-radius:10px;padding:13px 15px;box-shadow:var(--card-shadow-lg);font:400 13px/1.55 Inter,system-ui,sans-serif;text-align:left}
+.kh-ipop .kh-ii+.kh-ii{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}
+.kh-ipop .kh-ii b{display:block;font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.kh-ipop .kh-ii p{margin:0;color:var(--mute);font-size:12.8px;line-height:1.5}
+.kh-ipop .kh-if{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px solid var(--rule);font-size:12px}
+.kh-ipop .kh-if a{color:var(--red);text-decoration:none;font-weight:500}
+.kh-ipop .kh-if a:hover{text-decoration:underline}
+.kh-ipop .kh-ix{background:none;border:0;color:var(--mute);font:500 12px Inter,system-ui,sans-serif;cursor:pointer;padding:2px 6px;border-radius:4px}
+.kh-ipop .kh-ix:hover{color:var(--ink);background:var(--surface-muted)}
+:root[data-theme=dark] .kh-ibtn{border-color:#4b5563;color:#9ca3af}
+:root[data-theme=dark] .kh-ibtn:hover,:root[data-theme=dark] .kh-ibtn[aria-expanded="true"]{border-color:#ff6b7d;color:#ff6b7d;background:rgba(255,107,125,.14)}
+:root[data-theme=dark] .kh-ipop{background:#1c2128;border-color:#36404d;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+:root[data-theme=dark] .kh-ipop .kh-ii p{color:#c9d1d9}
+
+@media print{#khProg,.kh-unit-bar,.hero-search-wrap,.topic-bar,.news-toggle,.thmbtn,.seg-tabs,.notifbtn,.kh-new-bar,.kh-notif-pop,#khTop,.shareb,.kh-ibtn,.kh-ipop{display:none!important}}
