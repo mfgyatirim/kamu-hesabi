@@ -46,24 +46,25 @@
 
 <section class="band alt" id="tur">
  <div class="wrap">
-  <h2>KDV ve ÖTV birlikte vergilerin yarısına yakın; gelir vergisinin payı 2025'te 20 yılın zirvesinde</h2>
+  <h2>KDV ve ÖTV birlikte vergilerin yaklaşık yarısı; gelir vergisinin payı 2026 ilk 10 ayda %28,5 ile 20 yılın zirvesinde</h2>
+  <div class="seg-tabs" id="taxPeriodTabs" role="group" aria-label="Vergi dönemi seçimi" style="margin:14px 0 18px"><button type="button" data-mode="2026" aria-pressed="true">2026 İlk 10 Ay (Ocak–Ekim)</button><button type="button" data-mode="2025" aria-pressed="false">2025 Kesin Hesap</button></div>
   <div class="g2e">
    <div>
-    <h3>2025'te dolaysız ve dolaylı vergiler</h3>
+    <h3 id="hSbDD">2026 Ocak–Ekim'de dolaysız ve dolaylı vergiler</h3>
     <div id="sbDD"></div>
     <h3>Vergi gelirlerinin türlere göre dağılımı, %</h3>
     <div class="keys"><span><b>Dolaysız:</b></span><span><i style="background:var(--slate)"></i>Gelir vergisi</span><span><i style="background:var(--teal)"></i>Kurumlar vergisi</span><span><i style="background:var(--c1)"></i>Mülkiyet (MTV, veraset)</span></div>
     <div class="keys"><span><b>Dolaylı:</b></span><span><i style="background:var(--red)"></i>KDV</span><span><i style="background:var(--c4)"></i>ÖTV</span><span><i style="background:var(--base)"></i>Diğer dolaylı (BSMV, harç, damga, gümrük…)</span></div>
     <div class="fig"><svg id="chMix" aria-label="Vergi türlerinin payı, dolaysız ve dolaylı"></svg></div>
-    <p class="src">Siyah çizgi dolaysız (altta) ve dolaylı (üstte) vergileri ayırıyor. Grafiğin üzerine gelince o yılın dolaysız/dolaylı oranı da görünür. KDV, yurt içi ve ithalde alınan KDV'nin toplamı. Kurumlar vergisinin 2022'deki sıçraması, yüksek enflasyonla şişen şirket kârlarından.</p>
+    <p class="src">Ayırıcı çizgi dolaysız (altta) ve dolaylı (üstte) vergileri ayırıyor. Son sütun (O–E 26) Ocak–Ekim 2026 net gerçekleşmesidir. Grafiğin üzerine gelince o dönemin dolaysız/dolaylı oranı da görünür. KDV, yurt içi ve ithalde alınan KDV'nin toplamı. Kurumlar vergisinin 2022'deki sıçraması, yüksek enflasyonla şişen şirket kârlarından.</p>
    </div>
    <div>
-    <h3>2025'te vergi türleri, milyar TL</h3>
+    <h3 id="hTaxType">2026 Ocak–Ekim'de vergi türleri, milyar TL</h3>
     <h4 class="grp" id="hDir"></h4>
     <div class="rows" id="rTaxD"></div>
     <h4 class="grp" id="hInd"></h4>
     <div class="rows" id="rTax"></div>
-    <p class="src">Net tahsilat; toplam 11.049,8 milyar TL. İki listedeki çubuklar aynı ölçekte.</p>
+    <p class="src" id="taxTypeSrc">Net tahsilat; Ocak–Ekim 2026 toplam 11.543,1 milyar TL. İki listedeki çubuklar aynı ölçekte.</p>
    </div>
   </div>
  </div>
@@ -335,26 +336,49 @@
 const {$,nf,esc,card,rows,svgCols,svgLines,stackBar,dumb,srcs}=KH;
 const yr=c=>c.replace(/^20/,'’');
 const axT=v=>v>=1000?nf(v/1000,v%1000?1:0)+' tr':nf(v);
-$('figs').innerHTML=[card('Vergi geliri, 2025, TL','11,05 trilyon','Net; GSYH\'nin %17,5\'i'),card('Dolaylı vergilerin payı','%62,4','2025; OECD ort. %45'),card('SGK dahil vergi yükü','%24,4','2025; OECD ort. %34'),card('Ocak–Ekim 2026, TL','11,54 trilyon','Yıllık +%32,2; hedefin %83\'ü'),card('2027 hedefi, TL','19,91 trilyon','2026 tahminine göre +%36,5'),card('Vergi harcaması, 2027, TL','4,88 trilyon','İstisna ve indirimler')].join('');
+$('figs').innerHTML=[card('Ocak–Ekim 2026 vergi, TL','11,54 trilyon','Yıllık +%32,2; hedefin %83,4\'ü'),card('Dolaylı vergilerin payı','%59,6','Ocak–Ekim 2026; 2025\'te %62,4'),card('Vergi geliri, 2025, TL','11,05 trilyon','Net; GSYH\'nin %17,5\'i'),card('SGK dahil vergi yükü','%24,4','2025; OECD ort. %34'),card('2027 hedefi, TL','19,91 trilyon','2026 tahminine göre +%36,5'),card('Vergi harcaması, 2027, TL','4,88 trilyon','İstisna ve indirimler')].join('');
 
 /* tür */
 const Y=['2006','2007','2008','2009','2010','2011','2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
-const SH=[[21.1,8.1,2.3,30.1,26.9,11.6],[22.5,9.0,2.4,28.3,25.6,12.2],[22.6,10.1,2.4,27.8,24.9,12.2],[22.3,10.5,2.7,27.2,25.3,12.0],[19.2,9.9,2.5,29.7,27.2,11.5],[19.2,10.6,2.5,31.0,25.3,11.4],[20.3,10.4,2.5,29.3,25.7,11.8],[19.5,8.9,2.4,30.9,26.2,12.1],[21.0,9.2,2.3,29.1,25.8,12.6],[21.0,8.2,2.3,29.7,26.0,12.8],[21.0,9.4,2.3,28.5,26.2,12.5],[20.9,9.9,2.2,29.0,25.8,12.3],[22.4,12.7,2.2,28.7,21.5,12.5],[24.1,11.7,2.3,26.8,21.8,13.2],[19.1,12.6,2.1,27.7,24.9,13.7],[18.9,15.3,1.8,33.1,17.6,13.3],[15.1,21.6,1.1,32.0,17.8,12.3],[15.4,17.5,1.7,32.3,20.6,12.5],[20.9,12.2,1.1,31.8,19.9,14.1],[25.5,11.1,1.1,29.7,18.3,14.4]];
+const YM=[...Y,'O–E 26'];
+const SH=[[21.1,8.1,2.3,30.1,26.9,11.6],[22.5,9.0,2.4,28.3,25.6,12.2],[22.6,10.1,2.4,27.8,24.9,12.2],[22.3,10.5,2.7,27.2,25.3,12.0],[19.2,9.9,2.5,29.7,27.2,11.5],[19.2,10.6,2.5,31.0,25.3,11.4],[20.3,10.4,2.5,29.3,25.7,11.8],[19.5,8.9,2.4,30.9,26.2,12.1],[21.0,9.2,2.3,29.1,25.8,12.6],[21.0,8.2,2.3,29.7,26.0,12.8],[21.0,9.4,2.3,28.5,26.2,12.5],[20.9,9.9,2.2,29.0,25.8,12.3],[22.4,12.7,2.2,28.7,21.5,12.5],[24.1,11.7,2.3,26.8,21.8,13.2],[19.1,12.6,2.1,27.7,24.9,13.7],[18.9,15.3,1.8,33.1,17.6,13.3],[15.1,21.6,1.1,32.0,17.8,12.3],[15.4,17.5,1.7,32.3,20.6,12.5],[20.9,12.2,1.1,31.8,19.9,14.1],[25.5,11.1,1.1,29.7,18.3,14.4],[28.5,10.7,1.2,30.6,13.7,15.3]];
 /* dolaysız / dolaylı, milyar TL (net) */
 const DA=[[43.3,94.2],[51.8,101.0],[59.0,109.1],[61.1,111.3],[66.6,144.0],[82.1,171.8],[92.5,186.3],[100.4,225.7],[114.4,238.1],[128.5,279.3],[150.2,308.8],[176.8,359.8],[231.4,390.1],[257.1,416.7],[281.2,552.1],[418.7,746.2],[890.5,1463.0],[1554.9,2946.2],[2496.9,4808.4],[4154.3,6895.5]];
+const DAM=[...DA,[4660.4,6882.7]];
 const dp=a=>a[0]/(a[0]+a[1])*100;
 const NM=['Gelir vergisi','Kurumlar vergisi','Mülkiyet vergileri','KDV','ÖTV','Diğer dolaylı'],CL=['var(--slate)','var(--teal)','var(--c1)','var(--red)','var(--c4)','var(--base)'];
-svgCols('chMix',Y,NM.map((n,j)=>({n,c:CL[j],v:SH.map(s=>s[j])})),{stack:1,vmax:100,every:3,f:v=>'%'+nf(v,1),ax:v=>'%'+nf(v),short:yr,sep:i=>SH[i][0]+SH[i][1]+SH[i][2],tipx:i=>`<br>Dolaysız toplam: %${nf(dp(DA[i]),1)}<br>Dolaylı toplam: %${nf(100-dp(DA[i]),1)}`});
-stackBar('sbDD',[['Dolaysız vergiler',4154.3,'var(--slate)'],['Dolaylı vergiler',6895.5,'var(--red)']]);
-const TD=[['Gelir vergisi',2813.2],['Kurumlar vergisi',1223.9],['Motorlu taşıtlar vergisi',105.8],['Veraset ve intikal',10.6]];
-const TI=[['ÖTV',2024.3],['İthalde KDV',1724.2],['Yurt içi KDV',1555.9],['BSMV',551.8],['Harçlar',337.3],['Gümrük vergileri',317.9],['Damga vergisi',225.9],['Şans oyunları vergisi',55.5],['Özel iletişim vergisi',47.1],['Dijital hizmet vergisi',33.7],['Konaklama vergisi',16.1]];
-$('hDir').innerHTML='Dolaysız vergiler <span>4.154,3 milyar TL · %37,6</span>';
-$('hInd').innerHTML='Dolaylı vergiler <span>6.895,5 milyar TL · %62,4</span>';
-rows('rTaxD',TD,{f:v=>nf(v,1),c:'var(--slate)',max:2813.2,sub:r=>'%'+nf(r[1]/11049.8*100,1)});
-rows('rTax',TI,{f:v=>nf(v,1),c:'var(--red)',max:2813.2,sub:r=>'%'+nf(r[1]/11049.8*100,1)});
+svgCols('chMix',YM,NM.map((n,j)=>({n,c:CL[j],v:SH.map(s=>s[j])})),{stack:1,vmax:100,every:3,proj:YM.map(c=>c==='O–E 26'),f:v=>'%'+nf(v,1),ax:v=>'%'+nf(v),short:c=>c==='O–E 26'?'’26*':yr(c),sep:i=>SH[i][0]+SH[i][1]+SH[i][2],tipx:i=>`${YM[i]==='O–E 26'?'<br><b>Ocak–Ekim 2026 (10 ay)</b>':''}<br>Dolaysız toplam: %${nf(dp(DAM[i]),1)}<br>Dolaylı toplam: %${nf(100-dp(DAM[i]),1)}`});
+const TAX_SETS={
+ '2026':{
+  lbl:'2026 Ocak–Ekim\'de',tot:11543.1,dirTot:4660.4,indTot:6882.7,max:3291.2,
+  td:[['Gelir vergisi',3291.2],['Kurumlar vergisi',1230.1],['Motorlu taşıtlar vergisi',126.5],['Veraset ve intikal',11.8]],
+  ti:[['İthalde KDV',1802.5],['Yurt içi KDV',1726.2],['ÖTV',1586.2],['BSMV',606.9],['Harçlar',410.8],['Gümrük vergileri',325.0],['Damga vergisi',264.3],['Şans oyunları vergisi',64.3],['Özel iletişim vergisi',51.2],['Dijital hizmet vergisi',27.0],['Konaklama vergisi',9.9]],
+  src:'Net tahsilat; Ocak–Ekim 2026 toplam 11.543,1 milyar TL (2026 bütçe hedefinin %83,4\'ü). İki listedeki çubuklar aynı ölçekte.'
+ },
+ '2025':{
+  lbl:'2025\'te',tot:11049.8,dirTot:4154.3,indTot:6895.5,max:2813.2,
+  td:[['Gelir vergisi',2813.2],['Kurumlar vergisi',1223.9],['Motorlu taşıtlar vergisi',105.8],['Veraset ve intikal',10.6]],
+  ti:[['ÖTV',2024.3],['İthalde KDV',1724.2],['Yurt içi KDV',1555.9],['BSMV',551.8],['Harçlar',337.3],['Gümrük vergileri',317.9],['Damga vergisi',225.9],['Şans oyunları vergisi',55.5],['Özel iletişim vergisi',47.1],['Dijital hizmet vergisi',33.7],['Konaklama vergisi',16.1]],
+  src:'Net tahsilat; 2025 toplam 11.049,8 milyar TL. İki listedeki çubuklar aynı ölçekte.'
+ }
+};
+function renderTaxSet(mode){
+ const s=TAX_SETS[mode]||TAX_SETS['2026'];
+ document.querySelectorAll('#taxPeriodTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ $('hSbDD').textContent=s.lbl+' dolaysız ve dolaylı vergiler';
+ $('hTaxType').textContent=s.lbl+' vergi türleri, milyar TL';
+ stackBar('sbDD',[['Dolaysız vergiler',s.dirTot,'var(--slate)'],['Dolaylı vergiler',s.indTot,'var(--red)']]);
+ $('hDir').innerHTML=`Dolaysız vergiler <span>${nf(s.dirTot,1)} milyar TL · %${nf(s.dirTot/s.tot*100,1)}</span>`;
+ $('hInd').innerHTML=`Dolaylı vergiler <span>${nf(s.indTot,1)} milyar TL · %${nf(s.indTot/s.tot*100,1)}</span>`;
+ rows('rTaxD',s.td,{f:v=>nf(v,1),c:'var(--slate)',max:s.max,sub:r=>'%'+nf(r[1]/s.tot*100,1)});
+ rows('rTax',s.ti,{f:v=>nf(v,1),c:'var(--red)',max:s.max,sub:r=>'%'+nf(r[1]/s.tot*100,1)});
+ $('taxTypeSrc').textContent=s.src;
+}
+renderTaxSet('2026');
+$('taxPeriodTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)renderTaxSet(b.dataset.mode)});
 /* dolaylı-dolaysız bölümü */
-const YD=[...Y,'2026T','2027T'],DA2=[...DA,[5918.1,8667.6],[7951.5,11954.5]];
-svgCols('chDD',YD,[{n:'Dolaysız',c:'var(--slate)',v:DA2.map(a=>+dp(a).toFixed(1))},{n:'Dolaylı',c:'var(--red)',v:DA2.map(a=>+(100-dp(a)).toFixed(1))}],{stack:1,vmax:100,every:3,proj:YD.map(c=>c.length>4),f:v=>'%'+nf(v,1),ax:v=>'%'+nf(v),short:c=>'’'+c.slice(2,4),tipx:i=>`<br>Dolaysız: ${nf(DA2[i][0],1)} milyar TL<br>Dolaylı: ${nf(DA2[i][1],1)} milyar TL`});
+const YD=[...Y,'O–E 26','2026T','2027T'],DA2=[...DA,[4660.4,6882.7],[5918.1,8667.6],[7951.5,11954.5]];
+svgCols('chDD',YD,[{n:'Dolaysız',c:'var(--slate)',v:DA2.map(a=>+dp(a).toFixed(1))},{n:'Dolaylı',c:'var(--red)',v:DA2.map(a=>+(100-dp(a)).toFixed(1))}],{stack:1,vmax:100,every:3,proj:YD.map(c=>c.length>4),f:v=>'%'+nf(v,1),ax:v=>'%'+nf(v),short:c=>c==='O–E 26'?'’26*':'’'+c.slice(2,4),tipx:i=>`${YD[i]==='O–E 26'?'<br><b>Ocak–Ekim 2026 (10 ay)</b>':''}<br>Dolaysız: ${nf(DA2[i][0],1)} milyar TL<br>Dolaylı: ${nf(DA2[i][1],1)} milyar TL`});
 const YO=['2002','2003','2004','2005','2006','2007','2008','2009','2010','2011','2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'];
 const TRo=[59.71,64.02,64.33,65.36,65.05,63.18,62.77,61.99,65.48,64.52,63.57,65.12,63.46,64.24,63.13,63.28,59.21,58.36,62.64,60.18,58.70,62.84,62.23];
 const OEo=[49.90,50.31,50.17,49.26,48.35,47.68,47.91,50.21,51.17,50.84,50.67,50.23,50.21,49.96,49.55,49.52,49.23,48.82,48.62,47.27,45.99,45.48,45.30];
@@ -381,15 +405,16 @@ $('tKv').tBodies[0].innerHTML=[['Genel oran','%25'],['Bankalar, sigorta, finansa
 /* kdv */
 const KD=[['2015',46.4,74.6],['2016',54.0,76.8],['2017',55.6,100.1],['2018',56.4,122.3],['2019',55.5,125.3],['2020',71.6,159.2],['2021',123.5,261.9],['2022',175.1,579.0],['2023',505.5,949.5],['2024',992.7,1333.9],['2025',1555.9,1724.2],['O–E 26',1726.2,1802.5]];
 svgCols('chKdv',KD.map(k=>k[0]),[{n:'Yurt içi KDV',c:'var(--slate)',v:KD.map(k=>k[1])},{n:'İthalde KDV',c:'var(--red)',v:KD.map(k=>k[2])}],{stack:1,f:v=>nf(v,1)+' milyar TL',ax:axT,short:c=>c.replace(/^20/,'’').replace('O–E 26','’26'),proj:KD.map((k,i)=>i===KD.length-1),top:i=>nf((KD[i][1]+KD[i][2])/1000,2).replace(/0$/,'')+' tr',topY:i=>KD[i][1]+KD[i][2],conv:{u:'btl',partial:['O–E 26']}});
-$('kdvFigs').innerHTML=[card('KDV, 2025, net','3,28 trilyon TL','Vergilerin %29,7\'si'),card('Yurt içi KDV, brüt','2,75 trilyon TL','2025; iadeler sonrası 1,56'),card('KDV / GSYH','%5,2','2025 <span class="hs" data-f="Net KDV 3,28 trilyon TL ÷ GSYH 63,24 trilyon TL = %5,2">(hesap)</span>')].join('');
+$('kdvFigs').innerHTML=[card('KDV, Ocak–Ekim 2026','3,53 trilyon TL','Yurt içi 1,73 · İthalde 1,80 (%30,6 pay)'),card('KDV, 2025, net','3,28 trilyon TL','Vergilerin %29,7\'si'),card('Yurt içi KDV, brüt','2,75 trilyon TL','2025; iadeler sonrası 1,56'),card('KDV / GSYH','%5,2','2025 <span class="hs" data-f="Net KDV 3,28 trilyon TL ÷ GSYH 63,24 trilyon TL = %5,2">(hesap)</span>')].join('');
 
 /* ötv */
-const OP=[20.6,22.1,23.9,25.5,31.7,33.6,35.9,45.2,45.6,50.8,56.3,63.6,55.6,61.0,69.0,31.3,76.8,172.8,398.0,522.2];
-const OT=[4.1,4.3,3.8,3.4,6.2,8.6,8.4,10.6,12.9,17.0,18.9,22.0,17.3,13.8,46.6,66.4,167.1,441.2,537.6,787.9];
-const OA=[11.2,11.7,13.1,13.8,17.9,20.0,24.9,26.8,29.2,34.1,40.5,47.8,56.0,66.1,79.6,92.4,149.2,253.9,426.2,591.8];
-const OD=[1.0,1.0,1.0,0.8,1.5,2.1,2.5,2.9,3.4,4.0,4.7,4.9,5.0,6.2,12.1,15.3,26.7,60.2,89.5,122.5];
+const YOtv=[...Y,'O–E 26'];
+const OP=[20.6,22.1,23.9,25.5,31.7,33.6,35.9,45.2,45.6,50.8,56.3,63.6,55.6,61.0,69.0,31.3,76.8,172.8,398.0,522.2,230.1];
+const OT=[4.1,4.3,3.8,3.4,6.2,8.6,8.4,10.6,12.9,17.0,18.9,22.0,17.3,13.8,46.6,66.4,167.1,441.2,537.6,787.9,589.0];
+const OA=[11.2,11.7,13.1,13.8,17.9,20.0,24.9,26.8,29.2,34.1,40.5,47.8,56.0,66.1,79.6,92.4,149.2,253.9,426.2,591.8,640.9];
+const OD=[1.0,1.0,1.0,0.8,1.5,2.1,2.5,2.9,3.4,4.0,4.7,4.9,5.0,6.2,12.1,15.3,26.7,60.2,89.5,122.5,126.3];
 const ps=(a,i)=>+(a[i]/(OP[i]+OT[i]+OA[i]+OD[i])*100).toFixed(1);
-svgCols('chOtv',Y,[{n:'Akaryakıt ve doğalgaz',c:'var(--slate)',v:Y.map((y,i)=>ps(OP,i))},{n:'Otomobil ve taşıtlar',c:'var(--red)',v:Y.map((y,i)=>ps(OT,i))},{n:'Tütün, alkol, kola',c:'var(--c4)',v:Y.map((y,i)=>ps(OA,i))},{n:'Dayanıklı mallar',c:'var(--base)',v:Y.map((y,i)=>ps(OD,i))}],{stack:1,vmax:100,every:3,f:v=>'%'+nf(v,1),ax:v=>'%'+nf(v),short:yr,tipx:i=>`<br>Toplam ÖTV: ${nf(OP[i]+OT[i]+OA[i]+OD[i],1)} milyar TL`});
+svgCols('chOtv',YOtv,[{n:'Akaryakıt ve doğalgaz',c:'var(--slate)',v:YOtv.map((y,i)=>ps(OP,i))},{n:'Otomobil ve taşıtlar',c:'var(--red)',v:YOtv.map((y,i)=>ps(OT,i))},{n:'Tütün, alkol, kola',c:'var(--c4)',v:YOtv.map((y,i)=>ps(OA,i))},{n:'Dayanıklı mallar',c:'var(--base)',v:YOtv.map((y,i)=>ps(OD,i))}],{stack:1,vmax:100,every:3,proj:YOtv.map(c=>c==='O–E 26'),f:v=>'%'+nf(v,1),ax:v=>'%'+nf(v),short:c=>c==='O–E 26'?'’26*':yr(c),tipx:i=>`${YOtv[i]==='O–E 26'?'<br><b>Ocak–Ekim 2026 (10 ay)</b>':''}<br>Toplam ÖTV: ${nf(OP[i]+OT[i]+OA[i]+OD[i],1)} milyar TL`});
 rows('rOtv',[['Otomobil ve taşıtlar',589.0,950.8],['Tütün',474.1,562.7],['Akaryakıt ve doğalgaz',230.1,656.5],['Alkol',148.6,191.1],['Dayanıklı mallar',126.3,147.0],['Kolalı gazoz',18.2,23.5]],{two:1,c1:'var(--c4)',f:v=>nf(v,1),tipf:r=>`Ocak–Ekim 2026: ${nf(r[1],1)}<br>2026 bütçe: ${nf(r[2],1)}<br>Gerçekleşme: %${nf(r[1]/r[2]*100,0)}`});
 $('tFuel').tBodies[0].innerHTML=[['12 Eylül 2026','4,44','3,00'],['Ekim 2026','7,90','6,00'],['Kasım 2026','11,36','9,00'],['Aralık 2026','14,83','12,00'],['1 Ocak 2027\'den','—','13,90']].map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td></tr>`).join('');
 $('tCar').tBodies[0].innerHTML=[['1.400 cm³\'e kadar','%70 – %90'],['1.400–1.600 cm³','%75 – %100'],['1.600–2.000 cm³','%150 – %170'],['2.000 cm³ üstü','%220'],['Hibrit (motor gücüne göre)','%70 – %170'],['Şarj edilebilir hibrit','%45 – %75'],['Tam elektrikli, 160 kW\'a kadar','%25 – %55'],['Tam elektrikli, 160 kW üstü','%65 – %75']].map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('');

@@ -101,7 +101,8 @@
   <h2>Yatırım harcaması iki yıl üst üste ödeneği en çok aşan kalem oldu; transferler ödeneğin altında kaldı</h2>
   <div class="g2e">
    <div>
-    <h3>Harcamanın başlangıç ödeneğine oranı, harcama türüne göre, 2025, %</h3>
+    <div class="seg-tabs" id="rKalTabs" role="group" aria-label="Harcama türü dönemi" style="margin:0 0 12px"><button type="button" data-mode="2026" aria-pressed="true">2026 İlk 10 Ay</button><button type="button" data-mode="2025" aria-pressed="false">2025 Kesin Hesap</button></div>
+    <h3 id="hKal">Harcamanın başlangıç ödeneğine oranı, 2026 Ocak–Ekim, %</h3>
     <div id="rKal"></div>
     <p class="src">SBB 2027 Yılı Bütçe Gerekçesi, Tablo 13 (milyon TL'den hesap). "Sermaye giderleri" kamu yatırımı ve makine-teçhizat alımlarıdır.</p>
    </div>
@@ -272,7 +273,7 @@ const SO=[102.2,99.6,102.0,103.5,102.6,100.7,103.1,101.0,102.8,107.1,102.4,105.1
 const SK=[6.4,4.8,7.5,5.9,4.9,5.2,5.1,4.8,6.4,6.4,5.7,6.2,6.9,5.1,5.0,22.9,6.5,20.5,4.1,4.5];
 svgPN('chSap',SY,SO.map(v=>Math.round((v-100)*10)/10),{f:v=>(v>0?'+':'')+'%'+nf(v,1),ax:v=>'%'+nf(v,0),short:yr,every:3,cp:'var(--red)',cn:'var(--teal)',n:'Harcama − başlangıç ödeneği',labels:true,lf:v=>nf(v,1)});
 svgCols('chKay',SY,[{n:'Kaydedilen ödenek / başlangıç',c:'var(--slate)',v:SK}],{f:v=>'%'+nf(v,1),ax:v=>'%'+nf(v),short:yr,every:3});
-$('tSeri').querySelector('tbody').innerHTML=SY.map((y,i)=>'<tr><td>'+y+(y==='2022'||y==='2023'?'*':'')+'</td><td class="num">'+nf(SB[i],1)+'</td><td class="num">'+nf(SS[i],1)+'</td><td class="num">'+nf(SH[i],1)+'</td><td class="num">'+(SH[i]-SB[i]>0?'+':'')+nf(SH[i]-SB[i],1)+'</td><td class="num">%'+nf(SO[i],1)+'</td></tr>').join('');
+$('tSeri').querySelector('tbody').innerHTML=SY.map((y,i)=>'<tr><td>'+y+(y==='2022'||y==='2023'?'*':'')+'</td><td class="num">'+nf(SB[i],1)+'</td><td class="num">'+nf(SS[i],1)+'</td><td class="num">'+nf(SH[i],1)+'</td><td class="num">'+(SH[i]-SB[i]>0?'+':'')+nf(SH[i]-SB[i],1)+'</td><td class="num">%'+nf(SO[i],1)+'</td></tr>').join('')+'<tr class="est"><td>2026 O–E</td><td class="num">18.978,8</td><td class="num">–</td><td class="num">15.727,5</td><td class="num">–</td><td class="num">%82,9</td></tr>';
 
 /* 2026 */
 const AM=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki'];
@@ -281,7 +282,19 @@ rows('r26',[['Kâr amacı gütmeyen kuruluşlara diğer transferler',224.5],['G�
 
 /* kalem */
 const KK=[['Sermaye giderleri',787.940,944.083,1102.418,1345.890],['Faiz',1254.000,1270.455,1950.000,2054.382],['Mal ve hizmet alımı',679.766,747.046,1023.745,1072.916],['Personel',2553.495,2666.027,3475.521,3634.031],['SGK devlet primi',312.451,332.217,434.991,454.473],['Sermaye transferleri',720.837,640.357,337.955,360.136],['Borç verme',298.508,316.513,306.085,310.013],['Cari transferler',4266.709,3863.915,5813.438,5408.579],['Yedek ödenekler',215.332,0,286.861,0]];
-rows('rKal',KK.filter(r=>r[4]>0).map(r=>[r[0],Math.round(r[4]/r[3]*1000)/10]).sort((a,b)=>b[1]-a[1]),{f:v=>'%'+nf(v,1),c:'var(--slate)',max:130});
+const KK26=[['Faiz',93.1],['SGK devlet primi',89.9],['Personel',87.3],['Mal ve hizmet alımı',86.8],['Cari transferler',82.2],['Sermaye giderleri',79.1],['Borç verme',77.3],['Sermaye transferleri',52.9]];
+function renderKal(mode){
+ document.querySelectorAll('#rKalTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ if(mode==='2026'){
+  $('hKal').textContent='Harcamanın başlangıç ödeneğine oranı, 2026 Ocak–Ekim, %';
+  rows('rKal',KK26,{f:v=>'%'+nf(v,1),c:'var(--teal)',hc:'var(--red)',hl:r=>r[1]>90,max:130});
+ }else{
+  $('hKal').textContent='Harcamanın başlangıç ödeneğine oranı, 2025, %';
+  rows('rKal',KK.filter(r=>r[4]>0).map(r=>[r[0],Math.round(r[4]/r[3]*1000)/10]).sort((a,b)=>b[1]-a[1]),{f:v=>'%'+nf(v,1),c:'var(--slate)',max:130});
+ }
+}
+renderKal('2026');
+$('rKalTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)renderKal(b.dataset.mode)});
 $('tKal').querySelector('tbody').innerHTML=KK.map(r=>'<tr><td>'+r[0]+'</td><td class="num">'+nf(r[1],1)+'</td><td class="num">'+nf(r[2],1)+'</td><td class="num">'+(r[2]?'%'+nf(r[2]/r[1]*100,1):'–')+'</td><td class="num">'+nf(r[3],1)+'</td><td class="num">'+nf(r[4],1)+'</td><td class="num">'+(r[4]?'%'+nf(r[4]/r[3]*100,1):'–')+'</td></tr>').join('');
 
 /* kurum */

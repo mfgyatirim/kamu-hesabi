@@ -397,7 +397,7 @@ const d=(v,k=0)=>v==null?'–':nf(v,k);
 const tb=(id,data,f)=>{$(id).tBodies[0].innerHTML=data.map(f).join('')};
 
 $('figs').innerHTML=[
-card('Bütçeden destek 2025, TL','158,5 milyar','Milli gelirin %0,25\'i; 2027 teklifi 235 milyar'),
+card('Tarımsal destek, Oca–Eki 2026','116,6 milyar TL','2026 bütçesi 167,6 · 2025: 158,5 · 2027: 235 milyar'),
 card('Yasal alt sınır (%1), TL','632,4 milyar','2025 ödemesi bunun %25\'i <span class="hs" data-f="2025 GSYH 63.241 milyar TL × %1 = 632,4 milyar TL; 2025 desteği 158,5 ÷ 632,4 = %25">(hesap)</span>'),
 card('Kredi faiz desteği maliyeti, TL','182,6 milyar','2025; Ziraat Bankası ve Tarım Kredi'),
 card('TARSİM prim desteği, TL','24,7 milyar','2025; 3,81 milyon poliçe'),
@@ -411,7 +411,7 @@ const PJ=TY.map(y=>y>='2026');
 svgCols('chTot',TY,[{n:'Tarımsal destek',v:TV,c:'var(--teal)'}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v),short:yr,every:5,proj:PJ,top:i=>nf(TV[i],0),topY:i=>TV[i],tipx:i=>i===24?'<br>Bütçe ödeneği<br>Ocak–Ekim gerçekleşme: 116,6 milyar TL':i===25?'<br>Teklif':'',conv:{u:'btl'}});
 const RV=[0.515,0.593,0.527,0.543,0.594,0.622,0.576,0.444,0.495,0.492,0.475,0.474,0.444,0.424,0.437,0.404,0.382,0.385,0.427,0.325,0.259,0.234,0.205,0.251,0.196,0.211];
 svgCols('chRatio',TY,[{n:'Destek / milli gelir',v:RV,c:'var(--c4)'}],{f:v=>'%'+nf(v,2),ax:v=>'%'+nf(v,2),short:yr,every:5,proj:PJ,vmax:1.2,ref:{v:1,t:'Yasal alt sınır %1',x:'l'},top:i=>'%'+nf(RV[i],2),topY:i=>RV[i]});
-tb('tTot',[['2002',1868,0.515,3629,1.56],['2007',5555,0.622,8928,2.72],['2012',7553,0.475,15900,2.09],['2017',12722,0.404,31515,1.88],['2020',21944,0.427,51417,1.82],['2021',24125,0.325,74338,1.50],['2022',39642,0.259,153259,1.35],['2023',63326,0.234,270915,0.96],['2024',91466,0.205,446760,0.85],['2025',158548,0.251,632405,1.08],['2026 tahmin',167635,0.196,853457,0.85],['2027 teklif',235000,0.211,1112068,0.86]],r=>`<tr><td>${r[0]}</td><td class="num">${nf(r[1])}</td><td class="num">${nf(r[2],2)}</td><td class="num">${nf(r[3])}</td><td class="num">${nf(r[4],2)}</td></tr>`);
+tb('tTot',[['2002',1868,0.515,3629,1.56],['2007',5555,0.622,8928,2.72],['2012',7553,0.475,15900,2.09],['2017',12722,0.404,31515,1.88],['2020',21944,0.427,51417,1.82],['2021',24125,0.325,74338,1.50],['2022',39642,0.259,153259,1.35],['2023',63326,0.234,270915,0.96],['2024',91466,0.205,446760,0.85],['2025',158548,0.251,632405,1.08],['2026 Ocak–Ekim',116600,null,null,0.74],['2026 tahmin',167635,0.196,853457,0.85],['2027 teklif',235000,0.211,1112068,0.86]],r=>`<tr><td>${r[0]}</td><td class="num">${nf(r[1])}</td><td class="num">${r[2]==null?'–':nf(r[2],2)}</td><td class="num">${r[3]==null?'–':nf(r[3])}</td><td class="num">${nf(r[4],2)}</td></tr>`);
 
 /* kalemler */
 const MY=sp(2006,2025);

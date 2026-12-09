@@ -321,7 +321,8 @@ $('figs').innerHTML=[card('Bütçeden BOTAŞ ve EÜAŞ\'a, 2025','391,4 milyar T
 const SY=['2022','2023','2024','2025','2026*'],SB=[5.0,231.8,66.0,155.0,254.6],SE=[0,77.6,196.5,222.0,105.0];
 const ST=['<br>Aynı yıl KİT\'lerde tahakkuk eden: 250,2 milyar TL','<br>BOTAŞ tutarı mahsupları da içeriyor','','','<br>Ocak–Haziran, geçici; BOTAŞ\'ın 191,6 milyarı borç terkini ile mahsup'];
 svgCols('chSir',SY,[{n:'BOTAŞ',c:'var(--red)',v:SB},{n:'EÜAŞ',c:'var(--slate)',v:SE}],{stack:1,f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v),top:i=>nf(SB[i]+SE[i]),topY:i=>SB[i]+SE[i],topAll:1,tipx:i=>ST[i],proj:SY.map(c=>c.endsWith('*')),short:c=>c.replace('2026*','’26*').replace(/^20/,'’')});
-svgCols('chTah',['2021','2022','2023','2024','2025'],[{n:'Tahakkuk eden',c:'var(--base)',v:[51.5,250.2,232.6,378.3,496.1]},{n:'Bütçeden ödenen',c:'var(--red)',v:[23.8,19.5,179.6,296.9,411.4]}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v)});
+const TYH=['2021','2022','2023','2024','2025','O–H 26'];
+svgCols('chTah',TYH,[{n:'Tahakkuk eden',c:'var(--base)',v:[51.5,250.2,232.6,378.3,496.1,256.6]},{n:'Bütçeden ödenen / mahsup',c:'var(--red)',v:[23.8,19.5,179.6,296.9,411.4,364.0]}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v),proj:TYH.map(c=>c==='O–H 26'),short:c=>c==='O–H 26'?'’26*':c,tipx:i=>TYH[i]==='O–H 26'?'<br><b>Ocak–Haziran 2026 (geçici; mahsup dahil)</b>':''});
 /* devletin payı */
 rows('rPay',[['Elektrik, Bakan',55],['Elektrik, IMF',57],['Doğalgaz 1. kademe, Bakan',64],['Doğalgaz 2. kademe, Bakan',54],['Doğalgaz, IMF',65]],{f:v=>'%'+nf(v),c:'var(--red)',max:100,tipf:r=>'%'+r[1]+(r[0].includes('IMF')?'<br>IMF, 2025 ilk 9 ay ortalaması':'<br>Enerji Bakanı, Kasım–Aralık 2026')});
 $('tDes').tBodies[0].innerHTML=[['Kasım 2023','2022','270'],['Aralık 2024','2023','328'],['Aralık 2024','2024 (11 ay)','314'],['Kasım 2025','2024 ("bugünkü fiyatlarla")','548'],['Kasım 2025','2025 (10 ay)','≈530'],['Kasım 2026','2025','655'],['Kasım 2026','2026 (beklenti)','1.000+']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td></tr>`).join('');
@@ -335,7 +336,8 @@ $('tElk').tBodies[0].innerHTML=[['1 Ocak 2022','+%50 / +%125*'],['1 Haziran 2022
 const OY=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','2026*','2027*'],OV=[50.8,56.3,63.6,55.6,61.0,69.0,31.3,76.8,172.8,398.0,522.2,321.2,870.6];
 const OT=['','','','Eşel mobil başladı (Mayıs)','','','Eşel mobil: ÖTV neredeyse sıfıra indi','Eşel mobil Mart\'ta bitti','ÖTV tutarları Temmuz\'da artırıldı','','','Yıl sonu tahmini (brüt); hedef 662,1; Ocak–Ekim 230,1 (net)','Bütçe teklifi (brüt)'];
 svgCols('chOtv',OY,[{n:'ÖTV (I)',c:'var(--red)',v:OV}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v),short:yr,every:2,top:i=>nf(OV[i]),topY:i=>OV[i],tipx:i=>OT[i]?'<br>'+OT[i]:'',proj:OY.map(c=>c.endsWith('*'))});
-svgLines('chOtvPay',OY.slice(0,11),[{n:'Vergi gelirindeki payı',c:'var(--red)',v:[12.5,12.3,11.9,8.9,9.1,8.3,2.7,3.3,3.8,5.4,4.7]}],{min:0,max:14,ticks:[0,4,8,12],f:v=>'%'+nf(v,1),ax:v=>'%'+nf(v),short:yr});
+const OYP=[...OY.slice(0,11),'O–E 26'];
+svgLines('chOtvPay',OYP,[{n:'Vergi gelirindeki payı',c:'var(--red)',v:[12.5,12.3,11.9,8.9,9.1,8.3,2.7,3.3,3.8,5.4,4.7,2.0]}],{min:0,max:14,ticks:[0,4,8,12],f:v=>'%'+nf(v,1),ax:v=>'%'+nf(v),short:c=>c==='O–E 26'?'’26*':yr(c)});
 const AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki'],AV=[49.4,44.3,36.3,6.9,4.4,7.5,30.4,17.8,13.4,19.6];
 svgCols('chOtvAy',AY,[{n:'ÖTV (I) tahsilatı',c:'var(--red)',v:AV}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v),top:i=>nf(AV[i],1),topY:i=>AV[i],topAll:1});
 /* litre başına ÖTV: değişiklik noktalarından günlük seri */

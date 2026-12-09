@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kamu Hesabı: Kültür, Spor ve Din Hizmetleri</title>
 <!-- SEO:START -->
-<meta name="description" content="Bu sayfa bütçenin &amp;amp;amp;amp;amp;amp;amp;quot;dinlenme, kültür ve din hizmetleri&amp;amp;amp;amp;amp;amp;amp;quot; fonksiyonunu gösteriyor: spor ve dinlenme, kültür…">
+<meta name="description" content="Bu sayfa bütçenin &amp;amp;amp;amp;amp;amp;amp;amp;quot;dinlenme, kültür ve din hizmetleri&amp;amp;amp;amp;amp;amp;amp;amp;quot; fonksiyonunu gösteriyor: spor ve dinlenme…">
 <meta name="theme-color" content="#c8102e">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="canonical" href="https://mfgyatirim.github.io/kamu-hesabi/kultur.html">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="Kamu Hesabı">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Kamu Hesabı: Kültür, Spor ve Din Hizmetleri">
-<meta property="og:description" content="Bu sayfa bütçenin &amp;amp;amp;amp;amp;amp;amp;quot;dinlenme, kültür ve din hizmetleri&amp;amp;amp;amp;amp;amp;amp;quot; fonksiyonunu gösteriyor: spor ve dinlenme, kültür…">
+<meta property="og:description" content="Bu sayfa bütçenin &amp;amp;amp;amp;amp;amp;amp;amp;quot;dinlenme, kültür ve din hizmetleri&amp;amp;amp;amp;amp;amp;amp;amp;quot; fonksiyonunu gösteriyor: spor ve dinlenme…">
 <meta property="og:url" content="https://mfgyatirim.github.io/kamu-hesabi/kultur.html">
 <meta property="og:image" content="https://mfgyatirim.github.io/kamu-hesabi/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Kamu Hesabı: Kültür, Spor ve Din Hizmetleri">
-<meta name="twitter:description" content="Bu sayfa bütçenin &amp;amp;amp;amp;amp;amp;amp;quot;dinlenme, kültür ve din hizmetleri&amp;amp;amp;amp;amp;amp;amp;quot; fonksiyonunu gösteriyor: spor ve dinlenme, kültür…">
+<meta name="twitter:description" content="Bu sayfa bütçenin &amp;amp;amp;amp;amp;amp;amp;amp;quot;dinlenme, kültür ve din hizmetleri&amp;amp;amp;amp;amp;amp;amp;amp;quot; fonksiyonunu gösteriyor: spor ve dinlenme…">
 <meta name="twitter:image" content="https://mfgyatirim.github.io/kamu-hesabi/og-card.png">
 <!-- SEO:END -->
 <link rel="stylesheet" href="site.css?v=59b84c9d">
@@ -290,19 +290,19 @@ const PRG=[['Din Hizmetleri ve Yaygın Din Eğitimi',127.006,170.705,151.912,223
 $('tPrg').tBodies[0].innerHTML=PRG.map(r=>tr([r[0],nf(r[1],1),nf(r[2],1),nf(r[3],1),'%'+nf(r[3]/r[2]*100,1),nf(r[4],1)])).join('');
 
 rows('rKur',[['Diyanet İşleri Başkanlığı',223.6],['Gençlik ve Spor Bakanlığı',73.6],['Kültür ve Turizm Bakanlığı',56.2],['Üniversiteler',7.4],['Devlet Tiyatroları',6.5],['Devlet Opera ve Balesi',6.4],['İletişim Başkanlığı',5.3],['Vakıflar Genel Müdürlüğü',5.1],['Milli Saraylar',4.3],['Dışişleri Bakanlığı',2.5],['Hazine ve Maliye Bakanlığı',2.0],['RTÜK',1.1]],{f:v=>nf(v,1),max:230});
-const KY=['2019','2020','2021','2022','2023','2024','2025'];
+const KY=['2019','2020','2021','2022','2023','2024','2025','O–E 26'];
 svgCols('chKur',KY,[
- {n:'Diyanet',c:'var(--red)',v:[10.212,10.930,13.039,23.552,47.911,97.259,129.701]},
- {n:'Gençlik ve Spor',c:'var(--teal)',v:[20.601,21.921,25.877,48.543,92.717,172.944,239.076]},
- {n:'Kültür ve Turizm',c:'var(--slate)',v:[6.412,5.630,7.275,11.477,24.753,49.380,67.120]}
-],{f:ml,ax:v=>nf(v),short:yr,every:1,conv:{u:'btl'}});
+ {n:'Diyanet',c:'var(--red)',v:[10.212,10.930,13.039,23.552,47.911,97.259,129.701,154.690]},
+ {n:'Gençlik ve Spor',c:'var(--teal)',v:[20.601,21.921,25.877,48.543,92.717,172.944,239.076,242.533]},
+ {n:'Kültür ve Turizm',c:'var(--slate)',v:[6.412,5.630,7.275,11.477,24.753,49.380,67.120,68.784]}
+],{f:ml,ax:v=>nf(v),short:c=>c==='O–E 26'?'’26*':yr(c),every:1,proj:KY.map(c=>c==='O–E 26'),tipx:i=>KY[i]==='O–E 26'?'<br><b>Ocak–Ekim 2026 (10 ay)</b>':'',conv:{u:'btl',partial:['O–E 26']}});
 const KUR=[['Diyanet İşleri Başkanlığı','97.259,4','130.119,2','129.701,1','174.389,3','154.689,9','229.064,7'],['Gençlik ve Spor Bakanlığı','172.943,5','231.922,3','239.075,6','300.302,2','242.532,5','399.705,6'],['Kültür ve Turizm Bakanlığı','49.379,9','53.202,4','67.119,9','69.999,8','68.784,2','95.153,4'],['Vakıflar Genel Müdürlüğü','22.606,8','4.630,4','18.988,2','5.447,2','19.173,1','7.149,8'],['İletişim Başkanlığı','–','6.155,0','6.888,1','7.564,2','5.335,1','10.079,0'],['Milli Saraylar','–','3.113,5','8.305,6','4.084,7','7.978,5','5.767,8'],['Devlet Tiyatroları','–','–','4.580,8','5.295,6','5.001,8','7.413,8'],['Devlet Opera ve Balesi','–','–','4.114,1','5.248,4','4.432,7','6.807,5'],['RTÜK','1.317,4','1.920,0','1.905,4','3.373,9','3.168,2','4.266,2']];
 $('tKur').tBodies[0].innerHTML=KUR.map(r=>tr(r)).join('');
 
 const DY=[...Y,'2026*'];
 svgCols('chDin',DY,[{n:'Din hizmetleri',c:'var(--red)',v:[...b(D4),148.527]}],{f:ml,ax:v=>nf(v),short:yr,every:4,proj:DY.map(c=>c==='2026*'),conv:{u:'btl',partial:['2026*']}});
-const PY=[...Y,'2027T'];
-svgLines('chDinP',PY,[{n:'Din hizmetlerinin payı',c:'var(--red)',v:[...Y.map((c,i)=>+(D4[i]/TOT[i]*100).toFixed(1)),54.5]}],{min:30,max:60,ticks:[30,40,50,60],f:v=>'%'+nf(v,1),ax:v=>'%'+nf(v),short:c=>c==='2027T'?'’27T':yr(c),every:4});
+const PY=[...Y,'O–E 26','2027T'];
+svgLines('chDinP',PY,[{n:'Din hizmetlerinin payı',c:'var(--red)',v:[...Y.map((c,i)=>+(D4[i]/TOT[i]*100).toFixed(1)),53.2,54.5]}],{min:30,max:60,ticks:[30,40,50,60],f:v=>'%'+nf(v,1),ax:v=>'%'+nf(v),short:c=>c==='2027T'?'’27T':c==='O–E 26'?'’26*':yr(c),every:4});
 
 rows('rToto',[['İkramiye',70.8],['KDV',16.7],['Reklam ve tanıtım',4.7],['Şans oyunları vergisi',4.2],['Bayi komisyonu',3.3],['Spor Genel Müdürlüğü payı',1.2],['Merkezi bahis sistemi',0.2],['İsim hakkı ve TFF payı',0.05]],{f:v=>'%'+nf(v,v<0.1?2:1),max:75,hl:r=>r[0]==='Spor Genel Müdürlüğü payı'});
 const TOTO=[['Brüt satış','581.496,9','870.877,9'],['Toplam gelir','590.902,6','883.634,9'],['Dağıtılan ikramiye','411.133,3','616.871,8'],['KDV','96.916,2','145.146,3'],['Şans oyunları vergisi','24.490,0','36.286,6'],['Reklam ve tanıtım','22.107,7','40.657,4'],['Bayi komisyonu','20.955,7','28.360,1'],['Spor Genel Müdürlüğü payı','11.963,4','10.546,7']];
