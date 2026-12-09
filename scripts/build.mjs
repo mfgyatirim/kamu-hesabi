@@ -138,6 +138,8 @@ for (const file of htmlFiles) {
     `<meta name="description" content="${escAttr(description)}">`,
     `<meta name="theme-color" content="${escAttr(config.themeColor)}">`,
     `<link rel="icon" type="image/svg+xml" href="favicon.svg">`,
+    `<link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>`,
+    `<link rel="preload" href="fonts/caslon-700-lat.woff2" as="font" type="font/woff2" crossorigin>`,
     `<link rel="canonical" href="${escAttr(pageUrl)}">`,
     `<meta property="og:type" content="website">`,
     `<meta property="og:site_name" content="${escAttr(config.siteName)}">`,
@@ -243,4 +245,4 @@ if (
   console.error("DENETİM HATASI: Eksik varlık veya dış bağımlılık tespit edildi!");
   process.exit(1);
 }
-console.log("\n✓ Tüm 48 sayfa SEO, OG/Twitter, yerel font, yerel PDF ve sitemap ile %100 hazır!");
+console.log(`\n✓ Tüm ${audit.pages} sayfa SEO, OG/Twitter, font preload, yerel PDF ve sitemap ile %100 hazır!`);

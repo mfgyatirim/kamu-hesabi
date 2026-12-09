@@ -8,6 +8,8 @@
 <meta name="description" content="Bu sayfa Kamu Hesabı'ndaki rakamların nasıl okunacağını anlatıyor: grafiklerdeki görünüm düğmelerinin hangi seriyle nasıl hesaplandığını, grafik ve tablolardaki…">
 <meta name="theme-color" content="#c8102e">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/caslon-700-lat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://mfgyatirim.github.io/kamu-hesabi/yontem.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kamu Hesabı">
@@ -23,7 +25,7 @@
 <meta name="twitter:description" content="Bu sayfa Kamu Hesabı'ndaki rakamların nasıl okunacağını anlatıyor: grafiklerdeki görünüm düğmelerinin hangi seriyle nasıl hesaplandığını, grafik ve tablolardaki…">
 <meta name="twitter:image" content="https://mfgyatirim.github.io/kamu-hesabi/og-card.png">
 <!-- SEO:END -->
-<link rel="stylesheet" href="site.css?v=0975d4bf">
+<link rel="stylesheet" href="site.css?v=37795a28">
 </head>
 <body>
 <header class="mast band">
@@ -56,14 +58,14 @@
    <thead><tr><th>Düğme</th><th>Hesap</th><th>Ne zaman işe yarar</th></tr></thead>
    <tbody>
     <tr><td><b>Cari TL</b></td><td>Kaynakta yayımlanan tutar, değiştirilmeden.</td><td>Resmi belgelerle karşılaştırma.</td></tr>
-    <tr><td><b>2025 fiyatıyla</b></td><td>Tutar × (2025 TÜFE ortalaması ÷ o yılın TÜFE ortalaması).</td><td>Harcamanın gerçekte büyüyüp büyümediğini görmek.</td></tr>
+    <tr><td><b>2026 fiyatıyla</b></td><td>Tutar × (2026 TÜFE ortalaması ÷ o yılın TÜFE ortalaması). 2026 yılı Kasım dahil 12 aylık TÜFE ortalamasıyla; Aralık verisiyle kesinleşir.</td><td>Harcamanın gerçekte büyüyüp büyümediğini bugünün parasıyla görmek.</td></tr>
     <tr><td><b>Dolar</b></td><td>Tutar ÷ o yılın ortalama dolar kuru.</td><td>Uluslararası karşılaştırma, dövizle ödenen kalemler.</td></tr>
-    <tr><td><b>Kişi başı</b></td><td>2025 fiyatıyla tutar ÷ o yılın nüfusu.</td><td>Bir kişiye düşen yükü veya hizmeti görmek.</td></tr>
+    <tr><td><b>Kişi başı</b></td><td>2026 fiyatıyla tutar ÷ o yılın nüfusu.</td><td>Bir kişiye düşen yükü veya hizmeti bugünün parasıyla görmek.</td></tr>
     <tr><td><b>Milli gelire oranı</b></td><td>Cari tutar ÷ o yılın cari fiyatlarla GSYH'si × 100.</td><td>Ekonominin büyüklüğüne göre ağırlık.</td></tr>
    </tbody>
   </table></div>
   <ul class="facts" style="max-width:85ch;margin-top:18px">
-   <li><b>Kısmi yıllar.</b> "Ocak–Ekim" gibi yılın bir bölümünü gösteren çubuklar kişi başı ve milli gelire oran görünümlerinde boş bırakılır: on aylık harcamayı on iki aylık gelire bölmek oranı olduğundan küçük gösterir. 2025 fiyatıyla ve dolar görünümlerinde o yılın ortalama TÜFE'si ve kuru kullanılır; yıl henüz bitmediği için bu değerler yaklaşıktır.</li>
+   <li><b>Kısmi yıllar.</b> "Ocak–Ekim" gibi yılın bir bölümünü gösteren çubuklar kişi başı ve milli gelire oran görünümlerinde boş bırakılır: on aylık harcamayı on iki aylık gelire bölmek oranı olduğundan küçük gösterir. 2026 fiyatıyla ve dolar görünümlerinde o yılın ortalama TÜFE'si ve kuru kullanılır; yıl henüz bitmediği için 2026 değerleri Kasım dahil 12 aylık ortalamayla hesaplanır ve Aralık verisiyle kesinleşir.</li>
    <li><b>Tahmin ve teklif yılları.</b> 2026 ve 2027 için GSYH, kur ve enflasyon Orta Vadeli Program tahminleridir. Bu yıllardaki dönüşümler resmi tahminler gerçekleşmezse değişir.</li>
    <li><b>Stoklar.</b> Borç stoku, piyasa değeri gibi bir tarihteki büyüklükleri gösteren grafiklerde yalnız cari TL ve milli gelire oran gösterilir. Yıl sonu stokunu yıllık ortalama TÜFE veya kurla çevirmek yanıltıcı olur.</li>
    <li><b>Neden TÜFE?</b> Harcamaların "bugünün parasıyla" ne ettiğini göstermek için tüketici fiyatları kullanıldı. GSYH deflatörü ile hesaplanan reel değerler bundan biraz farklı çıkabilir; iki seri de aşağıdaki tabloda var.</li>
@@ -123,7 +125,7 @@
 
 <footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Veriler HMB, SBB, TÜİK, TCMB, SGK ve Sayıştay'ın resmî yayınlarından derlenmiştir. Rakamlar 9 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="karne.html">Bütçe karnesi</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a> · <a href="https://github.com/mfgyatirim/kamu-hesabi/issues/new" target="_blank" rel="noopener">Hata bildir / Veri öner</a> · <a href="english.html" lang="en" hreflang="en">English summary</a>.</p></div></footer>
 <div id="tip" role="status"></div>
-<script src="kh.js?v=6f7ed2e8"></script>
+<script src="kh.js?v=49f25324"></script>
 <script>
 {
 const {$,nf,esc}=KH;
@@ -146,17 +148,17 @@ const G=[
 ['Vergi harcaması','İstisna, muafiyet ve indirimler yüzünden alınmayan vergi. Bütçede gider olarak görünmez ama devletin vazgeçtiği gelirdir.','vergiler.html'],
 ['Devlet katkısı (SGK)','Bütçenin SGK\'ya, tahsil edilen malullük-yaşlılık-ölüm ve genel sağlık sigortası primlerinin dörtte biri kadar yaptığı yasal katkı (5510 sayılı Kanun, md. 81). SGK açığını kapatmak için yapılan transferlerden ayrı bir kalemdir.','sosyal-guvenlik.html'],
 ['GSYH (milli gelir)','Gayri safi yurt içi hasıla: bir yılda ülkede üretilen mal ve hizmetlerin toplam değeri. Cari fiyatlarla olanı tutarların büyüklüğünü karşılaştırmak için kullanılır.','#gorunum'],
-['TÜFE','Tüketici fiyat endeksi. Hanelerin satın aldığı mal ve hizmetlerin fiyat değişimini ölçer; "2025 fiyatıyla" görünümü bununla hesaplanır.','#gorunum'],
+['TÜFE','Tüketici fiyat endeksi. Hanelerin satın aldığı mal ve hizmetlerin fiyat değişimini ölçer; "2026 fiyatıyla" (bugünün parası) görünümü bununla hesaplanır.','#gorunum'],
 ['GSYH deflatörü','Ekonomide üretilen her şeyin fiyat değişimi. Cari GSYH\'nin reel GSYH\'ye oranıyla bulunur.','#seriler'],
 ['Üretici destek tahmini (PSE)','OECD\'nin çiftçiye yapılan toplam desteği ölçtüğü gösterge: bütçe ödemeleri ile iç fiyatın dünya fiyatından yüksek tutulmasından gelen desteğin toplamı.','tarim.html'],
 ['Dışa bağımlılık','Enerji arzının ithalatla karşılanan payı.','enerji.html#tedarik'],
 ];
 $('gloss').innerHTML=G.map(([t,d,l])=>`<dt id="s-${t.toLowerCase().replace(/[^a-zçğıöşü0-9]+/g,'-')}">${esc(t)}</dt><dd>${esc(d)}${l?` <a href="${l}">${l.startsWith('#')?'Yukarıda':'İlgili sayfa'} →</a>`:''}</dd>`).join('');
 const M=KH.MK;
-if(M){const yrs=M.gdp.map((_,i)=>M.y0+i);
- const H=['Yıl','GSYH, milyar TL','Ortalama kur, TL/$','Nüfus, milyon','TÜFE ortalaması, 2025=100','GSYH deflatörü, 2025=100'];
- $('tSer').innerHTML='<thead><tr>'+H.map((h,i)=>`<th${i?' class="num"':''}>${h}</th>`).join('')+'</tr></thead><tbody>'+yrs.map((y,i)=>`<tr${M.est&&y>=M.est?' class="est"':''}><td>${y}${M.est&&y>=M.est?' t':''}</td><td class="num">${nf(M.gdp[i],0)}</td><td class="num">${nf(M.usd[i],M.usd[i]<10?3:2)}</td><td class="num">${M.pop[i]?nf(M.pop[i]/1e6,2):'–'}</td><td class="num">${nf(M.cpi[i],M.cpi[i]<10?2:1)}</td><td class="num">${M.defl&&M.defl[i]?nf(M.defl[i],M.defl[i]<10?2:1):'–'}</td></tr>`).join('')+'</tbody>';
- $('serSrc').innerHTML=M.src||'';}
+if(M){const yrs=M.gdp.map((_,i)=>M.y0+i),c26=M.cpi[2026-M.y0],d26=M.defl&&M.defl[2026-M.y0];
+ const H=['Yıl','GSYH, milyar TL','Ortalama kur, TL/$','Nüfus, milyon','TÜFE ortalaması, 2026=100','GSYH deflatörü, 2026=100'];
+ $('tSer').innerHTML='<thead><tr>'+H.map((h,i)=>`<th${i?' class="num"':''}>${h}</th>`).join('')+'</tr></thead><tbody>'+yrs.map((y,i)=>{const cv=M.cpi[i]/c26*100,dv=M.defl&&M.defl[i]&&d26?M.defl[i]/d26*100:null;return `<tr${M.est&&y>=M.est?' class="est"':''}><td>${y}${M.est&&y>=M.est?' t':''}</td><td class="num">${nf(M.gdp[i],0)}</td><td class="num">${nf(M.usd[i],M.usd[i]<10?3:2)}</td><td class="num">${M.pop[i]?nf(M.pop[i]/1e6,2):'–'}</td><td class="num">${nf(cv,cv<10?2:1)}</td><td class="num">${dv!=null?nf(dv,dv<10?2:1):'–'}</td></tr>`}).join('')+'</tbody>';
+ $('serSrc').innerHTML=(M.src||'')+' 2026 TÜFE ortalaması Kasım dahil 12 aylık gerçekleşmeye dayanır; Aralık verisiyle kesinleşir.';}
 else $('tSer').outerHTML='<p>Seri yüklenemedi.</p>';
 }
 </script>

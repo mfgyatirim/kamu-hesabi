@@ -8,6 +8,8 @@
 <meta name="description" content="Sitedeki grafiklerin yıllık verisi bu sayfada bir arada. Her kutuya bir kelime yazın (ör…">
 <meta name="theme-color" content="#c8102e">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/caslon-700-lat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://mfgyatirim.github.io/kamu-hesabi/karsilastir.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kamu Hesabı">
@@ -23,7 +25,7 @@
 <meta name="twitter:description" content="Sitedeki grafiklerin yıllık verisi bu sayfada bir arada. Her kutuya bir kelime yazın (ör…">
 <meta name="twitter:image" content="https://mfgyatirim.github.io/kamu-hesabi/og-card.png">
 <!-- SEO:END -->
-<link rel="stylesheet" href="site.css?v=0975d4bf">
+<link rel="stylesheet" href="site.css?v=37795a28">
 </head>
 <body>
 <header class="mast band">
@@ -57,7 +59,7 @@
 <section class="band" id="ozet" style="border-top:0">
  <div class="wrap">
   <h1>Sitedeki yıllık serilerden en fazla üçünü seçip aynı grafikte karşılaştırın</h1>
-  <p class="dek">Sitedeki grafiklerin yıllık verisi bu sayfada bir arada. Her kutuya bir kelime yazın (ör. "faiz", "eğitim", "Diyanet") ve listeden bir seri seçin. Seriler varsayılan olarak ilk ortak yıl = 100 olacak şekilde endekslenir; böylece farklı birimdeki serilerin büyümesi aynı eksende karşılaştırılabilir. Tutarı TL olan serilerde 2025 fiyatlarıyla ve milli gelire oran görünümleri de açılır. Birimleri farklı seriler ham değerleriyle gösterilirken her biri kendi grafiğinde çizilir. İki serinin birlikte hareket etmesi aralarında neden-sonuç ilişkisi olduğunu göstermez.</p>
+  <p class="dek">Sitedeki grafiklerin yıllık verisi bu sayfada bir arada. Her kutuya bir kelime yazın (ör. "faiz", "eğitim", "Diyanet") ve listeden bir seri seçin. Seriler varsayılan olarak ilk ortak yıl = 100 olacak şekilde endekslenir; böylece farklı birimdeki serilerin büyümesi aynı eksende karşılaştırılabilir. Tutarı TL olan serilerde 2026 fiyatlarıyla ve milli gelire oran görünümleri de açılır. Birimleri farklı seriler ham değerleriyle gösterilirken her biri kendi grafiğinde çizilir. İki serinin birlikte hareket etmesi aralarında neden-sonuç ilişkisi olduğunu göstermez.</p>
   <div class="preset-bar" id="kPresets" role="group" aria-label="Hazır kıyaslamalar"></div>
   <div class="kp" id="kp"></div>
   <div class="kopt">
@@ -86,7 +88,7 @@
   <ul class="facts">
    <li><b>Hangi seriler var:</b> Sitedeki yıllık grafik ve tablolardan en az üç yıllık verisi bulunan tüm seriler (700'den fazla seri). Yılın yalnızca bir bölümünü kapsayan değerler (ör. "Eyl 26", "O–E 26") ve teklif yılları ("2027T") yıllık karşılaştırmada dışarıda bırakılır. Bazı serilerde son yıllar program ya da tahmin olabilir; ayrıntı serinin geldiği sayfada.</li>
    <li><b>Endeks:</b> Her seri seçilen başlangıç yılındaki değerine bölünüp 100 ile çarpılır. Başlangıç değeri sıfır ya da negatifse o seri endekslenemez.</li>
-   <li><b>2025 fiyatıyla ve milli gelire oran:</b> Yalnız tutarı TL olan serilerde (bin, milyon, milyar, trilyon TL). Dönüşümde sitenin <a href="yontem.html">yöntem sayfasındaki</a> TÜFE ve GSYH serileri kullanılıyor.</li>
+   <li><b>2026 fiyatıyla ve milli gelire oran:</b> Yalnız tutarı TL olan serilerde (bin, milyon, milyar, trilyon TL). Dönüşümde sitenin <a href="yontem.html">yöntem sayfasındaki</a> TÜFE (2026 yılı Kasım dahil 12 aylık ortalama; Aralık verisiyle kesinleşir) ve GSYH serileri kullanılıyor.</li>
    <li><b>Veri indirme:</b> Seçilen serilerin verisi grafiğin altındaki bağlantıyla CSV olarak indirilebilir. Tüm veri <a href="veri.json" data-zip>tek bir zip dosyasında</a>.</li>
   </ul>
  </div>
@@ -95,7 +97,7 @@
 
 <footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Veriler HMB, SBB, TÜİK, TCMB, SGK ve Sayıştay'ın resmî yayınlarından derlenmiştir. Rakamlar 9 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="karne.html">Bütçe karnesi</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a> · <a href="https://github.com/mfgyatirim/kamu-hesabi/issues/new" target="_blank" rel="noopener">Hata bildir / Veri öner</a> · <a href="english.html" lang="en" hreflang="en">English summary</a>.</p></div></footer>
 <div id="tip" role="status"></div>
-<script src="kh.js?v=6f7ed2e8"></script>
+<script src="kh.js?v=49f25324"></script>
 <script>
 {
 const {$,nf,esc,card,rows,svgCols,svgLines,stackBar,srcs,svgPN,dumb}=KH;
@@ -145,11 +147,12 @@ const search=(k,q)=>{const ul=$('ks'+k).querySelector('ul');const w=norm(q).spli
  const hit=S.filter(s=>w.every(x=>s.key.includes(x))).slice(0,40);ul.innerHTML=hit.length?hit.map(s=>`<li><button type="button" data-id="${s.id}">${esc(lab(s))}<small>${esc(s.pt)} · ${esc(s.unit||'birim yok')}</small></button></li>`).join(''):'<li><small style="padding:7px 8px;display:block">Sonuç yok</small></li>'};
 $('kp').innerHTML=[0,1,2].map(k=>`<div class="ks" id="ks${k}"><h3><i style="background:${COL[k]}"></i>${SLOT[k]}</h3><input type="search" placeholder="Ara: ör. faiz, eğitim, vergi" aria-label="${SLOT[k]} için ara"><ul></ul><div class="sel"></div><button type="button" class="clr" hidden>Kaldır</button></div>`).join('');
 [0,1,2].forEach(k=>{const b=$('ks'+k);const inp=b.querySelector('input');inp.addEventListener('input',()=>search(k,inp.value));b.querySelector('ul').addEventListener('click',e=>{const t=e.target.closest('button[data-id]');if(!t)return;pick(k,+t.dataset.id);inp.value='';search(k,'')});b.querySelector('.clr').addEventListener('click',()=>pick(k,null));renderSlot(k)});
-const MODES=[['idx','Endeks (başlangıç = 100)'],['raw','Ham değerler'],['real','2025 fiyatıyla'],['gdp','Milli gelire oranı']];
+const MODES=[['idx','Endeks (başlangıç = 100)'],['raw','Ham değerler'],['real','2026 fiyatıyla'],['gdp','Milli gelire oranı']];
 $('kmode').innerHTML=MODES.map(m=>`<button type="button" data-m="${m[0]}" aria-pressed="${m[0]===mode}">${m[1]}</button>`).join('');
 $('kmode').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b||b.disabled)return;mode=b.dataset.m;update()});
 $('ky0').addEventListener('change',()=>{y0=+$('ky0').value;update()});$('ky1').addEventListener('change',()=>{y1=+$('ky1').value;update()});
-const cv=(s,y,v)=>{const i=y-MK.y0;if(mode==='real')return MK.cpi[i]?v*s.tl*100/MK.cpi[i]:null;if(mode==='gdp')return MK.gdp[i]?v*s.tl/MK.gdp[i]*100:null;return v};
+const C26=MK.cpi[2026-MK.y0];
+const cv=(s,y,v)=>{const i=y-MK.y0;if(mode==='real')return MK.cpi[i]?v*s.tl*C26/MK.cpi[i]:null;if(mode==='gdp')return MK.gdp[i]?v*s.tl/MK.gdp[i]*100:null;return v};
 const axF=t=>{const st=t.ticks.length>1?t.ticks[1]-t.ticks[0]:1;const d=st>=1?0:st>=0.1?1:st>=0.01?2:3;return v=>nf(v,d)};
 const ticksFor=(lo,hi)=>{if(lo===hi){lo-=1;hi+=1}const st=nice((hi-lo)/4);const a=Math.floor(lo/st)*st,b=Math.ceil(hi/st)*st;const t=[];for(let v=a;v<=b+st/2;v+=st)t.push(+v.toFixed(10));return {min:a,max:b,ticks:t}};
 const update=()=>{[...$('kmode').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
@@ -158,7 +161,7 @@ const update=()=>{[...$('kmode').children].forEach(b=>b.setAttribute('aria-press
  if((mode==='real'||mode==='gdp')&&!allTL){mode='idx';return update()}
  if(!L.length){$('kmsg').textContent='Karşılaştırmak için en az bir seri seçin.';$('kone').hidden=true;$('kmult').hidden=true;return}
  let yrs=Object.keys(L[0].v).map(Number);L.slice(1).forEach(s=>{yrs=yrs.filter(y=>y in s.v)});
- if(mode==='real'||mode==='gdp')yrs=yrs.filter(y=>MK.cpi[y-MK.y0]!=null&&y<=MK.est-1);
+ if(mode==='real'||mode==='gdp')yrs=yrs.filter(y=>MK.cpi[y-MK.y0]!=null&&y<=MK.est);
  yrs.sort((a,b)=>a-b);
  if(yrs.length<2){$('kmsg').textContent='Seçilen serilerin ortak yılı yok ya da tek yıl ortak. Başka bir seri seçin.';$('kone').hidden=true;$('kmult').hidden=true;return}
  const opt=(el,cur)=>{el.innerHTML=yrs.map(y=>`<option${y===cur?' selected':''}>${y}</option>`).join('')};
@@ -167,7 +170,7 @@ const update=()=>{[...$('kmode').children].forEach(b=>b.setAttribute('aria-press
  const warn=[];let ser=L.map((s,k)=>({s,k,n:lab(s),c:COL[sel.indexOf(s)],v:Y.map(y=>cv(s,y,s.v[y]))}));
  if(mode==='idx'){ser=ser.filter(o=>{const b=o.v[0];if(!(b>0)){warn.push(lab(o.s)+' başlangıç yılında sıfır ya da negatif olduğu için endekslenemedi.');return false}o.v=o.v.map(v=>v/b*100);return true})}
  const sameUnit=L.every(s=>s.unit===L[0].unit);
- const uLab=mode==='idx'?'endeks, '+y0+' = 100':mode==='real'?'milyar TL, 2025 fiyatıyla':mode==='gdp'?'milli gelire oranı, %':(L[0].unit||'');
+ const uLab=mode==='idx'?'endeks, '+y0+' = 100':mode==='real'?'milyar TL, 2026 fiyatıyla':mode==='gdp'?'milli gelire oranı, %':(L[0].unit||'');
  const short=v=>{const a=Math.abs(v);return nf(v,a>=100?0:a>=10?1:a>=1?1:2)};
  const f=(v,e)=>e?(mode==='gdp'||L[0].unit==='%'&&mode==='raw'?'%':'')+short(v):mode==='gdp'?'%'+fmt(v):mode==='idx'?fmt(v,v>=100?0:1):mode==='real'?fmt(v)+' milyar TL':(L[0].unit==='%'?'%'+fmt(v):fmt(v)+(L[0].unit?' '+L[0].unit:''));
  const srcTxt=L.map(s=>`<a href="${esc(s.page)}">${esc(s.pt)}</a>: ${esc(s.title)}`).join(' · ');
@@ -180,7 +183,7 @@ const update=()=>{[...$('kmode').children].forEach(b=>b.setAttribute('aria-press
  $('kone').hidden=false;$('kmult').hidden=true;
  $('kt').textContent=(ser.length>1?'Seçilen seriler':lab(ser[0]?ser[0].s:L[0]))+', '+uLab;
  $('kkeys').innerHTML=ser.length>1?ser.map(o=>`<span><i style="background:${o.c}"></i>${esc(lab(o.s))}</span>`).join(''):'';
- $('ksrc').innerHTML=srcTxt+(mode==='real'?'. TÜFE ile 2025 fiyatlarına çevrildi.':mode==='gdp'?'. GSYH: TÜİK, SBB.':'.');
+ $('ksrc').innerHTML=srcTxt+(mode==='real'?'. 2026 yılı Kasım dahil 12 aylık TÜFE ortalamasıyla 2026 fiyatlarına çevrildi (Aralık verisiyle kesinleşir).':mode==='gdp'?'. GSYH: TÜİK, SBB.':'.');
  if(!ser.length){$('kone').hidden=true;return}
  const vs=ser.flatMap(o=>o.v).filter(v=>v!=null);const t=ticksFor(mode==='idx'?Math.min(...vs):Math.min(0,...vs),Math.max(...vs));
  svgLines('chK',cats,ser.map(o=>({n:o.n,c:o.c,v:o.v})),{...t,f,ax:mode==='gdp'?(v=>'%'+axF(t)(v)):axF(t),short:c=>'’'+c.slice(2),every:Math.max(1,Math.ceil(cats.length/8))});

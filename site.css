@@ -702,4 +702,8 @@ body.has-unit-bar .conv .cvn{display:inline-block;margin-left:0;font-size:12px;b
 .trust-box p{margin:0 0 8px;font-size:14.5px;line-height:1.55;max-width:78ch}
 .trust-box p:last-child{margin-bottom:0}
 
-@media print{#khProg,.kh-unit-bar,.hero-search-wrap,.topic-bar,.news-toggle,.thmbtn,.seg-tabs,.notifbtn,.kh-new-bar,.kh-notif-pop,#khTop,.shareb,.kh-ibtn,.kh-ipop,.live-strip,.preset-bar{display:none!important}}
+/* Performans: ekran altı bölümler kaydırıldıkça çizilir; baskı ve PDF'de kapalı */
+main > section.band:nth-of-type(n+3){content-visibility:auto;contain-intrinsic-size:auto 560px}
+:root.pdf-export main > section.band{content-visibility:visible!important}
+
+@media print{main > section.band{content-visibility:visible!important}#khProg,.kh-unit-bar,.hero-search-wrap,.topic-bar,.news-toggle,.thmbtn,.seg-tabs,.notifbtn,.kh-new-bar,.kh-notif-pop,#khTop,.shareb,.kh-ibtn,.kh-ipop,.live-strip,.preset-bar{display:none!important}}
