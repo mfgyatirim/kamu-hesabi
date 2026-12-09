@@ -12,6 +12,7 @@ const tr=v=>nf(v/1000,2)+' trilyon';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tip=$('tip');
 document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(!t){tip.style.opacity=0;return}tip.innerHTML=t.dataset.tip;const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY-h-10;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y<8)y=e.clientY+18;tip.style.left=Math.max(8,x)+'px';tip.style.top=y+'px';tip.style.opacity=1});
+addEventListener('scroll',()=>{if(tip)tip.style.opacity=0},{passive:true});
 const card=(l,v,d,src)=>`<div class="fg"><div class="l">${l}</div><div class="v">${v}</div>${d?`<div class="d">${d}</div>`:''}</div>`;
 const rows=(el,data,o={})=>{const max=o.max||Math.max(...data.map(r=>Math.max(r[1],o.two?r[2]||0:0)));$(el).innerHTML=data.map(r=>{const hl=o.hl&&o.hl(r)?' hl':'';const tipT=`<b>${esc(r[0])}</b><br>${o.tipf?o.tipf(r):o.f(r[1])}`;if(o.two)return `<div class="row${hl}" data-tip="${esc(tipT)}"><span>${esc(r[0])}</span><span class="bar two"><i style="width:${r[1]/max*100}%;background:${(hl&&o.hc)?o.hc:o.c1}"></i><i style="width:${r[2]/max*100}%;background:var(--base)"></i></span><span class="n">${o.f(r[1])}<small>${o.sub?o.sub(r):o.f(r[2])}</small></span></div>`;return `<div class="row${hl}" data-tip="${esc(tipT)}"><span>${esc(r[0])}</span><span class="bar"><i style="width:${r[1]/max*100}%${(hl&&o.hc)?';background:'+o.hc:o.c?';background:'+o.c:''}"></i></span><span class="n">${o.f(r[1])}${o.sub?`<small>${o.sub(r)}</small>`:''}</span></div>`}).join('');csvReg(el,data.map(r=>r[0]),[{n:o.csvn||'Değer',v:data.map(r=>r[1])}].concat(o.two?[{n:o.csvn2||'Değer 2',v:data.map(r=>r[2])}]:[]),{rows:1})};
 const obs=(s,d)=>{s._draw=d;if(s._ro)d();else{s._ro=new ResizeObserver(()=>s._draw());s._ro.observe(s)}};
@@ -309,7 +310,7 @@ const pdfSave=async btn=>{if(btn._busy)return;btn._busy=1;const t0=btn.textConte
   let page=1,y=20;
   addRunningHeader(1);
 
-  const ignoreEl=el=>el.matches&&el.matches('#khPdfOverlay,.conv,.dls,#tip,.sub,.pdfb,.pdfpr,.pdfsep,.pdfrow,.ctbl,.seg-tabs,.hero-search-wrap,.topic-bar,.news-toggle,#khProg,.kh-unit-bar,.kh-new-bar,#khNotifPop');
+  const ignoreEl=el=>el.matches&&el.matches('#khPdfOverlay,#khTop,.shareb,.conv,.dls,#tip,.sub,.pdfb,.pdfpr,.pdfsep,.pdfrow,.ctbl,.seg-tabs,.hero-search-wrap,.topic-bar,.news-toggle,#khProg,.kh-unit-bar,.kh-new-bar,#khNotifPop');
   const cap=(el,bg)=>html2canvas(el,{scale:1.75,backgroundColor:bg,logging:false,useCORS:true,imageTimeout:0,scrollX:0,scrollY:0,ignoreElements:ignoreEl});
 
   const secs=[...document.querySelectorAll('main section.band:not(.rel):not([data-no-pdf])')].filter(x=>x.offsetHeight>0);
@@ -400,7 +401,8 @@ const pdfSave=async btn=>{if(btn._busy)return;btn._busy=1;const t0=btn.textConte
 };
 const pdfInit=()=>{if(!document.querySelector('main section.band'))return;const mk=()=>{const b=document.createElement('button');b.type='button';b.className='csvdl pdfb';b.textContent='PDF indir';b.addEventListener('click',()=>pdfSave(b));return b};
  const mkPrint=()=>{const b=document.createElement('button');b.type='button';b.className='csvdl pdfpr';b.textContent='Yazdır (Vektörel PDF)';b.addEventListener('click',()=>window.print());return b};
- const dek=document.querySelector('main section .dek');if(dek){const u=dek.parentElement.querySelector('.upd');if(u){const sep=document.createElement('span');sep.className='pdfsep';sep.textContent=' · ';u.append(sep,mk(),' ',mkPrint())}else{const p=document.createElement('p');p.className='upd pdfrow';p.append(mk(),' ',mkPrint());dek.after(p)}}
+ const mkShare=()=>{const b=document.createElement('button');b.type='button';b.className='csvdl shareb';b.textContent='Linki kopyala';b.addEventListener('click',async()=>{const u=location.href;try{await navigator.clipboard.writeText(u);b.textContent='✓ Kopyalandı'}catch(e){const ta=document.createElement('textarea');ta.value=u;document.body.append(ta);ta.select();try{document.execCommand('copy');b.textContent='✓ Kopyalandı'}catch(_){b.textContent='Kopyalanamadı'}ta.remove()}setTimeout(()=>{b.textContent='Linki kopyala'},2000)});return b};
+ const dek=document.querySelector('main section .dek');if(dek){const u=dek.parentElement.querySelector('.upd');if(u){const sep=document.createElement('span');sep.className='pdfsep';sep.textContent=' · ';u.append(sep,mk(),' ',mkPrint(),' ',mkShare())}else{const p=document.createElement('p');p.className='upd pdfrow';p.append(mk(),' ',mkPrint(),' ',mkShare());dek.after(p)}}
  const fp=document.querySelector('footer p:last-child');if(fp){const b=mk();b.classList.add('fpdf');fp.append(' ',b)}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(pdfInit,30));else setTimeout(pdfInit,30);
 
@@ -549,7 +551,15 @@ document.querySelectorAll('.mainnav details').forEach(d=>d.addEventListener('tog
   const initProgress=()=>{
     if(document.getElementById('khProg'))return;
     const p=document.createElement('div');p.id='khProg';p.setAttribute('aria-hidden','true');document.body.append(p);
-    const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight;p.style.width=h>120?Math.min(100,Math.max(0,scrollY/h*100))+'%':'0'};
+    let topBtn=document.getElementById('khTop');
+    if(!topBtn){
+      topBtn=document.createElement('button');topBtn.type='button';topBtn.id='khTop';
+      topBtn.setAttribute('aria-label','Yukarı çık');topBtn.title='Başa dön';
+      topBtn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>';
+      topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+      document.body.append(topBtn);
+    }
+    const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight;p.style.width=h>120?Math.min(100,Math.max(0,scrollY/h*100))+'%':'0';topBtn.classList.toggle('on',scrollY>520)};
     addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd,{passive:true});upd();
   };
 
