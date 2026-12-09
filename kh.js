@@ -678,7 +678,30 @@ document.querySelectorAll('.mainnav details').forEach(d=>d.addEventListener('tog
     [/gerçekleşme/i,'Bütçe gerçekleşmesi','Yıl başında planlanan ödenek veya tahminden farklı olarak, devletin ilgili dönemde fiilen harcadığı veya tahsil ettiği kesin tutardır.'],
     [/bütçe ödeneği|başlang[ıi]ç ödeneği|bütçe hedefi/i,'Başlangıç ödeneği / Bütçe hedefi','TBMM\'de kabul edilen Bütçe Kanunu ile yıl başında harcama yetkisi verilen (veya tahsil edilmesi hedeflenen) tutardır.'],
     [/bütçe teklifi|2027 teklif/i,'Bütçe teklifi','Cumhurbaşkanlığı tarafından Ekim ayında TBMM\'ye sunulan ve henüz kanunlaşma/görüşme sürecindeki gelecek yıl bütçe tasarısıdır.'],
-    [/\btvf\b|varl[ıi]k fonu/i,'Türkiye Varlık Fonu (TVF)','Ziraat, Halkbank, VakıfBank, THY, BOTAŞ, TPAO, Türk Telekom ve Turkcell gibi stratejik kamu varlıklarını tek çatı altında yöneten kamu fonudur.']
+    [/\btvf\b|varl[ıi]k fonu/i,'Türkiye Varlık Fonu (TVF)','Ziraat, Halkbank, VakıfBank, THY, BOTAŞ, TPAO, Türk Telekom ve Turkcell gibi stratejik kamu varlıklarını tek çatı altında yöneten kamu fonudur.'],
+    [/yeniden değerleme|\bydo\b/i,'Yeniden Değerleme Oranı (YDO)','Her yıl Ekim ayında açıklanan 12 aylık ortalama üretici enflasyonuna (Yİ-ÜFE) göre belirlenen ve ertesi yılın harç, vergi dilimi, MTV ve trafik cezalarının artış tavanını belirleyen resmî orandır.'],
+    [/\bimei\b/i,'IMEI kayıt harcı','Yurt dışından yolcu beraberinde getirilen cep telefonlarının Türkiye\'deki mobil şebekelerde kullanılabilmesi için devlete ödenen tek seferlik kayıt harcıdır.'],
+    [/trafik.*ceza|idari para ceza|para ceza/i,'Para cezaları (05.3)','Merkezi yönetim bütçesinde vergi cezaları, trafik/çevre gibi idari para cezaları ve mahkemelerin kestiği adli para cezalarının toplandığı gelir kalemidir.'],
+    [/tahakkuk|tahsilat/i,'Tahakkuk ve tahsilat farkı','Tahakkuk, devletin kestiği ve alacağı doğan toplam tutardır; tahsilat ise o yıl kasaya gerçekten giren nakit paradır. Ceza ve vergilerde iki tutar arasında büyük fark olabilir.'],
+    [/hazine yard[ıi]m[ıi]|siyasi parti/i,'Siyasi partilere Hazine yardımı','2820 sayılı Kanun gereği son genel seçimde barajı aşan partilere genel bütçe gelirlerinin binde 2\'si oranında her yıl yapılan bütçe ödemesidir (yerel seçim yılında 2 kat, genel seçim yılında 3 kat).'],
+    [/\btbmm\b/i,'TBMM bütçesi','Türkiye Büyük Millet Meclisi\'nin milletvekili ödenekleri, personel, yasama faaliyetleri, yerleşke ve idari giderlerini kapsayan genel bütçe ödeneğidir.'],
+    [/\bkyk\b|burs.*kredi|lisans burs/i,'KYK burs ve öğrenim kredisi','Gençlik ve Spor Bakanlığı\'nın üniversite öğrencilerine her ay ödediği destektir. Burs karşılıksızdır; öğrenim kredisi ise mezuniyet sonrası geri ödenir (2022\'den beri faizsiz/anapara kadar).'],
+    [/beyin göçü/i,'Yükseköğretim beyin göçü','Türkiye\'de lisans diploması aldıktan sonra yurt dışına yerleşen mezunların toplam mezunlara oranını ölçen TÜİK istatistiğidir.'],
+    [/örgün öğrenci/i,'Örgün öğretim öğrencisi','Açık öğretim ve uzaktan eğitim hariç, kampüste yüz yüze ön lisans, lisans, yüksek lisans veya doktora eğitimi alan öğrenci sayısıdır.'],
+    [/devlet üniversite|üniversiteler/i,'Devlet üniversitesi bütçesi','Özel bütçeli kamu idaresi statüsündeki 129 devlet üniversitesinin Hazine yardımı ve öz gelirlerinden oluşan yıllık harcama yetkisidir; büyük kısmı akademisyen maaşı ve üniversite hastanelerine gider.'],
+    [/asgari ücret/i,'Net ve brüt asgari ücret','Bir işçiye yasal olarak ödenebilecek en düşük aylık ücrettir. Brüt ücretten SGK ve işsizlik primi kesilir; 2022\'den beri asgari ücret düzeyine kadar gelir ve damga vergisi alınmaz.'],
+    [/en düşük emekli/i,'En düşük emekli aylığı (taban aylık)','Kök aylığı düşük kalan SSK ve Bağ-Kur emeklilerinin eline geçecek tutarın yasal bir tabana tamamlanmasıdır; aradaki fark Hazine tarafından bütçeden karşılanır.'],
+    [/memur maaş|personel gider/i,'Personel giderleri','Merkezi yönetim kapsamındaki kadrolu memur, sözleşmeli personel ve kamu işçilerine ödenen maaş, ek ödeme ve tazminatların toplamıdır.'],
+    [/faiz gider|faiz ödeme|borç faiz|iç borç faiz/i,'Faiz giderleri','Devletin önceki yıllarda aldığı iç ve dış borçlar için yatırımcılara ve bankalara ödediği faiz tutarıdır. Ana para ödemesi bu rakama dahil değildir; bütçe harcaması sayılmaz.'],
+    [/bütçe aç[ıi]ğ[ıi]|bütçe dengesi/i,'Bütçe dengesi (açık / fazla)','Devletin bir yılda topladığı toplam gelirlerden yaptığı toplam harcamalar çıkarıldığında kalan farktır. Harcama gelirden fazlaysa bütçe açığı oluşur ve borçlanmayla kapatılır.'],
+    [/borç stoku|iç borç|d[ıi]ş borç/i,'Merkezi yönetim borç stoku','Devletin yurt içi piyasalardan (iç borç) ve uluslararası piyasalardan (dış borç / eurobond) borçlanıp henüz vadesi gelmemiş toplam anapara borcudur.'],
+    [/2025 fiyat[ıi]|reel\s*tl|enflasyondan ar[ıi]nd/i,'Reel değer (2025 fiyatıyla)','Enflasyonun yarattığı şişkinliği temizleyip geçmiş yıllardaki tutarları bugünün alım gücüyle kıyaslamayı sağlayan hesaptır.'],
+    [/cari\s*tl|cari fiyat/i,'Cari TL (Nominal değer)','O yılın kendi etiket fiyatlarıyla, enflasyondan arındırılmamış ham lira tutarıdır. Yüksek enflasyon yıllarında tek başına büyüme göstergesi olarak yanıltıcı olabilir.'],
+    [/harçlar|pasaport|defter bedeli/i,'Harç ve değerli kağıt bedeli','Devletin sunduğu pasaport, ehliyet, tapu, noter ve yargı gibi resmî işlemlerden aldığı bedeldir. Pasaportta harç ve sabit defter bedeli ayrı toplanır.'],
+    [/damga vergisi/i,'Damga vergisi','Sözleşmeler, maaş bordroları, ihale kararları ve resmî kâğıtlar üzerinden binde oranlarla veya maktu olarak alınan dolaylı vergidir.'],
+    [/karş[ıi]lama oran[ıi]/i,'Gelirin gideri karşılama oranı','Bir ilde toplanan merkezi yönetim gelirlerinin, o ilde yapılan merkezi yönetim harcamalarına oranıdır. %100 üzeri o ilde harcanandan fazla gelir toplandığını gösterir.'],
+    [/merkezi yönetim/i,'Merkezi yönetim bütçesi','Bakanlıklar (genel bütçe), üniversiteler/KGM/DSİ gibi özel bütçeli idareler ve BDDK/EPDK gibi düzenleyici kurumlardan oluşan ana devlet bütçesidir; belediyeler ve KİT\'ler dışındadır.'],
+    [/kişi baş[ıi]/i,'Kişi başı tutar','Toplam kamu harcamasının, verginin veya borcun Türkiye nüfusuna (86,1 milyon) bölünmesiyle bulunan ortalama bireysel karşılıktır.']
   ];
   const findInfo=txt=>{
     const hits=[],used=new Set();
@@ -714,6 +737,7 @@ document.querySelectorAll('.mainnav details').forEach(d=>d.addEventListener('tog
       b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.stopPropagation();e.preventDefault();openPop(b,items)}});
       return b;
     };
+    const cleanSrc=el=>{if(!el)return'';return [...el.childNodes].filter(n=>!(n.classList&&(n.classList.contains('dls')||n.classList.contains('kh-ibtn')))).map(n=>n.textContent).join('').replace(/\s+/g,' ').trim()};
     /* 1. Grafik renk açıklamalarındaki (.keys > span) kavramların yanına (i) ekle */
     root.querySelectorAll('.keys > span').forEach(sp=>{
       if(sp.querySelector('.kh-ibtn'))return;
@@ -722,19 +746,31 @@ document.querySelectorAll('.mainnav details').forEach(d=>d.addEventListener('tog
       const hits=findInfo(txt);
       if(hits.length)sp.append(mkBtn([hits[0]],hits[0][0]));
     });
-    /* 2. Grafik / tablo başlıklarında (h3) geçen kavramlar için başlık yanına (i) ekle (lejantta zaten yoksa) */
+    /* 2. Özet KPI kartlarındaki (.fg .l) ekonomik terimlerin yanına (i) ekle */
+    root.querySelectorAll('.fg .l').forEach(lbl=>{
+      if(lbl.querySelector('.kh-ibtn'))return;
+      const hits=findInfo(lbl.textContent);
+      if(hits.length)lbl.append(mkBtn([hits[0]],hits[0][0]));
+    });
+    /* 3. Her grafik / tablo başlığına (h3) mutlaka bilgi kutucuğu (i) ekle */
     root.querySelectorAll('main h3').forEach(h3=>{
-      if(h3.querySelector('.kh-ibtn'))return;
-      let next=h3.nextElementSibling,hasVisual=false,legTxt='';
-      for(let step=0;step<4&&next;step++){
+      if(h3.querySelector('.kh-ibtn')||h3.closest('.route-card,.tool-card,.topic,.ks'))return;
+      let next=h3.nextElementSibling,hasVisual=false,legTxt='',srcEl=null;
+      for(let step=0;step<5&&next;step++){
         if(next.classList.contains('keys'))legTxt+=' '+next.textContent;
-        if(next.matches('.fig,.rows,.tw,.sbar,[id^="sb"],[id^="r"],[id^="ch"]')){hasVisual=true;break}
+        if(next.matches('.fig,.rows,.tw,.sbar,.dumb,[id^="sb"],[id^="r"],[id^="ch"]')){hasVisual=true}
+        if(hasVisual&&next.classList.contains('src')){srcEl=next;break}
         if(/^H[23]$/.test(next.tagName))break;
         next=next.nextElementSibling;
       }
       if(!hasVisual)return;
       const legTitles=new Set(findInfo(legTxt).map(x=>x[0]));
-      const hits=findInfo(h3.textContent).filter(x=>!legTitles.has(x[0]));
+      let hits=findInfo(h3.textContent).filter(x=>!legTitles.has(x[0]));
+      if(!hits.length){
+        const st=cleanSrc(srcEl);
+        if(st&&st.length>12)hits=[['Bu grafik / tablo neyi gösterir?',st.length>260?st.slice(0,257)+'…':st]];
+        else hits=findInfo(h3.textContent+' '+legTxt);
+      }
       if(hits.length)h3.append(mkBtn(hits,hits[0][0]));
     });
     document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!e.target.closest('.kh-ibtn'))close()});
