@@ -1,0 +1,144 @@
+#!/usr/bin/env node
+/**
+ * Kamu Hesabı — Resmi Veri Güncellik Kontrol Aracı
+ *
+ * Kullanım:
+ *   node scripts/guncellik-kontrol.mjs
+ *   node scripts/guncellik-kontrol.mjs --tarih=2026-12-15
+ *   node scripts/guncellik-kontrol.mjs --json
+ *   node scripts/guncellik-kontrol.mjs --sync-bildirim
+ *
+ * Yaptıkları:
+ *   1. takvim.html içindeki resmi/tahmini veri yayın takvimini (veriTakvimi) okur.
+ *   2. kh.js içindeki sayfa bazlı son güncelleme tarihlerini (UPD) okur.
+ *   3. Tarihi gelmiş ama ilgili sayfası henüz güncellenmemiş resmi yayınları listeler.
+ *   4. Önümüzdeki 7 gün ve 30 gün içindeki kritik veri açıklamalarını gösterir.
+ *   5. --sync-bildirim verilirse data/bildirim.json içindeki yaklaşan yayınları günceller.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+const TAKVIM_PATH = path.join(ROOT, "takvim.html");
+const KH_PATH = path.join(ROOT, "kh.js");
+const BILDIRIM_PATH = path.join(ROOT, "data", "bildirim.json");
+
+const args = process.argv.slice(2);
+const tarihArg = args.find((a) => a.startsWith("--tarih="));
+const asJson = args.includes("--json");
+const syncBildirim = args.includes("--sync-bildirim");
+
+const TODAY = tarihArg ? tarihArg.slice(8) : new Date().toISOString().slice(0, 10);
+
+function daysDiff(isoA, isoB) {
+  const a = new Date(isoA + "T00:00:00Z").getTime();
+  const b = new Date(isoB + "T00:00:00Z").getTime();
+  return Math.round((a - b) / 86400000);
+}
+
+// 1. Parse veriTakvimi from takvim.html safely in an isolated VM context
+const takvimHtml = fs.readFileSync(TAKVIM_PATH, "utf8");
+const tvMatch = takvimHtml.match(/const\s+veriTakvimi\s*=\s*(\[[\s\S]*?\n\]);/);
+if (!tvMatch) {
+  console.error("Hata: takvim.html içinde veriTakvimi bulunamadı.");
+  process.exit(1);
+}
+const veriTakvimi = vm.runInNewContext(tvMatch[1]);
+
+// 2. Parse UPD from kh.js
+const khCode = fs.readFileSync(KH_PATH, "utf8");
+const updMatch = khCode.match(/\/\*UPD\*\/([\s\S]*?)\/\*UPD\*\//);
+const UPD = updMatch ? JSON.parse(updMatch[1]) : {};
+
+// 3. Classify releases relative to TODAY
+const guncellemeGerekli = [];
+const bugun = [];
+const gelecek7Gun = [];
+const gelecek30Gun = [];
+
+for (const item of veriTakvimi) {
+  const diff = daysDiff(item.tarih, TODAY);
+  const pageFile = (item.sayfa || "index").replace(/\.html$/, "") + ".html";
+  const lastUpdated = UPD[pageFile] || "2026-12-09";
+  const row = {
+    tarih: item.tarih,
+    gunFarki: diff,
+    ad: item.ad,
+    kurum: item.kurum,
+    durum: item.durum,
+    sayfa: pageFile,
+    sayfaSonGuncelleme: lastUpdated,
+    kaynak: item.kaynak,
+  };
+
+  if (diff === 0) {
+    bugun.push(row);
+    if (lastUpdated < item.tarih) guncellemeGerekli.push(row);
+  } else if (diff < 0 && lastUpdated < item.tarih) {
+    // Yayın tarihi geçmiş ama ilgili sayfa o tarihten sonra güncellenmemiş
+    guncellemeGerekli.push(row);
+  } else if (diff > 0 && diff <= 7) {
+    gelecek7Gun.push(row);
+  } else if (diff > 7 && diff <= 30) {
+    gelecek30Gun.push(row);
+  }
+}
+
+// Optional: update data/bildirim.json "yaklasan" list
+if (syncBildirim && fs.existsSync(BILDIRIM_PATH)) {
+  const b = JSON.parse(fs.readFileSync(BILDIRIM_PATH, "utf8"));
+  const nextItems = [...bugun, ...gelecek7Gun, ...gelecek30Gun]
+    .filter((r) => !/Hazine iç borçlanma ihalesi/i.test(r.ad))
+    .slice(0, 4)
+    .map((r) => ({
+      tarih: r.tarih,
+      ad: r.ad.replace(/\s*–.*$/, "").slice(0, 72),
+      kurum: r.kurum,
+      sayfa: r.sayfa,
+    }));
+  b.yaklasan = nextItems;
+  fs.writeFileSync(BILDIRIM_PATH, JSON.stringify(b, null, 2) + "\n", "utf8");
+}
+
+const report = {
+  kontrolTarihi: TODAY,
+  toplamTakvimKaydi: veriTakvimi.length,
+  guncellemeGerekliSayisi: guncellemeGerekli.length,
+  guncellemeGerekli,
+  bugun,
+  gelecek7Gun,
+  gelecek30GunSayisi: gelecek30Gun.length,
+};
+
+if (asJson) {
+  console.log(JSON.stringify(report, null, 2));
+  process.exit(0);
+}
+
+console.log(`\n=== KAMU HESABI VERİ GÜNCELLİK RAPORU (${TODAY}) ===`);
+console.log(`Takvimdeki toplam kayıt: ${veriTakvimi.length}`);
+
+if (guncellemeGerekli.length > 0) {
+  console.log(`\n[!] GÜNCELLEME GEREKLİ (${guncellemeGerekli.length} resmi yayın açıklandı / bugün açıklanıyor):`);
+  for (const r of guncellemeGerekli) {
+    console.log(`  - ${r.tarih} | ${r.kurum} | ${r.ad}`);
+    console.log(`    Etkilenen sayfa: ${r.sayfa} (son güncelleme: ${r.sayfaSonGuncelleme})`);
+    console.log(`    Kaynak: ${r.kaynak}`);
+  }
+} else {
+  console.log("\n[✓] Bugün itibarıyla bekleyen / gecikmiş resmi veri güncellemesi yok!");
+}
+
+if (gelecek7Gun.length > 0) {
+  console.log(`\n[→] ÖNÜMÜZDEKİ 7 GÜNDE GELECEK VERİLER (${gelecek7Gun.length}):`);
+  for (const r of gelecek7Gun) {
+    const gun = r.gunFarki === 1 ? "Yarın" : `${r.gunFarki} gün sonra`;
+    console.log(`  - ${r.tarih} (${gun}) | ${r.kurum} | ${r.ad} -> ${r.sayfa}`);
+  }
+}
+
+console.log(`\n[i] Önümüzdeki 8–30 gün içinde toplam ${gelecek30Gun.length} ek resmi veri yayını var.`);
+console.log("    İpucu: Yeni veri ekledikten sonra 'node scripts/build.mjs' çalıştırın.\n");

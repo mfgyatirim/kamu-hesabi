@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamu Hesabı: Bütçe Simülatörü</title>
+<!-- SEO:START -->
+<meta name="description" content="Bu sayfada 2027 merkezi yönetim bütçe teklifinin her gider ve gelir kalemini yüzde olarak artırıp azaltabilir, bütçe açığının ve faiz dışı dengenin nasıl…">
+<meta name="theme-color" content="#c8102e">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://mfgyatirim.github.io/kamu-hesabi/butce-simulatoru.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kamu Hesabı">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Kamu Hesabı: Bütçe Simülatörü">
+<meta property="og:description" content="Bu sayfada 2027 merkezi yönetim bütçe teklifinin her gider ve gelir kalemini yüzde olarak artırıp azaltabilir, bütçe açığının ve faiz dışı dengenin nasıl…">
+<meta property="og:url" content="https://mfgyatirim.github.io/kamu-hesabi/butce-simulatoru.html">
+<meta property="og:image" content="https://mfgyatirim.github.io/kamu-hesabi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kamu Hesabı: Bütçe Simülatörü">
+<meta name="twitter:description" content="Bu sayfada 2027 merkezi yönetim bütçe teklifinin her gider ve gelir kalemini yüzde olarak artırıp azaltabilir, bütçe açığının ve faiz dışı dengenin nasıl…">
+<meta name="twitter:image" content="https://mfgyatirim.github.io/kamu-hesabi/og-card.png">
+<!-- SEO:END -->
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="mast band">
+ <div class="wrap">
+  <a class="logo" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="3" width="24" height="20" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M13 3v20M5 9h5M5 13h5M5 17h5M16 9h5M16 13h5M16 17h5" stroke="#fff" stroke-width="1.6"/></svg>Kamu Hesabı</a>
+  <nav class="mainnav" aria-label="Sayfalar"><a href="index.html">Genel Bakış</a><details class="dd" name="mn"><summary class="cur">Araçlar</summary><div class="menu mega1"><div class="mcol"><div class="mgrp">Etkileşimli Hesaplayıcılar</div><a href="vergim.html"><span>Vergim Nereye Gidiyor?</span><small>Maaş ve harcamana göre kişisel vergi dökümü</small></a><a href="butce-simulatoru.html" aria-current="page"><span>Bütçe Simülatörü</span><small>2027 bütçe gelir ve giderlerini kendin değiştir</small></a><a href="enflasyon.html"><span>Enflasyon Hesaplayıcısı</span><small>Geçmiş bir tutarın bugünkü karşılığı</small></a><a href="il.html"><span>İl İl Kamu Haritası</span><small>81 ilde vergi, harcama ve yatırım karşılaştırması</small></a><a href="karsilastir.html"><span>Serileri Karşılaştır</span><small>450 yıllık seriden 3'ünü aynı grafikte kıyasla</small></a><a href="takvim.html"><span>Veri Yayın Takvimi</span><small>Yaklaşan resmi bütçe ve veri tarihleri</small></a></div></div></details><details class="dd" name="mn"><summary>Harcamalar</summary><div class="menu mega"><div class="mcol"><div class="mgrp">Bütçe & Yönetim</div><a href="kurum-butce.html"><span>Kurum Kurum Bütçe</span></a><a href="butce-uygulama.html"><span>Bütçe Nasıl Uygulanıyor</span></a><a href="tasarruf.html"><span>Kamuda Tasarruf Tedbirleri</span></a><a href="ihale.html"><span>Kamu İhaleleri</span></a><a href="yatirim.html"><span>Kamu Yatırımları</span></a><a href="belediyeler.html"><span>Belediyeler</span></a><a href="calisanlar.html"><span>Kamu Çalışanları</span></a></div><div class="mcol"><div class="mgrp">Sosyal & Yaşam</div><a href="saglik.html"><span>Sağlık</span></a><a href="egitim.html"><span>Eğitim</span></a><a href="sosyal-guvenlik.html"><span>Sosyal Güvenlik</span></a><a href="sosyal-yardim.html"><span>Sosyal Yardımlar</span></a><a href="emeklilik.html"><span>Emeklilik</span></a><a href="kultur.html"><span>Kültür, Spor ve Din</span></a><a href="konut.html"><span>Konut ve TOKİ</span></a></div><div class="mcol"><div class="mgrp">Güvenlik, Altyapı & Çevre</div><a href="savunma.html"><span>Savunma</span></a><a href="adalet.html"><span>Adalet ve Güvenlik</span></a><a href="ulastirma.html"><span>Ulaştırma ve Altyapı</span></a><a href="enerji.html"><span>Enerji: Sübvansiyon & İthalat</span></a><a href="tarim.html"><span>Tarım Destekleri</span></a><a href="arge.html"><span>Ar-Ge ve Bilim</span></a><a href="afet.html"><span>Afet ve Deprem</span></a><a href="iklim.html"><span>İklim ve Çevre</span></a></div></div></details><details class="dd" name="mn"><summary>Gelir ve Borç</summary><div class="menu mega mega2"><div class="mcol"><div class="mgrp">Vergiler & Teşvikler</div><a href="vergiler.html"><span>Vergiler</span></a><a href="vergi-harcamalari.html"><span>Vergi Harcamaları</span></a><a href="vergi-aflari.html"><span>Vergi Yapılandırmaları ve Aflar</span></a><a href="tesvikler.html"><span>Teşvikler ve Destekler</span></a><a href="dis-ticaret.html"><span>Dış Ticaret ve Devlet</span></a><a href="fon.html"><span>Bütçe Dışı Fonlar</span></a></div><div class="mcol"><div class="mgrp">Borç, Kur & Denetim</div><a href="borclanma.html"><span>Borçlanma</span></a><a href="merkez-bankasi.html"><span>Merkez Bankası ve KKM</span></a><a href="kosullu.html"><span>Koşullu Yükümlülükler</span></a><a href="sayistay.html"><span>Sayıştay Denetimleri</span></a><a href="dunya.html"><span>Türkiye ve Dünya</span></a></div></div></details><details class="dd" name="mn"><summary>Şirketler</summary><div class="menu mega1"><div class="mcol"><div class="mgrp">Kamu Şirketleri & Ortaklıklar</div><a href="kit.html"><span>KİT'ler</span><small>BOTAŞ, TCDD, TMO ve kamu işletmeleri</small></a><a href="tvf.html"><span>Varlık Fonu</span><small>37 şirket, bilanço ve çalışanlar</small></a><a href="kamu-bankalari.html"><span>Kamu Bankaları</span><small>Ziraat, Halkbank, VakıfBank</small></a><a href="koi.html"><span>Kamu-Özel İşbirliği</span><small>Köprü, otoyol ve şehir hastaneleri</small></a><a href="ozellestirme.html"><span>Özelleştirme ve Taşınmazlar</span><small>1986'dan bugüne satışlar</small></a></div></div></details><a href="english.html" lang="en" hreflang="en">English</a></nav>
+ </div>
+</header>
+<div class="sub band"><nav class="scroll wrap" aria-label="Bölümler"><a href="#sim">Simülatör</a><a href="#kapat">Açığı kapatmak</a><a href="#sapma">Hedeften sapmalar</a><a href="#yillar">2027–2029</a><a href="#nasil">Nasıl çalışır?</a><a href="#kaynaklar">Kaynaklar</a></nav></div>
+
+<main>
+<section class="band" id="ozet" style="border-top:0">
+ <div class="wrap">
+  <h1>2027 bütçesini kendiniz kurun: teklifte 23,4 trilyon lira gelire karşılık 27,3 trilyon lira harcama var; açık milli gelirin %3,5'i</h1>
+  <p class="dek">Bu sayfada 2027 merkezi yönetim bütçe teklifinin her gider ve gelir kalemini yüzde olarak artırıp azaltabilir, bütçe açığının ve faiz dışı dengenin nasıl değiştiğini görebilirsiniz. Başlangıç değerleri Strateji ve Bütçe Başkanlığı'nın 2027 Bütçe Gerekçesi'ndeki resmi rakamlar. Simülatör yalnızca toplama ve çıkarma yapıyor: bir verginin artmasının tüketimi, büyümeyi ya da faizi nasıl etkileyeceğini hesaba katmıyor. Hangi kalemin değişmesi gerektiğine dair bir öneri içermiyor.</p>
+  <div class="figs" id="figs" style="margin-top:24px"></div>
+ </div>
+</section>
+
+<section class="band alt" id="sim">
+ <div class="wrap">
+  <h2>Kalemleri değiştirin, açığın nasıl değiştiğini görün</h2>
+  <p class="note" style="max-width:75ch">Kaydırıcıyla ya da kutuya yazarak her kalemi −%50 ile +%50 arasında değiştirebilirsiniz. Değerler milyar lira. "Senaryoyu metin olarak kopyala" düğmesi değişikliklerinizi ve sonucu paylaşılabilir bir metin olarak panoya alır.</p>
+  <div class="simtop">
+   <span class="note">Örnek senaryolar:</span>
+   <button type="button" class="simbtn" data-pre="vergi5">Vergi geliri hedefin %5 altında kalırsa</button>
+   <button type="button" class="simbtn" data-pre="faiz20">Faiz gideri %20 fazla çıkarsa</button>
+   <button type="button" class="simbtn" data-pre="fdg5">Faiz dışı giderler %5 aşılırsa</button>
+   <button type="button" class="simbtn" data-pre="sifir">Sıfırla</button>
+  </div>
+  <div class="vgrid" style="margin-top:18px">
+   <div>
+    <h3 class="h3">Giderler <span class="note" id="gTot"></span></h3>
+    <div id="gRows"></div>
+    <h3 class="h3" style="margin-top:34px">Gelirler <span class="note" id="rTot"></span></h3>
+    <p class="note" style="margin:0 0 6px">Vergi gelirleri</p>
+    <div id="vRows"></div>
+    <p class="note" style="margin:22px 0 6px">Vergi dışı gelirler</p>
+    <div id="nRows"></div>
+    <h3 class="h3" style="margin-top:34px">Milli gelir</h3>
+    <div id="mRows"></div>
+    <p class="note">Milli gelir tahmini yalnızca oranları değiştirir; bütçe kalemlerini etkilemez.</p>
+   </div>
+   <div class="vout" id="out">
+    <div class="cards simres" id="res"></div>
+    <h3 class="h3" style="margin-top:26px">Bütçe dengesinin milli gelire oranı</h3>
+    <div class="fig" style="height:260px"><svg id="chHist" role="img" aria-label="Bütçe dengesinin milli gelire oranı, 2020–2027 ve senaryonuz"></svg></div>
+    <p class="src">Son sütun (koyu) sizin senaryonuz; "2026 t" yıl sonu tahmini, "2027 t" teklif (açık renkte). Kaynak: HMB bütçe gerçekleşme raporları, 2027 Bütçe Gerekçesi, Orta Vadeli Program 2027–2029 (milli gelir); oranlar (hesap)</p>
+    <h3 class="h3" style="margin-top:22px">Değişiklikleriniz</h3>
+    <div id="chg"><p class="note">Henüz bir kalemi değiştirmediniz.</p></div>
+    <div class="simtop" style="margin-top:14px"><button type="button" class="simbtn" id="copy">Senaryoyu metin olarak kopyala</button><span class="note" id="copied" aria-live="polite"></span></div>
+   </div>
+  </div>
+  <a class="vbar" href="#out" id="vbar"><b id="vbarL">Bütçe dengesi</b><span id="vbarR"></span></a>
+ </div>
+</section>
+<section class="band" id="kapat">
+ <div class="wrap">
+  <h2>Açığı tek bir kalemle kapatmak için vergi gelirinin %19,4 artması ya da faiz dışı harcamanın %16,6 azalması gerekirdi</h2>
+  <p class="note" style="max-width:75ch">Tablo, 2027 teklifindeki 3,87 trilyon liralık açığın tek başına o kalemle kapatılması için kalemin yüzde kaç değişmesi gerektiğini gösteriyor (hesap). Giderlerde "yetmez" notu, kalem tamamen kaldırılsa bile açığın kapanmayacağı anlamına geliyor. Bu bir aritmetik ölçü; ekonomik etkiler hesaba katılmadı.</p>
+  <div class="g2e">
+   <div>
+    <h3 class="h3">Giderlerde gereken azalış</h3>
+    <div class="tw"><table id="tKapG"><thead><tr><th>Kalem</th><th class="num">2027 teklifi, milyar TL</th><th class="num">Gereken azalış</th></tr></thead><tbody></tbody></table></div>
+   </div>
+   <div>
+    <h3 class="h3">Gelirlerde gereken artış</h3>
+    <div class="tw"><table id="tKapR"><thead><tr><th>Kalem</th><th class="num">2027 teklifi, milyar TL</th><th class="num">Gereken artış</th></tr></thead><tbody></tbody></table></div>
+   </div>
+  </div>
+  <p class="src">Kaynak: 2027 Bütçe Gerekçesi, Tablo 1 (merkezi yönetim bütçe dengesi) ve genel bütçe vergi gelirleri tablosu; gereken değişim = açık ÷ kalem (hesap)</p>
+ </div>
+</section>
+<section class="band alt" id="sapma">
+ <div class="wrap">
+  <h2>Vergi tahminleri son yedi yılda −%8,6 ile +%26 arasında saptı; teklifte %1'lik sapma 199 milyar liraya denk</h2>
+  <p class="note" style="max-width:75ch">Bütçe rakamları tahmindir. Aşağıdaki birinci tablo, geçmiş yıllarda genel bütçe vergi gelirinin bütçe kanunundaki tahminden ne kadar saptığını gösteriyor. İkinci tablo, 2027 teklifinde her ana kalemdeki %1'lik ve %10'luk sapmanın açığı kaç lira değiştireceğini veriyor (hesap).</p>
+  <div class="g2e">
+   <div>
+    <h3 class="h3">Vergi geliri: bütçe tahmini ve gerçekleşme</h3>
+    <div class="tw"><table id="tHit"><thead><tr><th>Yıl</th><th class="num">Bütçe tahmini, milyar TL</th><th class="num">Gerçekleşme, milyar TL</th><th class="num">Sapma</th></tr></thead><tbody></tbody></table></div>
+    <p class="src">Genel bütçe vergi gelirleri, iadeler dahil (brüt); bütçe tahmini ile yıl sonu tahsilatı. Kaynak: GİB, Tablo 31; 2020–2025 için 2027 Bütçe Gerekçesi'ndeki tahmin ve gerçekleşme tablosuyla aynı. Vergiler sayfasındaki tabloyla aynı veri</p>
+   </div>
+   <div>
+    <h3 class="h3">2027 teklifinde sapmanın açığa etkisi</h3>
+    <div class="tw"><table id="tSap"><thead><tr><th>Kalem</th><th class="num">%1 sapma, milyar TL</th><th class="num">%10 sapma, milyar TL</th><th class="num">%10 sapmada açık / milli gelir</th></tr></thead><tbody></tbody></table></div>
+    <p class="src">Gider kalemlerinde sapma yukarı, gelir kalemlerinde aşağı yönlü alındı; ikisi de açığı büyütür. Teklifteki açık / milli gelir: −%3,5 (hesap)</p>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="band" id="yillar">
+ <div class="wrap">
+  <h2>Programa göre açığın milli gelire oranı 2028'de %3,1'e, 2029'da %2,8'e iniyor; faiz gideri 2029'da 5,2 trilyon lira</h2>
+  <p class="note" style="max-width:75ch">2027 bütçe teklifiyle birlikte 2028 ve 2029 için de tahmin yayımlandı. Tablo, 2020'den bu yana gerçekleşmeleri ve bu tahminleri bir arada gösteriyor.</p>
+  <div class="tw"><table id="tYil"><thead><tr><th>Yıl</th><th class="num">Gelir, milyar TL</th><th class="num">Gider, milyar TL</th><th class="num">Faiz, milyar TL</th><th class="num">Faiz dışı denge, milyar TL</th><th class="num">Bütçe dengesi, milyar TL</th><th class="num">Denge / milli gelir</th></tr></thead><tbody></tbody></table></div>
+  <p class="src">2020–2025 gerçekleşme (HMB bütçe gerçekleşme raporları); 2026 yıl sonu tahmini ve 2027 teklifi, 2028–2029 tahmini (2027 Bütçe Gerekçesi, Tablo 1; Orta Vadeli Program 2027–2029). 2020–2027 için milli gelire oran, OVP milli gelir serisiyle (hesap); 2028–2029 oranları Bütçe Gerekçesi'nden</p>
+ </div>
+</section>
+<section class="band alt" id="nasil">
+ <div class="wrap">
+  <h2>Simülatör nasıl çalışır, ne yapmaz?</h2>
+  <ul class="facts" style="max-width:80ch">
+   <li><b>Başlangıç noktası:</b> 2027 Bütçe Gerekçesi'ndeki merkezi yönetim bütçe dengesi tablosu (Tablo 1). Giderler ekonomik sınıflandırmanın dokuz ana kalemiyle, gelirler net tutarlarıyla (iadeler düşülmüş) alındı. Vergi kalemleri genel bütçe vergi gelirleri tablosundan; MTV, şans oyunları, özel iletişim, dijital hizmet, konaklama ve veraset vergileri "diğer vergiler" altında toplandı.</li>
+   <li><b>Yalnızca aritmetik:</b> Bir kalemi %10 artırdığınızda o kalemin tutarı %10 artar, gerisi değişmez. Vergi oranı artışının tüketimi azaltması, harcama kesintisinin büyümeyi etkilemesi ya da açığın büyümesinin faiz giderini artırması gibi ikinci tur etkiler hesaba katılmaz. Gerçekte bu etkiler sonucu belirgin biçimde değiştirebilir.</li>
+   <li><b>Vergi oranı değil, gelir:</b> Kaydırıcılar vergi oranını değil, o vergiden beklenen geliri değiştirir. Örneğin KDV gelirinde %10 artış, oranın %10 artırılması anlamına gelmez.</li>
+   <li><b>Kalemlerin içi:</b> "Cari transferler" kalemi SGK'ya yapılan transferleri (2027'de 3,45 trilyon lira), belediyelere ve fonlara aktarılan payları, sosyal yardımları, tarımsal destekleri ve KİT görev zararlarını kapsar. Ayrıntısı <a href="sosyal-guvenlik.html">Sosyal Güvenlik</a>, <a href="sosyal-yardim.html">Sosyal Yardımlar</a>, <a href="tarim.html">Tarım</a> ve <a href="kit.html">KİT'ler</a> sayfalarında.</li>
+   <li><b>Faiz:</b> Faiz gideri bütçe kararıyla doğrudan değiştirilebilen bir kalem değildir; borç stokuna, faiz oranlarına ve kura bağlıdır. Simülatörde bir duyarlılık ölçüsü olarak yer alıyor. Ayrıntı <a href="borclanma.html">Borçlanma</a> sayfasında.</li>
+   <li><b>Kapsam:</b> Merkezi yönetim bütçesi; SGK, belediyeler, döner sermayeler ve fonlar dahil değildir. Bunlar için <a href="fon.html">Bütçe Dışı Fonlar</a> ve <a href="belediyeler.html">Belediyeler</a> sayfalarına bakabilirsiniz.</li>
+   <li><b>Kişi başı tutar:</b> OVP'deki 2027 yıl ortası nüfus tahminiyle (86,9 milyon) hesaplandı (hesap). Yöntem için <a href="yontem.html">Yöntem</a> sayfası.</li>
+   <li><b>Bütçe henüz kesinleşmedi:</b> Teklif 27 Kasım'da TBMM Plan ve Bütçe Komisyonu'nda kabul edildi; Genel Kurul görüşmelerinin 20 Aralık'ta tamamlanması bekleniyor (basın aktarımı: <a href="https://www.ekonomigazetesi.com/ekonomi/2027-butcesi-kabul-edildi-genel-kurul-mesaisi-7-aralikta-basliyor-93357">Ekonomi Gazetesi</a>). Simülatör, SBB'nin Ekim'de yayımladığı teklif rakamlarını kullanıyor; kanun Resmi Gazete'de yayımlandığında rakamlar güncellenecek.</li>
+  </ul>
+ </div>
+</section>
+<section class="band" id="kaynaklar">
+ <div class="wrap">
+  <h2>Kaynaklar ve Okuma Notları</h2>
+  <ul style="max-width:80ch;padding-left:18px">
+   <li><b>2027 rakamları</b> SBB'nin 2027 Bütçe Gerekçesi'ndeki Tablo 1'den (merkezi yönetim bütçe dengesi) ve genel bütçe vergi gelirleri tablosundan. Diğer sayfalardaki 2027 rakamlarıyla aynı.</li>
+   <li><b>Net gelir:</b> Gelirler red ve iadeler ile düzenleyici kurumların gelirden ayrılan payları düşülmüş tutarlar (Tablo 1'deki "toplam gelirler (net)"). "Diğer vergi dışı" kalemi alınan bağış ve yardımlar, özel gelirler ve alacaklardan tahsilatı birlikte gösterir.</li>
+   <li><b>Milli gelire oranlar ve kişi başı tutarlar</b> OVP 2027–2029'daki milli gelir ve nüfus tahminleriyle hesaplandı (hesap). 2027 için milli gelir tahmini 111,2 trilyon lira.</li>
+   <li><b>Simülatör hiçbir bilgiyi kaydetmez ve göndermez.</b> Sayfayı yenilediğinizde teklif rakamlarına döner.</li>
+  </ul>
+  <details open><summary>Tüm kaynak belgeler</summary><ol class="srcs" id="srcList"></ol></details>
+ </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Rakamlar 8 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a> · <a href="english.html" lang="en" hreflang="en">English summary</a>.</p></div></footer>
+<div id="tip" role="status"></div>
+<script src="kh.js"></script>
+<script>
+{
+const {$,nf,esc,card,rows,svgCols,svgLines,stackBar,srcs,svgPN,dumb}=KH;
+const yr=c=>c.replace(/^20/,'’');
+/* veri: 2027 Bütçe Gerekçesi Tablo 1 ve vergi gelirleri tablosu, milyar TL */
+const G=[
+ {k:'pers',n:'Personel giderleri',v:6318.534,d:'Memur, sözleşmeli personel ve işçi ücretleri'},
+ {k:'sgk',n:'SGK devlet primi',v:798.466,d:'Kamunun işveren olarak ödediği sosyal güvenlik primi'},
+ {k:'mal',n:'Mal ve hizmet alımı',v:2184.277,d:'Kira, enerji, ilaç, tüketim malzemesi, hizmet alımı'},
+ {k:'cari',n:'Cari transferler',v:10240.062,d:'SGK\'ya transfer, belediye ve fon payları, sosyal yardım, tarım desteği, görev zararları'},
+ {k:'faiz',n:'Faiz giderleri',v:3975.000,d:'İç ve dış borç faizi; borç stoku, faiz ve kura bağlı'},
+ {k:'serm',n:'Sermaye giderleri',v:1854.783,d:'Yol, bina, makine ve teçhizat yatırımları'},
+ {k:'stra',n:'Sermaye transferleri',v:750.372,d:'Başka kurumlara yatırım amacıyla aktarılan tutar'},
+ {k:'borc',n:'Borç verme',v:612.952,d:'Kamu kurumlarına, KİT\'lere ve diğerlerine verilen borçlar'},
+ {k:'yedek',n:'Yedek ödenekler',v:541.642,d:'Yıl içinde ihtiyaca göre kurumlara aktarılan ödenek'}];
+const VT=19906.044;
+const V=[
+ {k:'gv',n:'Gelir vergisi',v:5533.0},{k:'kv',n:'Kurumlar vergisi',v:2223.4},{k:'kdvy',n:'Yurt içi KDV',v:2790.2},{k:'kdvi',n:'İthalde KDV',v:2891.2},
+ {k:'otv',n:'ÖTV',v:3283.9},{k:'bsmv',n:'BSMV',v:990.1},{k:'harc',n:'Harçlar',v:748.2},{k:'gum',n:'Gümrük vergileri',v:530.7},{k:'damga',n:'Damga vergisi',v:467.3}];
+V.push({k:'dv',n:'Diğer vergiler',v:+(VT-V.reduce((a,r)=>a+r.v,0)).toFixed(3),d:'MTV, şans oyunları, özel iletişim, dijital hizmet, konaklama, veraset'});
+const N=[
+ {k:'fpc',n:'Faizler, paylar ve cezalar',v:2336.663,d:'Kamu bankası ve TCMB kâr payları, para cezaları, faiz gelirleri'},
+ {k:'tes',n:'Teşebbüs ve mülkiyet gelirleri',v:440.991,d:'Kamu mallarının kira, satış ve işletme gelirleri'},
+ {k:'serg',n:'Sermaye gelirleri',v:308.114,d:'Taşınmaz satışı, özelleştirme gelirleri'},
+ {k:'dvd',n:'Diğer vergi dışı',v:158.066,d:'Alınan bağış ve yardımlar, özel gelirler, alacak tahsilatı'},
+ {k:'ozel',n:'Özel bütçe ve düzenleyici kurum gelirleri',v:258.121,d:'Üniversiteler gibi özel bütçeli idarelerin öz gelirleri'}];
+const GDP27=111207,POP27=86856000;
+const R=[...V,...N],ALL=[...G,...R];
+const S={};ALL.forEach(r=>S[r.k]=0);S.gdp=0;
+const sum=a=>a.reduce((t,r)=>t+r.v*(1+S[r.k]/100),0);
+const B0={gid:G.reduce((a,r)=>a+r.v,0),gel:R.reduce((a,r)=>a+r.v,0),faiz:3975.000};
+B0.den=B0.gel-B0.gid;
+const tl=v=>{const a=Math.abs(v);return (v<0?'−':'')+(a>=1000?nf(a/1000,2)+' trilyon':nf(a,1)+' milyar')+' TL'};
+const sg=(v,d=1)=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v),d);
+const pc=v=>(v<0?'−':v>=0.05?'+':'')+'%'+nf(Math.abs(v),1);
+
+/* kontroller */
+const row=(r,grp)=>`<div class="simrow" id="r_${r.k}"><div><div class="nm">${r.n}</div>${r.d?`<div class="bs">${r.d}</div>`:''}</div><div class="nv"><span class="bs">Teklif ${nf(r.v,1)}</span><br><b id="nv_${r.k}">${nf(r.v,1)}</b></div><div class="ctl"><input type="range" min="-50" max="50" step="1" value="0" id="sl_${r.k}" aria-label="${r.n}, yüzde değişim"><label class="pctw"><input class="pct" id="pc_${r.k}" inputmode="decimal" value="0" aria-label="${r.n}, yüzde değişim (yazın)"><span>%</span></label></div></div>`;
+$('gRows').innerHTML=G.map(r=>row(r)).join('');
+$('vRows').innerHTML=V.map(r=>row(r)).join('');
+$('nRows').innerHTML=N.map(r=>row(r)).join('');
+$('mRows').innerHTML=row({k:'gdp',n:'2027 milli gelir tahmini',v:GDP27,d:'OVP 2027–2029 tahmini'});
+$('nv_gdp').previousElementSibling.previousElementSibling.textContent='Tahmin '+nf(GDP27/1000,1)+' trilyon';
+
+/* geçmiş: yıl, gelir, gider, faiz dışı denge, milli gelir */
+const H=[['2020',1028.446,1203.737,-41.329,5142],['2021',1402.038,1603.545,-20.655,7434],['2022',2800.088,2942.748,168.243,15326],['2023',5207.566,6588.016,-705.835,27091],['2024',8672.832,10780.614,-837.327,44676],['2025',12835.477,14634.607,255.252,63241],['2026 t',17028.2,19660.1,193.0,85346],['2027 t',23408.000,27276.087,106.913,111207]];
+
+const calc=()=>{const gid=sum(G),gel=sum(R),faiz=3975*(1+S.faiz/100),gdp=GDP27*(1+S.gdp/100),vg=sum(V);const den=gel-gid;return {gid,gel,faiz,gdp,den,fdd:den+faiz,vg}};
+const set=(k,v,src)=>{v=Math.max(-100,Math.min(500,Math.round(v*10)/10));if(isNaN(v))v=0;S[k]=v;const sl=$('sl_'+k),pc=$('pc_'+k);if(src!=='sl')sl.value=Math.max(-50,Math.min(50,v));if(src!=='pc')pc.value=nf(v,Number.isInteger(v)?0:1);sl.setAttribute('aria-valuetext',pc.value+' yüzde');};
+const upd=()=>{const c=calc();
+ ALL.forEach(r=>{$('nv_'+r.k).textContent=nf(r.v*(1+S[r.k]/100),1);$('r_'+r.k).classList.toggle('chg',S[r.k]!==0)});
+ $('nv_gdp').textContent=nf(c.gdp/1000,1)+' trilyon';$('r_gdp').classList.toggle('chg',S.gdp!==0);
+ $('gTot').textContent='· toplam '+tl(c.gid);$('rTot').textContent='· toplam '+tl(c.gel);
+ const dd=c.den-B0.den;
+ $('res').innerHTML=[card('Bütçe dengesi',tl(c.den),'Teklif: '+tl(B0.den)+(Math.abs(dd)>0.05?' · fark '+sg(dd,1)+' milyar':'')),
+  card('Denge / milli gelir',pc(c.den/c.gdp*100),'Teklif: −%3,5'),
+  card('Faiz dışı denge',(c.fdd>0.05?'+':'')+tl(c.fdd),pc(c.fdd/c.gdp*100)+' (teklif: +%0,1)'),
+  card('Kişi başı denge',(c.den<0?'−':'')+nf(Math.abs(c.den*1e9/POP27),0)+' TL','86,9 milyon kişi (hesap)'),
+  card('Toplam gelir',tl(c.gel),'Vergi / milli gelir: %'+nf(c.vg/c.gdp*100,1)),
+  card('Toplam gider',tl(c.gid),'Faiz / vergi: %'+nf(c.faiz/c.vg*100,1))].join('');
+ const cats=H.map(h=>h[0]).concat('Senaryo'),vals=H.map(h=>+((h[1]-h[2])/h[4]*100).toFixed(2)).concat(+(c.den/c.gdp*100).toFixed(2));
+ svgPN('chHist',cats,vals,{f:v=>pc(v),ax:v=>'%'+nf(v,0),short:c=>c.replace(/^20/,'’'),every:1,cp:'var(--teal)',cn:'var(--red)',n:'Denge / milli gelir',labels:true,lf:v=>nf(v,1),proj:cats.map((c,i)=>i===6||i===7)});
+ {const sv=$('chHist'),d0=sv._draw;sv._draw=()=>{d0();const rs=sv.querySelectorAll('rect');if(rs.length)rs[rs.length-1].setAttribute('fill','var(--slate)')};sv._draw()}
+ const ch=ALL.filter(r=>S[r.k]!==0).map(r=>{const isG=G.includes(r),d=r.v*S[r.k]/100;return {n:r.n,p:S[r.k],eff:isG?-d:d}}).sort((a,b)=>Math.abs(b.eff)-Math.abs(a.eff));
+ $('chg').innerHTML=ch.length||S.gdp?'<div class="tw"><table class="simchg"><thead><tr><th>Kalem</th><th class="num">Değişim</th><th class="num">Dengeye etkisi, milyar TL</th></tr></thead><tbody>'+ch.map(x=>`<tr><td>${x.n}</td><td class="num">${sg(x.p)}%</td><td class="num">${sg(x.eff,1)}</td></tr>`).join('')+(S.gdp?`<tr><td>Milli gelir tahmini</td><td class="num">${sg(S.gdp)}%</td><td class="num">yalnız oranlar</td></tr>`:'')+`</tbody><tfoot><tr><td><b>Toplam</b></td><td></td><td class="num"><b>${sg(dd,1)}</b></td></tr></tfoot></table></div>`:'<p class="note">Henüz bir kalemi değiştirmediniz.</p>';
+ $('vbarR').textContent=tl(c.den)+' · '+pc(c.den/c.gdp*100);
+ $('copied').textContent='';
+};
+[...ALL.map(r=>r.k),'gdp'].forEach(k=>{
+ $('sl_'+k).addEventListener('input',e=>{set(k,+e.target.value,'sl');upd()});
+ const p=$('pc_'+k);p.addEventListener('change',e=>{set(k,parseFloat(e.target.value.replace(/\./g,'').replace(',','.').replace('−','-')),'x');upd()});
+ p.addEventListener('keydown',e=>{if(e.key==='Enter')p.blur()});
+});
+const PRE={vergi5:()=>V.forEach(r=>set(r.k,-5)),faiz20:()=>set('faiz',20),fdg5:()=>G.filter(r=>r.k!=='faiz').forEach(r=>set(r.k,5)),sifir:()=>{}};
+document.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>{[...ALL.map(r=>r.k),'gdp'].forEach(k=>set(k,0));PRE[b.dataset.pre]();upd()}));
+$('copy').addEventListener('click',async()=>{const c=calc();const ch=ALL.filter(r=>S[r.k]!==0).map(r=>r.n+' '+sg(S[r.k])+'%');
+ const t='2027 bütçe senaryom'+(ch.length?' ('+ch.join(', ')+')':' (teklif)')+': bütçe dengesi '+tl(c.den)+', milli gelirin '+pc(c.den/c.gdp*100)+'\'i; faiz dışı denge '+tl(c.fdd)+'. Teklif: '+tl(B0.den)+' (−%3,5). Kaynak: 2027 Bütçe Gerekçesi; yalnızca aritmetik, ikinci tur etkiler dahil değil. Kamu Hesabı bütçe simülatörü';
+ try{await navigator.clipboard.writeText(t);$('copied').textContent='Kopyalandı.'}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();$('copied').textContent=ok?'Kopyalandı.':t}});
+
+/* özet kartları */
+$('figs').innerHTML=[card('Toplam gider, 2027 teklifi','27,28 trilyon TL','Faiz 3,98 trilyon; faiz dışı 23,30 trilyon'),card('Toplam gelir (net)','23,41 trilyon TL','19,91 trilyonu vergi'),card('Bütçe dengesi','−3,87 trilyon TL','Milli gelirin −%3,5\'i'),card('Faiz dışı denge','+106,9 milyar TL','Milli gelirin +%0,1\'i'),card('Her 100 liralık giderin','15 lirası faiz','Vergi gelirinin %20\'si <span class="hs" data-f="Faiz 3.975 ÷ toplam gider 27.276,1 milyar TL = %14,6 (100 liranın ~15 lirası); faiz 3.975 ÷ vergi geliri 19.906,0 milyar TL = %20,0 (2027 teklifi)">(hesap)</span>'),card('Açığı kapatmak için','vergide +%19,4','ya da faiz dışı giderde −%16,6 <span class="hs" data-f="Açık: gider 27.276,1 − gelir 23.408,0 = 3.868,1 milyar TL; 3.868,1 ÷ vergi geliri 19.906,0 = %19,4; faiz dışı gider 27.276,1 − 3.975 = 23.301,1; 3.868,1 ÷ 23.301,1 = %16,6">(hesap)</span>')].join('');
+upd();
+
+/* açığı kapatmak */
+const DEF=-B0.den;
+const kapRow=(r,gid)=>{const p=DEF/r.v*100;return `<tr><td>${r.n}</td><td class="num">${nf(r.v,1)}</td><td class="num">${p>100?'%'+nf(p,0)+(gid?' (yetmez)':''):'%'+nf(p,1)}</td></tr>`};
+const FDG={n:'<b>Faiz dışı giderlerin tümü</b>',v:B0.gid-3975},TV={n:'<b>Vergi gelirlerinin tümü</b>',v:VT};
+$('tKapG').tBodies[0].innerHTML=[FDG,...G.filter(r=>r.k!=='faiz')].sort((a,b)=>b.v-a.v).map(r=>kapRow(r,1)).join('');
+$('tKapR').tBodies[0].innerHTML=[TV,...V.filter(r=>r.k!=='dv'),...N.slice(0,1)].sort((a,b)=>b.v-a.v).map(r=>kapRow(r,0)).join('');
+
+/* sapmalar */
+$('tHit').tBodies[0].innerHTML=[['2019',853.8,780.1],['2020',912.5,943.1],['2021',1058.7,1334.5],['2022',2513.6,2704.3],['2023',4824.2,5129.1],['2024',8335.6,8386.9],['2025',12651.5,12401.6]].map(r=>{const d=(r[2]/r[1]-1)*100;return `<tr><td>${r[0]}</td><td class="num">${nf(r[1],1)}</td><td class="num">${nf(r[2],1)}</td><td class="num">${(d>0?'+':'−')+'%'+nf(Math.abs(d),1)}</td></tr>`}).join('');
+const SAP=[{n:'Vergi gelirleri (tümü)',v:VT},{n:'Faiz giderleri',v:3975},{n:'Personel giderleri',v:6318.534},{n:'Cari transferler',v:10240.062},{n:'Mal ve hizmet alımı',v:2184.277},{n:'Sermaye giderleri',v:1854.783},{n:'Vergi dışı gelirler (tümü)',v:B0.gel-VT}];
+$('tSap').tBodies[0].innerHTML=SAP.map(r=>`<tr><td>${r.n}</td><td class="num">${nf(r.v/100,1)}</td><td class="num">${nf(r.v/10,1)}</td><td class="num">−%${nf((DEF+r.v/10)/GDP27*100,1)}</td></tr>`).join('');
+
+/* yıllar */
+const YR=H.map(h=>[h[0].replace('2026 t','2026 yıl sonu tahmini').replace('2027 t','2027 teklif'),h[1],h[2],h[3]-(h[1]-h[2]),h[3],h[1]-h[2],(h[1]-h[2])/h[4]*100,h[0]>='2026']).concat([['2028 tahmin',27968.656,32139.438,4693.878,523.096,-4170.782,-3.1,1],['2029 tahmin',32159.535,36519.059,5244.759,885.236,-4359.523,-2.8,1]]);
+$('tYil').tBodies[0].innerHTML=YR.map(r=>`<tr${r[7]?' class="est"':''}><td>${r[0]}</td><td class="num">${nf(r[1],1)}</td><td class="num">${nf(r[2],1)}</td><td class="num">${nf(r[3],1)}</td><td class="num">${sg(r[4],1)}</td><td class="num">${sg(r[5],1)}</td><td class="num">${pc(r[6])}</td></tr>`).join('');
+
+/* kaynaklar */
+srcs('srcList',[
+['SBB, 2027 Yılı Bütçe Gerekçesi (Tablo 1, vergi gelirleri tablosu, tahmin ve gerçekleşmeler)','https://www.sbb.gov.tr/wp-content/uploads/2026/10/2027-Butce-Gerekcesi.pdf'],
+['SBB, 2027 Yılı Merkezi Yönetim Bütçe Kanunu Teklifi','https://www.sbb.gov.tr/wp-content/uploads/2026/10/2027-MYB-KanunuTeklifi.pdf'],
+['Orta Vadeli Program 2027–2029 (milli gelir ve nüfus tahminleri)','https://www.sbb.gov.tr/wp-content/uploads/2026/09/Orta-Vadeli-Program-2027-2029.pdf'],
+['HMB, Aylık Bütçe Gerçekleşme Raporu, Aralık 2025 (V2) (2020–2025 gerçekleşmeleri, önceki yılların Aralık raporlarıyla birlikte)','https://ms.hmb.gov.tr/uploads/sites/23/2026/01/2025-Aralik-Aylik-Butce-Gerceklesme-Raporu_V2_14.01.2026-e6324968422ea9d9.pdf'],
+['HMB, Aylık Bütçe Gerçekleşme Raporu, Aralık 2024','https://ms.hmb.gov.tr/uploads/2025/01/2024-Aralik-Aylik-Butce-Gerceklesme-Raporu.pdf'],
+['GİB, bütçe hedefi ve gerçekleşme (Tablo 31)','https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv/kurumsal/3/Tablo_31.xls'],
+['Ekonomi Gazetesi, "2027 bütçesi kabul edildi, Genel Kurul mesaisi 7 Aralık\'ta başlıyor" (basın aktarımı)','https://www.ekonomigazetesi.com/ekonomi/2027-butcesi-kabul-edildi-genel-kurul-mesaisi-7-aralikta-basliyor-93357']
+]);
+
+}
+</script>
+</body>
+</html>

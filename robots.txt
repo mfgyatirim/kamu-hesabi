@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mfgyatirim.github.io/kamu-hesabi/sitemap.xml

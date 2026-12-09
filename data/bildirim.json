@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-09-v2",
+  "tarih": "2026-12-09",
+  "etiket": "Yeni Veri",
+  "baslik": "Kasım TÜFE (%30,08) ve 2026 İlk 10 Ay Kurum Gerçekleşmeleri Eklendi",
+  "ozet": "266 kurumun Ocak–Ekim 2026 harcama gerçekleşmeleri, Kasım 2026 enflasyonu ve Ekim borç stoku güncellendi.",
+  "link": "degisiklik.html",
+  "linkMetin": "Değişiklik günlüğü →",
+  "yaklasan": [
+    {
+      "tarih": "2026-12-10",
+      "ad": "PPK faiz kararı",
+      "kurum": "TCMB",
+      "sayfa": "merkez-bankasi.html"
+    },
+    {
+      "tarih": "2026-12-10",
+      "ad": "OECD Revenue Statistics 2026 (Türkiye dahil vergi/GSYH)",
+      "kurum": "OECD",
+      "sayfa": "vergiler.html"
+    },
+    {
+      "tarih": "2026-12-11",
+      "ad": "Ödemeler dengesi istatistikleri (Ekim 2026)",
+      "kurum": "TCMB",
+      "sayfa": "dis-ticaret.html"
+    },
+    {
+      "tarih": "2026-12-15",
+      "ad": "Merkezi yönetim bütçe gerçekleşmeleri (Kasım 2026)",
+      "kurum": "HMB",
+      "sayfa": "index.html"
+    }
+  ]
+}

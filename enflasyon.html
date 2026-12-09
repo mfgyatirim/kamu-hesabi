@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamu Hesabı: Enflasyon Hesaplayıcısı</title>
+<!-- SEO:START -->
+<meta name="description" content="Bir tutarı ve iki yıl seçin; hesaplayıcı tüketici fiyatlarındaki (TÜFE) yıllık ortalama artışla tutarın diğer yıldaki karşılığını bulur. Sitedeki &amp;amp;amp;quot;2025…">
+<meta name="theme-color" content="#c8102e">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://mfgyatirim.github.io/kamu-hesabi/enflasyon.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kamu Hesabı">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Kamu Hesabı: Enflasyon Hesaplayıcısı">
+<meta property="og:description" content="Bir tutarı ve iki yıl seçin; hesaplayıcı tüketici fiyatlarındaki (TÜFE) yıllık ortalama artışla tutarın diğer yıldaki karşılığını bulur. Sitedeki &amp;amp;amp;quot;2025…">
+<meta property="og:url" content="https://mfgyatirim.github.io/kamu-hesabi/enflasyon.html">
+<meta property="og:image" content="https://mfgyatirim.github.io/kamu-hesabi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kamu Hesabı: Enflasyon Hesaplayıcısı">
+<meta name="twitter:description" content="Bir tutarı ve iki yıl seçin; hesaplayıcı tüketici fiyatlarındaki (TÜFE) yıllık ortalama artışla tutarın diğer yıldaki karşılığını bulur. Sitedeki &amp;amp;amp;quot;2025…">
+<meta name="twitter:image" content="https://mfgyatirim.github.io/kamu-hesabi/og-card.png">
+<!-- SEO:END -->
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="mast band">
+ <div class="wrap">
+  <a class="logo" href="index.html"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="3" width="24" height="20" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M13 3v20M5 9h5M5 13h5M5 17h5M16 9h5M16 13h5M16 17h5" stroke="#fff" stroke-width="1.6"/></svg>Kamu Hesabı</a>
+  <nav class="mainnav" aria-label="Sayfalar"><a href="index.html">Genel Bakış</a><details class="dd" name="mn"><summary class="cur">Araçlar</summary><div class="menu mega1"><div class="mcol"><div class="mgrp">Etkileşimli Hesaplayıcılar</div><a href="vergim.html"><span>Vergim Nereye Gidiyor?</span><small>Maaş ve harcamana göre kişisel vergi dökümü</small></a><a href="butce-simulatoru.html"><span>Bütçe Simülatörü</span><small>2027 bütçe gelir ve giderlerini kendin değiştir</small></a><a href="enflasyon.html" aria-current="page"><span>Enflasyon Hesaplayıcısı</span><small>Geçmiş bir tutarın bugünkü karşılığı</small></a><a href="il.html"><span>İl İl Kamu Haritası</span><small>81 ilde vergi, harcama ve yatırım karşılaştırması</small></a><a href="karsilastir.html"><span>Serileri Karşılaştır</span><small>450 yıllık seriden 3'ünü aynı grafikte kıyasla</small></a><a href="takvim.html"><span>Veri Yayın Takvimi</span><small>Yaklaşan resmi bütçe ve veri tarihleri</small></a></div></div></details><details class="dd" name="mn"><summary>Harcamalar</summary><div class="menu mega"><div class="mcol"><div class="mgrp">Bütçe & Yönetim</div><a href="kurum-butce.html"><span>Kurum Kurum Bütçe</span></a><a href="butce-uygulama.html"><span>Bütçe Nasıl Uygulanıyor</span></a><a href="tasarruf.html"><span>Kamuda Tasarruf Tedbirleri</span></a><a href="ihale.html"><span>Kamu İhaleleri</span></a><a href="yatirim.html"><span>Kamu Yatırımları</span></a><a href="belediyeler.html"><span>Belediyeler</span></a><a href="calisanlar.html"><span>Kamu Çalışanları</span></a></div><div class="mcol"><div class="mgrp">Sosyal & Yaşam</div><a href="saglik.html"><span>Sağlık</span></a><a href="egitim.html"><span>Eğitim</span></a><a href="sosyal-guvenlik.html"><span>Sosyal Güvenlik</span></a><a href="sosyal-yardim.html"><span>Sosyal Yardımlar</span></a><a href="emeklilik.html"><span>Emeklilik</span></a><a href="kultur.html"><span>Kültür, Spor ve Din</span></a><a href="konut.html"><span>Konut ve TOKİ</span></a></div><div class="mcol"><div class="mgrp">Güvenlik, Altyapı & Çevre</div><a href="savunma.html"><span>Savunma</span></a><a href="adalet.html"><span>Adalet ve Güvenlik</span></a><a href="ulastirma.html"><span>Ulaştırma ve Altyapı</span></a><a href="enerji.html"><span>Enerji: Sübvansiyon & İthalat</span></a><a href="tarim.html"><span>Tarım Destekleri</span></a><a href="arge.html"><span>Ar-Ge ve Bilim</span></a><a href="afet.html"><span>Afet ve Deprem</span></a><a href="iklim.html"><span>İklim ve Çevre</span></a></div></div></details><details class="dd" name="mn"><summary>Gelir ve Borç</summary><div class="menu mega mega2"><div class="mcol"><div class="mgrp">Vergiler & Teşvikler</div><a href="vergiler.html"><span>Vergiler</span></a><a href="vergi-harcamalari.html"><span>Vergi Harcamaları</span></a><a href="vergi-aflari.html"><span>Vergi Yapılandırmaları ve Aflar</span></a><a href="tesvikler.html"><span>Teşvikler ve Destekler</span></a><a href="dis-ticaret.html"><span>Dış Ticaret ve Devlet</span></a><a href="fon.html"><span>Bütçe Dışı Fonlar</span></a></div><div class="mcol"><div class="mgrp">Borç, Kur & Denetim</div><a href="borclanma.html"><span>Borçlanma</span></a><a href="merkez-bankasi.html"><span>Merkez Bankası ve KKM</span></a><a href="kosullu.html"><span>Koşullu Yükümlülükler</span></a><a href="sayistay.html"><span>Sayıştay Denetimleri</span></a><a href="dunya.html"><span>Türkiye ve Dünya</span></a></div></div></details><details class="dd" name="mn"><summary>Şirketler</summary><div class="menu mega1"><div class="mcol"><div class="mgrp">Kamu Şirketleri & Ortaklıklar</div><a href="kit.html"><span>KİT'ler</span><small>BOTAŞ, TCDD, TMO ve kamu işletmeleri</small></a><a href="tvf.html"><span>Varlık Fonu</span><small>37 şirket, bilanço ve çalışanlar</small></a><a href="kamu-bankalari.html"><span>Kamu Bankaları</span><small>Ziraat, Halkbank, VakıfBank</small></a><a href="koi.html"><span>Kamu-Özel İşbirliği</span><small>Köprü, otoyol ve şehir hastaneleri</small></a><a href="ozellestirme.html"><span>Özelleştirme ve Taşınmazlar</span><small>1986'dan bugüne satışlar</small></a></div></div></details><a href="english.html" lang="en" hreflang="en">English</a></nav>
+ </div>
+</header>
+<main>
+<section class="band" id="ozet" style="border-top:0">
+ <div class="wrap">
+  <h1>Enflasyon hesaplayıcısı: geçmiş yıllardaki bir tutar bugünün fiyatlarıyla kaç lira eder?</h1>
+  <p class="dek">Bir tutarı ve iki yıl seçin; hesaplayıcı tüketici fiyatlarındaki (TÜFE) yıllık ortalama artışla tutarın diğer yıldaki karşılığını bulur. Sitedeki "2025 fiyatıyla" görünümü de aynı seriyi kullanıyor. Hesap yıllık ortalamalarla yapılıyor; ay bazında değil.</p>
+  <div class="simtop" style="margin-top:22px">
+   <div class="enfin">
+    <label for="eTut">Tutar (TL)<input id="eTut" type="text" inputmode="decimal" value="1.000"></label>
+    <label for="eY1">Hangi yılın parası?<select id="eY1"></select></label>
+    <label for="eY2">Hangi yılın fiyatıyla?<select id="eY2"></select></label>
+   </div>
+   <p class="tkn" id="eEski" hidden><label><input type="checkbox" id="eEskiCb"> Tutarı eski Türk lirasıyla girdim (2005'te altı sıfır atıldı: 1.000.000 TL = 1 YTL)</label></p>
+  </div>
+  <div class="figs" id="eOut" style="margin-top:20px" aria-live="polite"></div>
+  <p class="note" id="eNot" style="max-width:78ch"></p>
+ </div>
+</section>
+
+<section class="band alt" id="seri">
+ <div class="wrap">
+  <h2>Yıllık ortalama enflasyon 2004–2021'de %6–20 arasındaydı; 2022'de %72'ye çıktı, 2026'da %31</h2>
+  <div class="g2">
+   <div>
+    <h3 class="h3">TÜFE yıllık ortalama değişim</h3>
+    <div class="fig"><svg id="chEnf" role="img" aria-label="TÜFE yıllık ortalama değişim, 2003–2027"></svg></div>
+    <p class="src">2026: Kasım'a kadar 12 aylık ortalama, Aralık verisiyle kesinleşecek. 2027: IMF tahmini (üçüncü taraf). Kaynak: SBB Ekonomik ve Sosyal Göstergeler (2003–2014), Ticaret Bakanlığı Ekonomik Görünüm (2015–2025)</p>
+   </div>
+   <div>
+    <h3 class="h3">Endeks ve çevirme katsayısı</h3>
+    <div class="tw" style="max-height:420px;overflow:auto"><table id="tEnf"><thead><tr><th>Yıl</th><th class="num">Endeks (2025=100)</th><th class="num">Yıllık değişim</th><th class="num">Katsayı</th></tr></thead><tbody></tbody></table></div>
+    <p class="src">Endeks yıllık ortalama değişimlerin zincirlenmesiyle (hesap). Katsayı: o yılın 1 lirasının 2025 fiyatlarıyla karşılığı. 2002–2004 tutarları yeni Türk lirasıyla.</p>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="band" id="kaynaklar">
+ <div class="wrap">
+  <h2>Okuma Notları ve Kaynaklar</h2>
+  <ul style="max-width:80ch;padding-left:18px">
+   <li><b>Yıllık ortalama:</b> Hesap, iki yılın ortalama fiyat düzeyini karşılaştırıyor. Bir yılın Ocak ayı ile başka bir yılın Aralık ayı arasındaki fark farklı çıkar; ay bazında hesap için TÜİK'in aylık endeksi gerekir.</li>
+   <li><b>Genel fiyat düzeyi:</b> TÜFE ortalama bir tüketim sepetinin fiyatını ölçer. Konut, gıda ya da bir hizmetin fiyatı bu ortalamadan çok farklı artmış olabilir; hesap kişisel alım gücü kaybını değil, genel fiyat artışını gösterir.</li>
+   <li><b>Dolar karşılaştırması:</b> Tutar o yılın ortalama dolar kuruyla dolara, sonra diğer yılın ortalama kuruyla tekrar liraya çevriliyor (hesap). Kur ve fiyatlar her zaman aynı hızda değişmediği için sonuç TÜFE hesabından farklı çıkar.</li>
+   <li><b>Seriler</b> sitenin <a href="yontem.html#seriler">Yöntem</a> sayfasındaki dönüşüm serileriyle aynı.</li>
+  </ul>
+  <details open><summary>Kaynak belgeler</summary><ol class="srcs" id="srcList"></ol></details>
+ </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Rakamlar 8 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a> · <a href="english.html" lang="en" hreflang="en">English summary</a>.</p></div></footer>
+<div id="tip" role="status"></div>
+<script src="kh.js"></script>
+<script>
+{
+const {$,nf,esc,card,rows,svgCols,svgLines,stackBar,srcs,svgPN,dumb}=KH;
+const yr=c=>c.replace(/^20/,'’');
+const M=KH.MK,Y0=M.y0,C=M.cpi,U=M.usd,YN=C.length;const YS=C.map((_,i)=>Y0+i);
+const lab=y=>y+(y===2026?' (yaklaşık)':y===2027?' (tahmin)':'');
+const opt=(sel,d)=>{$(sel).innerHTML=YS.map(y=>`<option value="${y}"${y===d?' selected':''}>${lab(y)}</option>`).join('')};
+opt('eY1',2010);opt('eY2',2025);
+const pn=s=>{s=String(s).trim().replace(/\s/g,'');if(/,\d{1,2}$/.test(s)||(/\./.test(s)&&/,/.test(s)))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');else s=s.replace(',','.');const v=parseFloat(s);return isFinite(v)?v:NaN};
+const fm=v=>{const a=Math.abs(v);return a>=1e9?nf(v/1e9,2)+' milyar':a>=1e6?nf(v/1e6,2)+' milyon':a>=100?nf(v,0):nf(v,2)};
+const calc=()=>{const y1=+$('eY1').value,y2=+$('eY2').value;$('eEski').hidden=y1>=2005;let t=pn($('eTut').value);
+ if(!isFinite(t)||t<0){$('eOut').innerHTML=card('Tutar','—','Geçerli bir sayı girin');$('eNot').textContent='';return}
+ if(y1<2005&&$('eEskiCb').checked)t=t/1e6;
+ const i1=y1-Y0,i2=y2-Y0,k=C[i2]/C[i1],r=t*k,usdV=t/U[i1],rUsd=usdV*U[i2];
+ const ch=(k-1)*100;
+ $('eOut').innerHTML=[card(`${y1} yılındaki ${fm(t)} TL`,`${fm(r)} TL`,`${y2} fiyatlarıyla (TÜFE)`),card(y2>=y1?'Fiyatlar ne kadar arttı?':'Fiyat farkı',(k>=10?nf(k,1)+' kat':(ch>=0?'+':'−')+'%'+nf(Math.abs(ch),1)),`${y1} ile ${y2} arasında, yıllık ortalamalarla`),card('Dolar üzerinden',`${fm(rUsd)} TL`,`${y1} yılında ${fm(t)} TL = ${fm(usdV)} $ (ortalama kur ${nf(U[i1],2)}); ${y2} yılında aynı dolar ${fm(rUsd)} TL (kur ${nf(U[i2],2)})`),card('Alım gücü',`${fm(100/k)} TL`,`${y2} yılındaki 100 TL, ${y1} fiyatlarıyla`)].join('');
+ const w=[];if(y1===2026||y2===2026)w.push('2026 için Kasım\'a kadarki 12 aylık ortalama kullanıldı; Aralık verisiyle kesinleşecek.');if(y1===2027||y2===2027)w.push('2027 değeri IMF\'nin enflasyon tahminine dayanıyor (üçüncü taraf); gerçekleşme değil.');if(y1<2005)w.push($('eEskiCb').checked?'Tutar eski TL\'den yeni TL\'ye çevrildi (÷1.000.000).':'2005 öncesi tutarlar yeni Türk lirası (YTL) karşılığıyla hesaplanıyor; eski TL ile giriyorsanız kutuyu işaretleyin.');
+ $('eNot').textContent=w.join(' ')};
+['eTut','eY1','eY2','eEskiCb'].forEach(id=>$(id).addEventListener('input',calc));['eY1','eY2','eEskiCb'].forEach(id=>$(id).addEventListener('change',calc));calc();
+/* seri */
+const EY=YS.slice(1).map(String),EV=C.slice(1).map((v,i)=>+((v/C[i]-1)*100).toFixed(1));
+svgCols('chEnf',EY,[{n:'TÜFE yıllık ortalama değişim',c:'var(--c1)',v:EV}],{f:v=>'%'+nf(v,1),ax:v=>'%'+nf(v),short:yr,every:4,proj:EY.map(y=>+y>=2026),top:i=>(i===EY.length-1||EV[i]>50)?'%'+nf(EV[i],1):'',topY:i=>EV[i]});
+$('tEnf').tBodies[0].innerHTML=YS.map((y,i)=>`<tr${y>=2026?' class="est"':''}><td>${lab(y)}</td><td class="num">${nf(C[i],2)}</td><td class="num">${i?'%'+nf((C[i]/C[i-1]-1)*100,1):'–'}</td><td class="num">${nf(100/C[i],2)}</td></tr>`).join('');
+
+srcs('srcList',[
+['SBB, Ekonomik ve Sosyal Göstergeler (TÜFE yıllık ortalama değişim, 2003–2014)','https://www.sbb.gov.tr/ekonomik-ve-sosyal-gostergeler/'],
+['Ticaret Bakanlığı, Ekonomik Görünüm, Ekim 2026 (TÜFE 2015–2025)','https://ticaret.gov.tr/data/5e18288613b8761dccd355ce/Ekonomik%20G%C3%B6r%C3%BCn%C3%BCm%202026%20Ekim.pdf'],
+['TCMB, gösterge niteliğindeki döviz kurları (yıllık ortalama kur, hesap)','https://www.tcmb.gov.tr/kurlar/kurlar_tr.html'],
+['SBB, Orta Vadeli Program 2027–2029, Tablo 1.1 (2026–2027 kur için)','https://www.sbb.gov.tr/wp-content/uploads/2026/09/Orta-Vadeli-Program-2027-2029.pdf'],
+['IMF, World Economic Outlook Ekim 2026 (2027 enflasyon tahmini; üçüncü taraf)','https://www.imf.org/en/publications/weo'],
+['5083 sayılı Türkiye Cumhuriyeti Devletinin Para Birimi Hakkında Kanun (2005, altı sıfır)','https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5083.pdf'],
+]);
+
+}
+</script>
+</body>
+</html>
