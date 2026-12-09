@@ -39,14 +39,20 @@ function daysDiff(isoA, isoB) {
   return Math.round((a - b) / 86400000);
 }
 
-// 1. Parse veriTakvimi from takvim.html safely in an isolated VM context
-const takvimHtml = fs.readFileSync(TAKVIM_PATH, "utf8");
-const tvMatch = takvimHtml.match(/const\s+veriTakvimi\s*=\s*(\[[\s\S]*?\n\]);/);
-if (!tvMatch) {
-  console.error("Hata: takvim.html içinde veriTakvimi bulunamadı.");
-  process.exit(1);
+// 1. Önce yerel özel arşivdeki tam takvimi (resmi URL'lerle) dene, yoksa takvim.html'den oku
+const ARCHIVE_TAKVIM = path.resolve(ROOT, "..", "kamu-hesabi-kaynaklar-arsiv", "takvim-kaynaklari.json");
+let veriTakvimi;
+if (fs.existsSync(ARCHIVE_TAKVIM)) {
+  veriTakvimi = JSON.parse(fs.readFileSync(ARCHIVE_TAKVIM, "utf8"));
+} else {
+  const takvimHtml = fs.readFileSync(TAKVIM_PATH, "utf8");
+  const tvMatch = takvimHtml.match(/const\s+veriTakvimi\s*=\s*(\[[\s\S]*?\n\]);/);
+  if (!tvMatch) {
+    console.error("Hata: takvim.html içinde veriTakvimi bulunamadı.");
+    process.exit(1);
+  }
+  veriTakvimi = vm.runInNewContext(tvMatch[1]);
 }
-const veriTakvimi = vm.runInNewContext(tvMatch[1]);
 
 // 2. Parse UPD from kh.js
 const khCode = fs.readFileSync(KH_PATH, "utf8");

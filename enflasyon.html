@@ -57,7 +57,7 @@
    <div>
     <h3 class="h3">TÜFE yıllık ortalama değişim</h3>
     <div class="fig"><svg id="chEnf" role="img" aria-label="TÜFE yıllık ortalama değişim, 2003–2027"></svg></div>
-    <p class="src">2026: Kasım'a kadar 12 aylık ortalama, Aralık verisiyle kesinleşecek. 2027: IMF tahmini (üçüncü taraf). Kaynak: SBB Ekonomik ve Sosyal Göstergeler (2003–2014), Ticaret Bakanlığı Ekonomik Görünüm (2015–2025)</p>
+    <p class="src">2026: Kasım'a kadar 12 aylık ortalama, Aralık verisiyle kesinleşecek. 2027: IMF tahmini (üçüncü taraf).</p>
    </div>
    <div>
     <h3 class="h3">Endeks ve çevirme katsayısı</h3>
@@ -65,18 +65,6 @@
     <p class="src">Endeks yıllık ortalama değişimlerin zincirlenmesiyle (hesap). Katsayı: o yılın 1 lirasının 2025 fiyatlarıyla karşılığı. 2002–2004 tutarları yeni Türk lirasıyla.</p>
    </div>
   </div>
- </div>
-</section>
-<section class="band" id="kaynaklar">
- <div class="wrap">
-  <h2>Okuma Notları ve Kaynaklar</h2>
-  <ul style="max-width:80ch;padding-left:18px">
-   <li><b>Yıllık ortalama:</b> Hesap, iki yılın ortalama fiyat düzeyini karşılaştırıyor. Bir yılın Ocak ayı ile başka bir yılın Aralık ayı arasındaki fark farklı çıkar; ay bazında hesap için TÜİK'in aylık endeksi gerekir.</li>
-   <li><b>Genel fiyat düzeyi:</b> TÜFE ortalama bir tüketim sepetinin fiyatını ölçer. Konut, gıda ya da bir hizmetin fiyatı bu ortalamadan çok farklı artmış olabilir; hesap kişisel alım gücü kaybını değil, genel fiyat artışını gösterir.</li>
-   <li><b>Dolar karşılaştırması:</b> Tutar o yılın ortalama dolar kuruyla dolara, sonra diğer yılın ortalama kuruyla tekrar liraya çevriliyor (hesap). Kur ve fiyatlar her zaman aynı hızda değişmediği için sonuç TÜFE hesabından farklı çıkar.</li>
-   <li><b>Seriler</b> sitenin <a href="yontem.html#seriler">Yöntem</a> sayfasındaki dönüşüm serileriyle aynı.</li>
-  </ul>
-  <details open><summary>Kaynak belgeler</summary><ol class="srcs" id="srcList"></ol></details>
  </div>
 </section>
 </main>
@@ -108,14 +96,7 @@ const EY=YS.slice(1).map(String),EV=C.slice(1).map((v,i)=>+((v/C[i]-1)*100).toFi
 svgCols('chEnf',EY,[{n:'TÜFE yıllık ortalama değişim',c:'var(--c1)',v:EV}],{f:v=>'%'+nf(v,1),ax:v=>'%'+nf(v),short:yr,every:4,proj:EY.map(y=>+y>=2026),top:i=>(i===EY.length-1||EV[i]>50)?'%'+nf(EV[i],1):'',topY:i=>EV[i]});
 $('tEnf').tBodies[0].innerHTML=YS.map((y,i)=>`<tr${y>=2026?' class="est"':''}><td>${lab(y)}</td><td class="num">${nf(C[i],2)}</td><td class="num">${i?'%'+nf((C[i]/C[i-1]-1)*100,1):'–'}</td><td class="num">${nf(100/C[i],2)}</td></tr>`).join('');
 
-srcs('srcList',[
-['SBB, Ekonomik ve Sosyal Göstergeler (TÜFE yıllık ortalama değişim, 2003–2014)','https://www.sbb.gov.tr/ekonomik-ve-sosyal-gostergeler/'],
-['Ticaret Bakanlığı, Ekonomik Görünüm, Ekim 2026 (TÜFE 2015–2025)','https://ticaret.gov.tr/data/5e18288613b8761dccd355ce/Ekonomik%20G%C3%B6r%C3%BCn%C3%BCm%202026%20Ekim.pdf'],
-['TCMB, gösterge niteliğindeki döviz kurları (yıllık ortalama kur, hesap)','https://www.tcmb.gov.tr/kurlar/kurlar_tr.html'],
-['SBB, Orta Vadeli Program 2027–2029, Tablo 1.1 (2026–2027 kur için)','https://www.sbb.gov.tr/wp-content/uploads/2026/09/Orta-Vadeli-Program-2027-2029.pdf'],
-['IMF, World Economic Outlook Ekim 2026 (2027 enflasyon tahmini; üçüncü taraf)','https://www.imf.org/en/publications/weo'],
-['5083 sayılı Türkiye Cumhuriyeti Devletinin Para Birimi Hakkında Kanun (2005, altı sıfır)','https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5083.pdf'],
-]);
+
 
 }
 </script>
