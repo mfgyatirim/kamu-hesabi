@@ -179,7 +179,7 @@
 
 <footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Rakamlar 9 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a> · <a href="english.html" lang="en" hreflang="en">English summary</a>.</p></div></footer>
 <div id="tip" role="status"></div>
-<script src="kh.js?v=9a19e5e3"></script>
+<script src="kh.js?v=014cd850"></script>
 <script>
 {
 const IMW=1000,IMH=422;
@@ -202,7 +202,7 @@ const MET=[
  {k:'kar',b:'Gelirin gideri karşılaması',t:'İlde toplanan gelirin ildeki gideri karşılama oranı, 2025, %',br:[25,50,75,100],cols:[shade(95),shade(72),shade(50),shade(28),shade(80,'var(--teal)')],f:v=>'%'+nf(v,1),lf:v=>'%'+nf(v),s:'Merkezi yönetim bütçe geliri tahsilatı bölü merkezi yönetim gideri; yeşil iller %100\'ün üzerinde. Giderin %60\'ı il ayrımı yapılmadan merkezde ödendiği için gerçek oranlar daha düşük. 2026 Ocak–Ekim için de il il veri var (tabloda).'},
  {k:'kbg',b:'Kişi başı gider',t:'Kişi başına ildeki merkezi yönetim gideri, 2025, TL',br:[55e3,65e3,75e3,100e3],f:v=>nf(v)+' TL',lf:tb,s:'İl sınırlarındaki muhasebe birimlerinin yaptığı ödemeler bölü nüfus (hesap); ağırlıkla personel ve hizmet binalarının işletmesi. Faiz, emekli aylıkları ve merkezden yapılan ödemeler dahil değil.'},
  {k:'gsyh',b:'Kişi başı milli gelir',t:'Kişi başı gayrisafi yurt içi hasıla, 2024, ABD doları',br:[9000,10500,12000,15000],c:'var(--slate)',f:v=>nf(v)+' $',lf:v=>nf(v/1000,1)+' bin $',s:'TÜİK İl Bazında Gayrisafi Yurt İçi Hasıla 2024 (Aralık 2025). Türkiye ortalaması 15.325 $ (503.076 TL); İstanbul 24.452 $ (802.669 TL) ile ilk sırada.'},
- {k:'gvm',b:'Gelir vergisi mükellefi',t:'1.000 kişi başına gelir vergisi mükellefi, Aralık 2025',br:[20,25,30,35],c:'var(--slate)',f:v=>nf(v,1),lf:v=>nf(v),s:'Faal gelir vergisi mükellefi (esnaf, serbest meslek, kira geliri beyan edenler vb.) sayısı bölü nüfus (hesap). Ücretliler ve stopajla vergilenenler bu sayıya girmiyor. Şirket merkezinin yerinden etkilenmediği için ildeki ekonomik faaliyete daha yakın bir gösterge."https://gib.gov.tr/kurumsal/planlar-ve-raporlar/istatistikler">Gelir İdaresi, mükellef sayıları</a>, Tablo 2.'},
+ {k:'gvm',b:'Gelir vergisi mükellefi',t:'1.000 kişi başına gelir vergisi mükellefi, Aralık 2025',br:[20,25,30,35],c:'var(--slate)',f:v=>nf(v,1),lf:v=>nf(v),s:'Faal gelir vergisi mükellefi (esnaf, serbest meslek, kira geliri beyan edenler vb.) sayısı bölü nüfus (hesap). Ücretliler ve stopajla vergilenenler bu sayıya girmiyor. Şirket merkezinin yerinden etkilenmediği için ildeki ekonomik faaliyete daha yakın bir gösterge.'},
  {k:'np',b:'Nüfus değişimi',t:'Nüfus değişimi, 2015–2025, %',br:[0,5,10,15],cols:[shade(70,'var(--slate)'),shade(20),shade(45),shade(70),shade(95)],f:v=>(v>0?'+%':v<0?'−%':'%')+nf(Math.abs(v),1),lf:v=>(v<0?'−%':'%')+nf(Math.abs(v)),s:'31 Aralık 2015 ile 2025 arasında adrese dayalı nüfus değişimi (hesap); koyu gri iller nüfus kaybetti. Türkiye geneli +%9,3.'}
 ];
 const drawMap=m=>{const vals={};K.forEach(k=>vals[k]=D[k][m.k]);choro('map','mLeg',vals,{breaks:m.br,cols:m.cols,c:m.c,f:m.f,lf:m.lf});$('mTitle').textContent=m.t;$('mSrc').innerHTML=m.s;

@@ -450,7 +450,7 @@
 </footer>
 <div id="tip" role="status"></div>
 
-<script src="kh.js?v=9a19e5e3"></script>
+<script src="kh.js?v=014cd850"></script>
 <script>
 {
 const {$,nf,tr,esc,card,rows,svgCols,svgLines}=KH;
@@ -551,13 +551,13 @@ $('tPal').tBodies[0].innerHTML=PAL.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(
  document.querySelectorAll('#rTaxTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
  if(mode==='2026'){
   $('rTaxKeys').innerHTML='<span><i style="background:var(--teal)"></i>2026 Ocak–Ekim gerçekleşme</span><span><i style="background:var(--base)"></i>2026 bütçe hedefi</span>';
+  $('rTaxSrc').textContent='Milyar TL, net tahsilat. Ocak–Ekim 2026 toplamı 11.543,1 milyar TL (2026 bütçe hedefinin %83,4\'ü).';
   const sorted=[...TAX].sort((a,b)=>b[4]-a[4]);
   rows('rTax',sorted.map(r=>[r[0],r[4],r[2],r[3]]),{two:1,c1:'var(--teal)',hc:'var(--red)',f:v=>nf(v,1),csvn:'2026 Ocak–Ekim (milyar TL)',csvn2:'2026 Bütçe (milyar TL)',hl:r=>r[1]/r[2]>1,sub:r=>'%'+nf(r[1]/r[2]*100,1),tipf:r=>`2026 Ocak–Ekim: ${nf(r[1],1)} milyar TL<br>2026 bütçe: ${nf(r[2],1)} milyar TL<br>Hedef gerçekleşmesi: %${nf(r[1]/r[2]*100,1)}${r[3]?'<br>Dolaylı vergi':''}`});
-  $('rTaxSrc').textContent='Milyar TL, net tahsilat. Ocak–Ekim 2026 toplamı 11.543,1 milyar TL (2026 bütçe hedefinin %83,4\'ü).';
  }else{
   $('rTaxKeys').innerHTML='<span><i style="background:var(--slate)"></i>2025 gerçekleşme</span><span><i style="background:var(--base)"></i>2026 bütçe</span>';
-  rows('rTax',TAX.map(r=>[r[0],r[1],r[2],r[3]]),{two:1,c1:'var(--slate)',f:v=>nf(v,0),csvn:'2025 Gerçekleşme (milyar TL)',csvn2:'2026 Bütçe (milyar TL)',tipf:r=>`2025: ${nf(r[1],1)}<br>2026 bütçe: ${nf(r[2],1)}${r[3]?'<br>Dolaylı vergi':''}`});
   $('rTaxSrc').textContent='Milyar TL, net tahsilat. 2025 toplamı 11.049,8 milyar TL.';
+  rows('rTax',TAX.map(r=>[r[0],r[1],r[2],r[3]]),{two:1,c1:'var(--slate)',f:v=>nf(v,0),csvn:'2025 Gerçekleşme (milyar TL)',csvn2:'2026 Bütçe (milyar TL)',tipf:r=>`2025: ${nf(r[1],1)}<br>2026 bütçe: ${nf(r[2],1)}${r[3]?'<br>Dolaylı vergi':''}`});
  }
 }
 renderTax('2026');
