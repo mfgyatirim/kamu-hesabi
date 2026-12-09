@@ -135,9 +135,9 @@ $('figs').innerHTML=[
  card('Beyin göçü oranı, 2025','%2,2','Bilişim %7,0 · vakıf tam burslu %8,6')
 ].join('');
 
-const UY=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','O–E 26','2026 b','2027 t'];
+const UY=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','O–E 26','2026 B','2027 T'];
 const UV=[21.2,24.2,26.7,31.3,35.0,38.6,55.4,91.5,187.3,360.6,494.4,555.2,646.2,866.4];
-svgCols('chUniTot',UY,[{n:'Devlet üniversiteleri toplamı',c:'var(--slate)',v:UV}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v,0),short:c=>c==='O–E 26'?'’26*':c.replace(/^20/,'’'),every:2,proj:UY.map(c=>c==='O–E 26'||c==='2026 b'||c==='2027 t'),top:i=>i>=10?nf(UV[i],0):'',topY:i=>UV[i],topAll:1,conv:{u:'btl',partial:['O–E 26']}});
+svgCols('chUniTot',UY,[{n:'Devlet üniversiteleri toplamı',c:'var(--slate)',v:UV}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v,0),short:c=>c==='O–E 26'?'’26*':c.replace(/^20/,'’'),every:2,proj:UY.map(c=>c==='O–E 26'||c==='2026 B'||c==='2027 T'),top:i=>i>=10?nf(UV[i],0):'',topY:i=>UV[i],topAll:1,conv:{u:'btl',partial:['O–E 26']}});
 
 const TOPU=[
  ['Ankara Üniversitesi',15.29,19.48,16.56,25.99,16002],

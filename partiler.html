@@ -106,7 +106,7 @@
 const {$,nf,esc,card,rows,svgCols}=KH;
 const yr=c=>c.replace(/^20/,'’');
 
-const PY=['2022','2023 (3×)','2024 (2×)','2025','2026','2027 t'];
+const PY=['2022','2023 (3×)','2024 (2×)','2025','2026','2027 T'];
 // Milyar TL
 const P_AK=[0.280,1.961,2.658,2.016,2.551,3.683];
 const P_CH=[0.149,1.044,1.892,1.435,1.816,2.622];
@@ -131,7 +131,7 @@ svgCols('chParti',PY,[
  {n:'MHP',c:'var(--slate)',v:P_MH},
  {n:'İYİ Parti',c:'var(--c1)',v:P_IY},
  {n:'DEM / HDP',c:'var(--c7)',v:P_DM}
-],{stack:1,f:v=>nf(v,2)+' milyar TL',ax:v=>nf(v,0),short:c=>c.replace('20','’'),proj:PY.map(c=>c==='2027 t'),top:i=>nf(TOT[i],2),topY:i=>TOT[i],topAll:1,conv:{u:'btl'}});
+],{stack:1,f:v=>nf(v,2)+' milyar TL',ax:v=>nf(v,0),short:c=>c.replace('20','’'),proj:PY.map(c=>c==='2027 T'),top:i=>nf(TOT[i],2),topY:i=>TOT[i],topAll:1,conv:{u:'btl'}});
 
 rows('rParti',[
  ['AK Parti',3683,2551,39.8],
@@ -153,9 +153,9 @@ ROWS_T.forEach(r=>{for(let i=1;i<=6;i++)totRow[i]+=r[i]});
 const fmtRow=(r,isTot)=>{const s5=r.slice(2).reduce((a,b)=>a+b,0);return `<tr${isTot?' class="tot"':''}><td>${esc(r[0])}</td>${r.slice(1).map(v=>`<td class="num">${nf(v)}</td>`).join('')}<td class="num"><b>${nf(s5)}</b></td></tr>`};
 $('tParti').tBodies[0].innerHTML=ROWS_T.map(r=>fmtRow(r,0)).join('')+fmtRow(totRow,1);
 
-const TY=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','O–E 26','2026 b','2027 t'];
+const TY=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','O–E 26','2026 B','2027 T'];
 const TV=[0.73,0.83,0.92,1.09,1.32,1.55,1.86,2.94,5.70,10.95,15.46,19.16,27.24,33.79];
-svgCols('chTbmm',TY,[{n:'TBMM bütçesi',c:'var(--slate)',v:TV}],{f:v=>nf(v,2)+' milyar TL',ax:v=>nf(v,0),short:c=>c==='O–E 26'?'’26*':c.replace(/^20/,'’'),every:2,proj:TY.map(c=>c==='O–E 26'||c==='2026 b'||c==='2027 t'),top:i=>i>=10?nf(TV[i],1):'',topY:i=>TV[i],topAll:1,conv:{u:'btl',partial:['O–E 26']}});
+svgCols('chTbmm',TY,[{n:'TBMM bütçesi',c:'var(--slate)',v:TV}],{f:v=>nf(v,2)+' milyar TL',ax:v=>nf(v,0),short:c=>c==='O–E 26'?'’26*':c.replace(/^20/,'’'),every:2,proj:TY.map(c=>c==='O–E 26'||c==='2026 B'||c==='2027 T'),top:i=>i>=10?nf(TV[i],1):'',topY:i=>TV[i],topAll:1,conv:{u:'btl',partial:['O–E 26']}});
 }
 </script>
 </body>

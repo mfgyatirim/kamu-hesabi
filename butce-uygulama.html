@@ -319,8 +319,8 @@ const GY=[];for(let y=2006;y<=2025;y++)GY.push(String(y));GY.push('2026*');
 svgCols('chGiz',GY,[{n:'Gizli hizmet giderleri',c:'var(--slate)',v:[0.327,0.436,0.511,0.634,0.706,0.951,1.175,1.248,1.078,1.773,1.616,1.977,1.714,2.073,2.006,2.714,3.479,6.476,10.481,14.847,22.010]}],{f:v=>nf(v,2)+' milyar TL',ax:v=>nf(v),short:c=>c==='2026*'?'’26*':yr(c),every:4,proj:GY.map(c=>c==='2026*'),tipx:i=>GY[i]==='2026*'?'<br>Ocak–Ekim':'',conv:{u:'btl',partial:['2026*']}});
 
 /* gelir */
-const LY=['2020','2021','2022','2023','2024','2025','2026 t'];
-svgCols('chGel',LY,[{n:'Toplam gelir',c:'var(--slate)',v:[105.0,127.1,109.4,106.4,104.1,99.1,104.7]},{n:'Vergi gelirleri',c:'var(--teal)',v:[103.4,126.0,107.6,106.3,100.6,98.0,105.0]}],{f:v=>'%'+nf(v,1),ax:v=>'%'+nf(v),short:c=>c==='2026 t'?'’26 t':yr(c),proj:LY.map(c=>c==='2026 t'),ref:{v:100,t:'Tahmin = 100',x:'l'}});
+const LY=['2020','2021','2022','2023','2024','2025','2026 T'];
+svgCols('chGel',LY,[{n:'Toplam gelir',c:'var(--slate)',v:[105.0,127.1,109.4,106.4,104.1,99.1,104.7]},{n:'Vergi gelirleri',c:'var(--teal)',v:[103.4,126.0,107.6,106.3,100.6,98.0,105.0]}],{f:v=>'%'+nf(v,1),ax:v=>'%'+nf(v),short:c=>c==='2026 T'?'’26 T':yr(c),proj:LY.map(c=>c==='2026 T'),ref:{v:100,t:'Tahmin = 100',x:'l'}});
 
 /* PEFA */
 $('tPefa').querySelector('tbody').innerHTML=[['15–17 Haziran 2026','PEFA eğitimi'],['Temmuz 2026','Veri toplama'],['Aralık 2026','İlk taslak'],['Mart 2027','Ön bulguların yönlendirme komitesiyle paylaşılması'],['Haziran 2027','Nihai rapor'],['Temmuz 2027 ve sonrası','Yeni kamu mali yönetimi stratejisi ve iç kontrol politika belgesinde kullanım']].map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('');

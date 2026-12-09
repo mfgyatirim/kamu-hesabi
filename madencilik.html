@@ -111,10 +111,10 @@ rows('rRuhsat',[
  ['Fiilen aktif üretim yapılan saha',4375,1]
 ],{f:v=>nf(v),c:'var(--slate)',hc:'var(--teal)',hl:r=>r[2],sub:r=>'%'+nf(r[1]/13378*100,1)});
 
-const MY=['2019','2020','2021','2022','2023','2024','2025','O–E 26','2026 b','2027 t'];
+const MY=['2019','2020','2021','2022','2023','2024','2025','O–E 26','2026 B','2027 T'];
 const MTA=[1.08,1.01,1.10,1.71,3.23,5.37,9.56,8.01,10.30,19.23];
 const MAP=[0.13,0.36,0.63,0.73,2.05,3.12,3.23,3.09,2.60,5.28];
-svgCols('chMaden',MY,[{n:'MTA',c:'var(--slate)',v:MTA},{n:'MAPEG',c:'var(--teal)',v:MAP}],{f:v=>nf(v,2)+' milyar TL',ax:v=>nf(v,0),short:c=>c==='O–E 26'?'’26*':c.replace(/^20/,'’'),proj:MY.map(c=>c==='O–E 26'||c==='2026 b'||c==='2027 t'),conv:{u:'btl',partial:['O–E 26']}});
+svgCols('chMaden',MY,[{n:'MTA',c:'var(--slate)',v:MTA},{n:'MAPEG',c:'var(--teal)',v:MAP}],{f:v=>nf(v,2)+' milyar TL',ax:v=>nf(v,0),short:c=>c==='O–E 26'?'’26*':c.replace(/^20/,'’'),proj:MY.map(c=>c==='O–E 26'||c==='2026 B'||c==='2027 T'),conv:{u:'btl',partial:['O–E 26']}});
 
 rows('rAltin',[
  ['2024 altın üretimi',31.68,0],

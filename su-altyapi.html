@@ -104,9 +104,9 @@ $('figs').innerHTML=[
  card('DSİ kadro sayısı','46.973','Haziran 2026 kadro ve pozisyon')
 ].join('');
 
-const DY=['2018','2019','2020','2021','2022','2023','2024','2025','O–E 26','2026 b','2027 t'];
+const DY=['2018','2019','2020','2021','2022','2023','2024','2025','O–E 26','2026 B','2027 T'];
 const DV=[16.56,11.69,13.91,24.94,52.93,80.21,151.54,227.71,195.90,233.04,324.03];
-svgCols('chDsi',DY,[{n:'DSİ bütçesi',c:'var(--teal)',v:DV}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v,0),short:c=>c==='O–E 26'?'’26*':c.replace(/^20/,'’'),proj:DY.map(c=>c==='O–E 26'||c==='2026 b'||c==='2027 t'),top:i=>i>=7?nf(DV[i],0):'',topY:i=>DV[i],topAll:1,conv:{u:'btl',partial:['O–E 26']}});
+svgCols('chDsi',DY,[{n:'DSİ bütçesi',c:'var(--teal)',v:DV}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v,0),short:c=>c==='O–E 26'?'’26*':c.replace(/^20/,'’'),proj:DY.map(c=>c==='O–E 26'||c==='2026 B'||c==='2027 T'),top:i=>i>=7?nf(DV[i],0):'',topY:i=>DV[i],topAll:1,conv:{u:'btl',partial:['O–E 26']}});
 
 stackBar('sbSu',[
  ['Tarımsal sulama',77,'var(--teal)'],

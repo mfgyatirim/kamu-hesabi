@@ -291,9 +291,9 @@ $('tOdak').tBodies[0].innerHTML=odRows.map(r=>`<tr><td>${esc(r[0])}</td><td>${c(
 /* 2026 oranı */
 const RT=DATA.filter(x=>x.b26>=50000&&x.o26&&!/Strateji ve Bütçe/.test(x.n)).map(x=>[x.n,x.o26/x.b26*100,x]).sort((a,b)=>b[1]-a[1]);
 rows('rRat',RT,{f:v=>'%'+nf(v,1),c:'var(--teal)',hl:r=>r[1]>100||r[1]<50,tipf:r=>`Ocak–Ekim: ${nf(r[2].o26/1000,1)} milyar TL<br>2026 bütçe: ${nf(r[2].b26/1000,1)} milyar TL<br>Oran: %${nf(r[1],1)}`});
-const YT=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','O–E 26','2026 t.','2027 T'];
+const YT=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','O–E 26','2026 T','2027 T'];
 const TOT=[506305.1,584071.4,678269.2,830809.4,1000026.9,1203737.1,1603545.1,2942747.7,6588015.6,10780614.1,14640419.5,15727506,19660083,27276087];
-svgCols('chTot',YT,[{n:'Harcama',c:'var(--slate)',v:TOT.map(v=>v/1e6)}],{every:2,proj:YT.map((c,i)=>i>=12),f:v=>nf(v,2)+' trilyon TL',ax:v=>nf(v),short:c=>c==='O–E 26'?'’26*':c==='2026 t.'?'’26t':c==='2027 T'?'’27T':yr(c),tipx:i=>i===11?'<br>2026 Ocak–Ekim gerçekleşme':i===12?'<br>2026 yıl sonu tahmini':i===13?'<br>2027 bütçe teklifi':'',top:i=>nf(TOT[i]/1e6,1),topY:i=>TOT[i]/1e6,conv:{u:'ttl',partial:['O–E 26']}});
+svgCols('chTot',YT,[{n:'Harcama',c:'var(--slate)',v:TOT.map(v=>v/1e6)}],{every:2,proj:YT.map((c,i)=>i>=12),f:v=>nf(v,2)+' trilyon TL',ax:v=>nf(v),short:c=>c==='O–E 26'?'’26*':c==='2026 T'?'’26T':c==='2027 T'?'’27T':yr(c),tipx:i=>i===11?'<br>2026 Ocak–Ekim gerçekleşme':i===12?'<br>2026 yıl sonu tahmini':i===13?'<br>2027 bütçe teklifi':'',top:i=>nf(TOT[i]/1e6,1),topY:i=>TOT[i]/1e6,conv:{u:'ttl',partial:['O–E 26']}});
 
 /* büyüme */
 const ML=DATA.filter(x=>x.v[0]>=100&&x.v[10]).map(x=>[x.n,x.v[10]/x.v[0],x]).sort((a,b)=>b[1]-a[1]).slice(0,14);

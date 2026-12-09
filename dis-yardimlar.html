@@ -109,10 +109,10 @@ rows('rOdaOran',[
  ['BM küresel hedefi',0.70,0]
 ],{f:v=>'%'+nf(v,2),c:'var(--slate)',hc:'var(--teal)',hl:r=>r[2],max:0.80});
 
-const TY=['2018','2019','2020','2021','2022','2023','2024','2025','O–E 26','2026 b','2027 t'];
+const TY=['2018','2019','2020','2021','2022','2023','2024','2025','O–E 26','2026 B','2027 T'];
 const TIKA=[0.39,0.43,0.36,0.49,0.82,1.40,2.39,2.99,2.61,3.80,4.78];
 const YTB=[0.35,0.35,0.36,0.40,0.68,1.13,1.99,2.73,2.99,3.23,4.40];
-svgCols('chTika',TY,[{n:'TİKA',c:'var(--slate)',v:TIKA},{n:'YTB',c:'var(--teal)',v:YTB}],{f:v=>nf(v,2)+' milyar TL',ax:v=>nf(v,0),short:c=>c==='O–E 26'?'’26*':c.replace(/^20/,'’'),proj:TY.map(c=>c==='O–E 26'||c==='2026 b'||c==='2027 t'),conv:{u:'btl',partial:['O–E 26']}});
+svgCols('chTika',TY,[{n:'TİKA',c:'var(--slate)',v:TIKA},{n:'YTB',c:'var(--teal)',v:YTB}],{f:v=>nf(v,2)+' milyar TL',ax:v=>nf(v,0),short:c=>c==='O–E 26'?'’26*':c.replace(/^20/,'’'),proj:TY.map(c=>c==='O–E 26'||c==='2026 B'||c==='2027 T'),conv:{u:'btl',partial:['O–E 26']}});
 }
 </script>
 </body>

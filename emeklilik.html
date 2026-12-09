@@ -170,7 +170,7 @@
    <div>
     <h3>Bütçeden SGK'ya transferler, milyar TL</h3>
     <div class="fig"><svg id="chTr" aria-label="Bütçeden SGK'ya transferler"></svg></div>
-    <p class="src">Devlet katkısı, ek ödemeler, prim teşvikleri, en düşük aylık farkı ve açık finansmanı dahil toplam transfer. 2026*: Ocak–Eylül 2026 gerçekleşmesi, 1.595,0 milyar TL (SGK mali istatistikler, Eylül 2026, Tablo 31). 2026 t tahmin, 2027 t bütçe teklifi. Seri Bütçe Gerekçesi tanımında; SGK mali istatistiklerinde 2025 transferi 1.953,8 milyar TL görünür (<a href="sosyal-guvenlik.html#transfer">Sosyal güvenlik</a> sayfası o seriyi kullanır).</p>
+    <p class="src">Devlet katkısı, ek ödemeler, prim teşvikleri, en düşük aylık farkı ve açık finansmanı dahil toplam transfer. 2026*: Ocak–Eylül 2026 gerçekleşmesi, 1.595,0 milyar TL (SGK mali istatistikler, Eylül 2026, Tablo 31). 2026 T tahmin, 2027 T bütçe teklifi. Seri Bütçe Gerekçesi tanımında; SGK mali istatistiklerinde 2025 transferi 1.953,8 milyar TL görünür (<a href="sosyal-guvenlik.html#transfer">Sosyal güvenlik</a> sayfası o seriyi kullanır).</p>
    </div>
   </div>
   <div class="tw" style="margin-top:22px"><table id="tSpend"><thead><tr><th>Yıl</th><th>Emekli aylıkları<br>milyar TL</th><th>GSYH'ye<br>oranı</th><th>SGK açığı (−)<br>fazlası, milyar TL</th><th>Devlet katkısı<br>milyar TL</th><th>Bütçe transferleri<br>milyar TL</th><th>Transfer /<br>GSYH</th></tr></thead><tbody></tbody></table></div>
@@ -247,10 +247,10 @@ $('eytFigs').innerHTML=[card('Yaşlılık aylığı bağlanan, 2023','2.193.791'
 $('tAge').tBodies[0].innerHTML=[['2035\'e kadar',58,60],['2036–2037',59,61],['2038–2039',60,62],['2040–2041',61,63],['2042–2043',62,64],['2044–2045',63,65],['2046–2047',64,65],['2048 ve sonrası',65,65]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 /* harcama */
 const SP=[['2018',245.1,6.44,-15.8,57.6,148.4,3.9],['2019',298.6,6.78,-39.9,71.2,197.1,4.5],['2020',343.0,6.67,-67.5,85.1,246.0,4.8],['2021',406.0,5.46,-21.6,106.8,254.1,3.4],['2022',668.8,4.36,-39.7,174.7,389.9,2.5],['2023',1408.6,5.20,-39.4,325.6,875.0,3.2],['2024',2667.8,5.97,-10.3,637.7,1436.7,3.2],['2025',3775.5,5.97,35.7,888.7,1931.7,3.1]];
-const PAY=SP.map(s=>[s[0],s[1]]).concat([['2026 b',4914.2,1]]);
-svgCols('chPay',PAY.map(p=>p[0]),[{n:'Emekli aylıkları',c:'var(--slate)',v:PAY.map(p=>p[1])}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v),proj:PAY.map(p=>p[2]),short:c=>c.replace('20','’').replace(' b',''),top:i=>i<SP.length?'%'+nf(SP[i][2],1):'',topY:i=>PAY[i][1],topAll:1,conv:{u:'btl'}});
-const TR=SP.map(s=>[s[0],s[5]]).concat([['2026*',1595.0,0],['2026 t',2075.9,1],['2027 t',3450.0,1]]);
-svgCols('chTr',TR.map(t=>t[0]),[{n:'Bütçe transferleri',c:'var(--red)',v:TR.map(t=>t[1])}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v),proj:TR.map(t=>t[2]),short:c=>c.replace('20','’').replace(' t',''),top:i=>nf(TR[i][1]/1000,2).replace(/0$/,'')+' tr',topY:i=>TR[i][1],tipx:i=>TR[i][0]==='2026*'?'<br>Ocak–Eylül 2026 gerçekleşme (SGK)':'',conv:{u:'btl',partial:['2026*']}});
+const PAY=SP.map(s=>[s[0],s[1]]).concat([['2026 B',4914.2,1]]);
+svgCols('chPay',PAY.map(p=>p[0]),[{n:'Emekli aylıkları',c:'var(--slate)',v:PAY.map(p=>p[1])}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v),proj:PAY.map(p=>p[2]),short:c=>c.replace('20','’').replace(' B',''),top:i=>i<SP.length?'%'+nf(SP[i][2],1):'',topY:i=>PAY[i][1],topAll:1,conv:{u:'btl'}});
+const TR=SP.map(s=>[s[0],s[5]]).concat([['2026*',1595.0,0],['2026 T',2075.9,1],['2027 T',3450.0,1]]);
+svgCols('chTr',TR.map(t=>t[0]),[{n:'Bütçe transferleri',c:'var(--red)',v:TR.map(t=>t[1])}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v),proj:TR.map(t=>t[2]),short:c=>c.replace('20','’').replace(' T',''),top:i=>nf(TR[i][1]/1000,2).replace(/0$/,'')+' tr',topY:i=>TR[i][1],tipx:i=>TR[i][0]==='2026*'?'<br>Ocak–Eylül 2026 gerçekleşme (SGK)':'',conv:{u:'btl',partial:['2026*']}});
 $('tSpend').tBodies[0].innerHTML=SP.map(s=>`<tr><td>${s[0]}</td><td>${nf(s[1],1)}</td><td>%${nf(s[2],1)}</td><td>${s[3]>0?'+':''}${nf(s[3],1)}</td><td>${nf(s[4],1)}</td><td>${nf(s[5],1)}</td><td>%${nf(s[6],1)}</td></tr>`).join('')+`<tr><td>2026</td><td>4.914,2 bütçe</td><td>—</td><td>−63,9 (Oca–Eyl)</td><td>622,9 (Oca–Eyl)</td><td>1.595,0 (Oca–Eyl)<br><small>yıl tahmini 2.075,9</small></td><td>%2,4</td></tr><tr><td>2027 teklif</td><td>—</td><td>—</td><td>−1.955,1</td><td>kaldırıldı</td><td>3.450,0</td><td>%3,1</td></tr>`;
 /* çalışan emekli */
 const WK=[['2017',713571],['2022',945652],['2023',1864988],['2024',2104633],['2025',2149227],['Eyl 26',2218659]];

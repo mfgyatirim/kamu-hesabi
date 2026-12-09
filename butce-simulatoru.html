@@ -73,7 +73,7 @@
     <div class="cards simres" id="res"></div>
     <h3 class="h3" style="margin-top:26px">Bütçe dengesinin milli gelire oranı</h3>
     <div class="fig" style="height:260px"><svg id="chHist" role="img" aria-label="Bütçe dengesinin milli gelire oranı, 2020–2027 ve senaryonuz"></svg></div>
-    <p class="src">Son sütun sizin senaryonuz; "2026 t" yıl sonu tahmini, "2027 t" resmi tekliftir (taralı çubuklar).</p>
+    <p class="src">Son sütun sizin senaryonuz; "2026 T" yıl sonu tahmini, "2027 T" resmi tekliftir (taralı çubuklar).</p>
     <h3 class="h3" style="margin-top:22px">Değişiklikleriniz</h3>
     <div id="chg"><p class="note">Henüz bir kalemi değiştirmediniz.</p></div>
     <div class="simtop" style="margin-top:14px"><button type="button" class="simbtn" id="copy">Senaryoyu metin olarak kopyala</button><span class="note" id="copied" aria-live="polite"></span></div>
@@ -190,7 +190,7 @@ $('mRows').innerHTML=row({k:'gdp',n:'2027 milli gelir tahmini',v:GDP27,d:'OVP 20
 $('nv_gdp').previousElementSibling.previousElementSibling.textContent='Tahmin '+nf(GDP27/1000,1)+' trilyon';
 
 /* geçmiş: yıl, gelir, gider, faiz dışı denge, milli gelir */
-const H=[['2020',1028.446,1203.737,-41.329,5142],['2021',1402.038,1603.545,-20.655,7434],['2022',2800.088,2942.748,168.243,15326],['2023',5207.566,6588.016,-705.835,27091],['2024',8672.832,10780.614,-837.327,44676],['2025',12835.477,14634.607,255.252,63241],['2026 t',17028.2,19660.1,193.0,85346],['2027 t',23408.000,27276.087,106.913,111207]];
+const H=[['2020',1028.446,1203.737,-41.329,5142],['2021',1402.038,1603.545,-20.655,7434],['2022',2800.088,2942.748,168.243,15326],['2023',5207.566,6588.016,-705.835,27091],['2024',8672.832,10780.614,-837.327,44676],['2025',12835.477,14634.607,255.252,63241],['2026 T',17028.2,19660.1,193.0,85346],['2027 T',23408.000,27276.087,106.913,111207]];
 
 const calc=()=>{const gid=sum(G),gel=sum(R),faiz=3975*(1+S.faiz/100),gdp=GDP27*(1+S.gdp/100),vg=sum(V);const den=gel-gid;return {gid,gel,faiz,gdp,den,fdd:den+faiz,vg}};
 const set=(k,v,src)=>{v=Math.max(-100,Math.min(500,Math.round(v*10)/10));if(isNaN(v))v=0;S[k]=v;const sl=$('sl_'+k),pc=$('pc_'+k);if(src!=='sl')sl.value=Math.max(-50,Math.min(50,v));if(src!=='pc')pc.value=nf(v,Number.isInteger(v)?0:1);sl.setAttribute('aria-valuetext',pc.value+' yüzde');};
@@ -245,7 +245,7 @@ const SAP=[{n:'Vergi gelirleri (tümü)',v:VT},{n:'Faiz giderleri',v:3975},{n:'P
 $('tSap').tBodies[0].innerHTML=SAP.map(r=>`<tr><td>${r.n}</td><td class="num">${nf(r.v/100,1)}</td><td class="num">${nf(r.v/10,1)}</td><td class="num">−%${nf((DEF+r.v/10)/GDP27*100,1)}</td></tr>`).join('');
 
 /* yıllar */
-const YR=H.map(h=>[h[0].replace('2026 t','2026 yıl sonu tahmini').replace('2027 t','2027 teklif'),h[1],h[2],h[3]-(h[1]-h[2]),h[3],h[1]-h[2],(h[1]-h[2])/h[4]*100,h[0]>='2026']).concat([['2028 tahmin',27968.656,32139.438,4693.878,523.096,-4170.782,-3.1,1],['2029 tahmin',32159.535,36519.059,5244.759,885.236,-4359.523,-2.8,1]]);
+const YR=H.map(h=>[h[0].replace('2026 T','2026 yıl sonu tahmini').replace('2027 T','2027 teklif'),h[1],h[2],h[3]-(h[1]-h[2]),h[3],h[1]-h[2],(h[1]-h[2])/h[4]*100,h[0]>='2026']).concat([['2028 tahmin',27968.656,32139.438,4693.878,523.096,-4170.782,-3.1,1],['2029 tahmin',32159.535,36519.059,5244.759,885.236,-4359.523,-2.8,1]]);
 $('tYil').tBodies[0].innerHTML=YR.map(r=>`<tr${r[7]?' class="est"':''}><td>${r[0]}</td><td class="num">${nf(r[1],1)}</td><td class="num">${nf(r[2],1)}</td><td class="num">${nf(r[3],1)}</td><td class="num">${sg(r[4],1)}</td><td class="num">${sg(r[5],1)}</td><td class="num">${pc(r[6])}</td></tr>`).join('');
 
 /* kaynaklar */

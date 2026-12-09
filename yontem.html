@@ -78,7 +78,7 @@
 <section class="band" id="seriler">
  <div class="wrap">
   <h2>Dönüşümde kullanılan seriler</h2>
-  <p class="dek" id="serDek">Yıllık değerler. İtalik satırlar (t) tahmin: 2026 gerçekleşme tahmini, 2027 program.</p>
+  <p class="dek" id="serDek">Yıllık değerler. İtalik satırlar (T) tahmin: 2026 gerçekleşme tahmini, 2027 program.</p>
   <div class="tw"><table id="tSer"></table></div>
   <p class="src" id="serSrc"></p>
  </div>
@@ -90,7 +90,7 @@
   <ul class="facts" style="max-width:85ch">
    <li><b>Açık renkli veya taralı çubuk:</b> gerçekleşme değil; bütçe ödeneği, teklif ya da tahmin.</li>
    <li><b>Yıldız (2026*):</b> yılın tamamlanmamış dönemi veya tahmin. Ne olduğu grafiğin altındaki notta ve üzerine gelince açılan kutuda yazar.</li>
-   <li><b>b, t, p, ö:</b> bütçe, tahmin (veya teklif), program, ödenek.</li>
+   <li><b>B, T, P, Ö:</b> bütçe, tahmin (veya teklif), program, ödenek.</li>
    <li><b>(hesap):</b> rakam doğrudan bir kaynakta yok; kaynaktaki rakamlardan Kamu Hesabı hesapladı. Etikete tıklayınca kısa bir açıklama açılır; önemli rakamlarda hesabın formülü de görünür, "Kaynak notuna git" girdilerin yazdığı notu gösterir.</li>
    <li><b>Renk açıklaması:</b> birden çok serisi olan grafiklerde açıklamadaki bir öğeye tıklayınca (ya da klavyeyle seçip Enter'a basınca) o çizgi veya sütun grafikten çıkar, eksen kalanlara göre yeniden ölçeklenir; tekrar tıklayınca geri gelir. Yığılmış sütunlarda bir seri gizliyken üstteki toplam etiketi gösterilmez. İndirilen CSV her zaman tüm serileri içerir.</li>
    <li><b>basın aktarımı:</b> rakam resmi bir belgeden değil, açıklamayı aktaran haberden alındı.</li>
@@ -157,7 +157,7 @@ $('gloss').innerHTML=G.map(([t,d,l])=>`<dt id="s-${t.toLowerCase().replace(/[^a-
 const M=KH.MK;
 if(M){const yrs=M.gdp.map((_,i)=>M.y0+i),c26=M.cpi[2026-M.y0],d26=M.defl&&M.defl[2026-M.y0];
  const H=['Yıl','GSYH, milyar TL','Ortalama kur, TL/$','Nüfus, milyon','TÜFE ortalaması, 2026=100','GSYH deflatörü, 2026=100'];
- $('tSer').innerHTML='<thead><tr>'+H.map((h,i)=>`<th${i?' class="num"':''}>${h}</th>`).join('')+'</tr></thead><tbody>'+yrs.map((y,i)=>{const cv=M.cpi[i]/c26*100,dv=M.defl&&M.defl[i]&&d26?M.defl[i]/d26*100:null;return `<tr${M.est&&y>=M.est?' class="est"':''}><td>${y}${M.est&&y>=M.est?' t':''}</td><td class="num">${nf(M.gdp[i],0)}</td><td class="num">${nf(M.usd[i],M.usd[i]<10?3:2)}</td><td class="num">${M.pop[i]?nf(M.pop[i]/1e6,2):'–'}</td><td class="num">${nf(cv,cv<10?2:1)}</td><td class="num">${dv!=null?nf(dv,dv<10?2:1):'–'}</td></tr>`}).join('')+'</tbody>';
+ $('tSer').innerHTML='<thead><tr>'+H.map((h,i)=>`<th${i?' class="num"':''}>${h}</th>`).join('')+'</tr></thead><tbody>'+yrs.map((y,i)=>{const cv=M.cpi[i]/c26*100,dv=M.defl&&M.defl[i]&&d26?M.defl[i]/d26*100:null;return `<tr${M.est&&y>=M.est?' class="est"':''}><td>${y}${M.est&&y>=M.est?' T':''}</td><td class="num">${nf(M.gdp[i],0)}</td><td class="num">${nf(M.usd[i],M.usd[i]<10?3:2)}</td><td class="num">${M.pop[i]?nf(M.pop[i]/1e6,2):'–'}</td><td class="num">${nf(cv,cv<10?2:1)}</td><td class="num">${dv!=null?nf(dv,dv<10?2:1):'–'}</td></tr>`}).join('')+'</tbody>';
  $('serSrc').innerHTML=(M.src||'')+' 2026 TÜFE ortalaması Kasım dahil 12 aylık gerçekleşmeye dayanır; Aralık verisiyle kesinleşir.';}
 else $('tSer').outerHTML='<p>Seri yüklenemedi.</p>';
 }

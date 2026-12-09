@@ -53,7 +53,7 @@
    <div>
     <h3>Trafik idari para cezaları (tahsilat ve hedef), milyar TL</h3>
     <div class="fig"><svg id="chTraf" aria-label="Yıllara göre trafik idari para cezası tahsilat ve bütçe hedefleri"></svg></div>
-    <p class="src">HMB Muhasebat merkezi yönetim bütçe gelirleri (05.3.2.01 trafik idari para cezaları, tahsilat). 2026*: Ocak–Ekim 2026 gerçekleşmesi (80,2 milyar TL; yıllık bütçe hedefi 73,4 milyar TL'yi 10 ayda aştı). 2027 t: 2027 Bütçe Kanunu Teklifi hedefi (150,9 milyar TL).</p>
+    <p class="src">HMB Muhasebat merkezi yönetim bütçe gelirleri (05.3.2.01 trafik idari para cezaları, tahsilat). 2026*: Ocak–Ekim 2026 gerçekleşmesi (80,2 milyar TL; yıllık bütçe hedefi 73,4 milyar TL'yi 10 ayda aştı). 2027 T: 2027 Bütçe Kanunu Teklifi hedefi (150,9 milyar TL).</p>
    </div>
    <div>
     <h3>Ölçek kıyaslaması: 2027 ceza hedefleri vs kurum bütçeleri, milyar TL</h3>
@@ -114,9 +114,9 @@ $('figs').innerHTML=[
  card('2026 yeniden değerleme','%27,83','2027 ceza ve harç artış tavanı (VUK 599)')
 ].join('');
 
-const TY=['2020','2021','2022','2023','2024','2025','O–E 26','2027 t'];
+const TY=['2020','2021','2022','2023','2024','2025','O–E 26','2027 T'];
 const TV=[5.8,6.8,11.2,18.5,44.5,69.6,80.2,150.9];
-svgCols('chTraf',TY,[{n:'Trafik cezası',c:'var(--red)',v:TV}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v),short:c=>c==='O–E 26'?'’26*':c==='2027 t'?'’27 t':yr(c),proj:TY.map(c=>c==='O–E 26'||c==='2027 t'),top:i=>i>=4?nf(TV[i],1):'',topY:i=>TV[i],topAll:1,tipx:i=>TY[i]==='O–E 26'?'<br>Ocak–Ekim 2026 tahsilatı (yıllık hedef 73,4 mr)':TY[i]==='2027 t'?'<br>2027 Bütçe Kanunu Teklifi hedefi':'',conv:{u:'btl',partial:['O–E 26']}});
+svgCols('chTraf',TY,[{n:'Trafik cezası',c:'var(--red)',v:TV}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v),short:c=>c==='O–E 26'?'’26*':c==='2027 T'?'’27 T':yr(c),proj:TY.map(c=>c==='O–E 26'||c==='2027 T'),top:i=>i>=4?nf(TV[i],1):'',topY:i=>TV[i],topAll:1,tipx:i=>TY[i]==='O–E 26'?'<br>Ocak–Ekim 2026 tahsilatı (yıllık hedef 73,4 mr)':TY[i]==='2027 T'?'<br>2027 Bütçe Kanunu Teklifi hedefi':'',conv:{u:'btl',partial:['O–E 26']}});
 
 rows('rScale',[
  ['Toplam para cezaları hedefi (2027)',490.0,1],
@@ -127,9 +127,9 @@ rows('rScale',[
  ['Ankara Üniversitesi bütçesi (2027 teklif)',26.0,0]
 ],{f:v=>nf(v,1)+' mr',c:'var(--slate)',hc:'var(--red)',hl:r=>r[2]});
 
-const PY=['2023','2024','2025','2026','2027 t'];
+const PY=['2023','2024','2025','2026','2027 T'];
 const PV=[73.3,195.0,261.7,389.0,490.0];
-svgCols('chPenTot',PY,[{n:'Bütçe para cezası hedefi',c:'var(--slate)',v:PV}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v),short:c=>c==='2027 t'?'’27 t':yr(c),proj:PY.map(c=>c==='2027 t'),top:i=>nf(PV[i],0),topY:i=>PV[i],topAll:1,conv:{u:'btl'}});
+svgCols('chPenTot',PY,[{n:'Bütçe para cezası hedefi',c:'var(--slate)',v:PV}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v),short:c=>c==='2027 T'?'’27 T':yr(c),proj:PY.map(c=>c==='2027 T'),top:i=>nf(PV[i],0),topY:i=>PV[i],topAll:1,conv:{u:'btl'}});
 
 const TAR=[
  ['Polisin "Dur" ihtarına uymama / kaçma',200000,'60 gün ehliyet + 60 gün araç men'],

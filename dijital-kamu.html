@@ -103,9 +103,9 @@ $('figs').innerHTML=[
  card('Faturadaki ÖİV + KDV','%10 + %20','Yeni hat tesisi maktu ÖİV: 700 TL')
 ].join('');
 
-const BY=['2018','2019','2020','2021','2022','2023','2024','2025','O–E 26','2026 b','2027 t'];
+const BY=['2018','2019','2020','2021','2022','2023','2024','2025','O–E 26','2026 B','2027 T'];
 const BV=[3.53,4.70,5.35,6.22,8.45,17.01,28.91,44.35,46.22,54.67,70.00];
-svgCols('chBtk',BY,[{n:'BTK bütçesi',c:'var(--slate)',v:BV}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v,0),short:c=>c==='O–E 26'?'’26*':c.replace(/^20/,'’'),proj:BY.map(c=>c==='O–E 26'||c==='2026 b'||c==='2027 t'),top:i=>i>=7?nf(BV[i],1):'',topY:i=>BV[i],topAll:1,conv:{u:'btl',partial:['O–E 26']}});
+svgCols('chBtk',BY,[{n:'BTK bütçesi',c:'var(--slate)',v:BV}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v,0),short:c=>c==='O–E 26'?'’26*':c.replace(/^20/,'’'),proj:BY.map(c=>c==='O–E 26'||c==='2026 B'||c==='2027 T'),top:i=>i>=7?nf(BV[i],1):'',topY:i=>BV[i],topAll:1,conv:{u:'btl',partial:['O–E 26']}});
 
 const FY=['2025 Ç1','2025 Sonu','2026 Ç2','2028 Hedef'];
 const FV=[617,657,720,1000];

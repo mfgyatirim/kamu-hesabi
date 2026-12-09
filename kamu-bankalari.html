@@ -159,7 +159,7 @@
     <h3>Bütçeden kamu bankalarına faiz farkı ödemeleri, milyar TL</h3>
     <div class="keys"><span><i style="background:var(--teal)"></i>Ziraat ve tarım kredi kooperatifleri</span><span><i style="background:var(--red)"></i>Halkbank (esnaf)</span><span><i style="background:var(--base)"></i>Ayrım yok</span></div>
     <div class="fig"><svg id="chSub" aria-label="Faiz farkı ödemeleri"></svg></div>
-    <p class="src">Bankanın sübvansiyonlu kredide almadığı faizin bütçeden karşılanan kısmı. 2021–2026 bütçe gerçekleşmesi (ekonomik kod 05.1.30, görev zararları – mali kurumlara); 2019–2020 için banka ayrımı yok. ’26* Ocak–Ekim 2026 (bir yıl önce aynı dönemde 146,4 milyar TL); ’26 ö yıllık ödenek, Ekim sonunda %78'i kullanıldı: Ziraat %77, Halkbank %82 (hesap). Toplamlar hesap; Eximbank'ın küçük tutarı dahil değil.</p>
+    <p class="src">Bankanın sübvansiyonlu kredide almadığı faizin bütçeden karşılanan kısmı. 2021–2026 bütçe gerçekleşmesi (ekonomik kod 05.1.30, görev zararları – mali kurumlara); 2019–2020 için banka ayrımı yok. ’26* Ocak–Ekim 2026 (bir yıl önce aynı dönemde 146,4 milyar TL); ’26 Ö yıllık ödenek, Ekim sonunda %78'i kullanıldı: Ziraat %77, Halkbank %82 (hesap). Toplamlar hesap; Eximbank'ın küçük tutarı dahil değil.</p>
    </div>
    <div>
     <h3>Hazine destekli KGF kefaletleri, milyar TL</h3>
@@ -334,8 +334,8 @@ const MY=['2016','2017','2018','2019','2020','2021','2022','2023','2024','2025',
 svgCols('chMcap',MY,[{n:'Halkbank',c:'var(--red)',v:[11.2,13.2,8.8,7.4,13.8,11.2,66.0,86.1,116.4,264.3,256.6]},{n:'VakıfBank',c:'var(--teal)',v:[10.7,16.7,9.8,13.8,18.4,14.4,84.6,127.3,231.2,304.2,286.8]}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v),short:sh26,conv:{u:'btl',modes:['cari','gsyh']}});
 
 /* destek */
-const SY=['2019','2020','2021','2022','2023','2024','2025','2026*','2026 ö'],ST=[5.2,7.5,10,19.4,37.1,125.3,242.3,265.9,340];
-svgCols('chSub',SY,[{n:'Toplam (ayrım yok)',c:'var(--base)',v:[5.2,7.5,null,null,null,null,null,null,null]},{n:'Ziraat ve tarım kredi kooperatifleri',c:'var(--teal)',v:[null,null,4.7,9.9,21.2,87.6,182.7,208.4,270]},{n:'Halkbank (esnaf)',c:'var(--red)',v:[null,null,5.2,9.4,15.9,37.7,59.6,57.5,70]}],{stack:1,proj:SY.map((s,i)=>i===SY.length-1),f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v),short:c=>c==='2026*'?'’26*':c==='2026 ö'?'’26 ö':c.replace(/^20/,'’'),top:i=>nf(ST[i],1),topY:i=>ST[i],topAll:1,conv:{u:'btl',partial:['2026*']}});
+const SY=['2019','2020','2021','2022','2023','2024','2025','2026*','2026 Ö'],ST=[5.2,7.5,10,19.4,37.1,125.3,242.3,265.9,340];
+svgCols('chSub',SY,[{n:'Toplam (ayrım yok)',c:'var(--base)',v:[5.2,7.5,null,null,null,null,null,null,null]},{n:'Ziraat ve tarım kredi kooperatifleri',c:'var(--teal)',v:[null,null,4.7,9.9,21.2,87.6,182.7,208.4,270]},{n:'Halkbank (esnaf)',c:'var(--red)',v:[null,null,5.2,9.4,15.9,37.7,59.6,57.5,70]}],{stack:1,proj:SY.map((s,i)=>i===SY.length-1),f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v),short:c=>c==='2026*'?'’26*':c==='2026 Ö'?'’26 Ö':c.replace(/^20/,'’'),top:i=>nf(ST[i],1),topY:i=>ST[i],topAll:1,conv:{u:'btl',partial:['2026*']}});
 const KY=['10–15','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
 const KV=[3.899,4.095,186.613,75.088,56.514,161.085,11.010,67.234,150.250,12.002,19.773];
 svgCols('chKgf',KY,[{n:'Kefalet',c:'var(--c4)',v:KV}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v),short:c=>c==='10–15'?c:yr(c),top:i=>nf(KV[i],0),topY:i=>KV[i],topAll:1});

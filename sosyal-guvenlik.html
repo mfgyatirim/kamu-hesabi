@@ -86,7 +86,7 @@
     <h3>Bütçe transferlerinin kalemleri, milyar TL</h3>
     <div class="keys"><span><i style="background:var(--red)"></i>Devlet katkısı</span><span><i style="background:var(--c4)"></i>Faturalı ödemeler</span><span><i style="background:var(--teal)"></i>Prim teşvikleri</span><span><i style="background:var(--c2)"></i>Sağlık sigortası primleri</span><span><i style="background:var(--slate)"></i>Ek ödeme</span><span><i style="background:var(--c5)"></i>Açık finansmanı</span><span><i style="background:var(--base)"></i>Kalem ayrımı yok</span></div>
     <div class="fig"><svg id="chTrans" aria-label="Bütçe transferleri"></svg></div>
-    <p class="src">2026*: Ocak–Eylül 2026 gerçekleşmesi, 1.594,95 milyar TL (SGK mali istatistikler, Eylül 2026, Tablo 31). Muhasebat'ın Ocak–Ekim verisinde SGK'ya giden toplam 1.894,5 milyar TL; bu tutar görevlendirme giderleri ve emekli ikramiyesi gibi kalemleri de kapsadığı için grafikteki seriyle karıştırılmamalı (Muhasebat, ekonomik sınıflandırma 4. düzey). 2026 t tahmin, 2027 t bütçe teklifi; bu iki yıl için kalem ayrımı yayımlanmadı. Sağlık sigortası primleri: geliri düşük olduğu için primini devletin ödediği kişilerin primi.</p>
+    <p class="src">2026*: Ocak–Eylül 2026 gerçekleşmesi, 1.594,95 milyar TL (SGK mali istatistikler, Eylül 2026, Tablo 31). Muhasebat'ın Ocak–Ekim verisinde SGK'ya giden toplam 1.894,5 milyar TL; bu tutar görevlendirme giderleri ve emekli ikramiyesi gibi kalemleri de kapsadığı için grafikteki seriyle karıştırılmamalı (Muhasebat, ekonomik sınıflandırma 4. düzey). 2026 T tahmin, 2027 T bütçe teklifi; bu iki yıl için kalem ayrımı yayımlanmadı. Sağlık sigortası primleri: geliri düşük olduğu için primini devletin ödediği kişilerin primi.</p>
    </div>
    <div>
     <h3>Bütçe transferleri / GSYH, %</h3>
@@ -326,17 +326,17 @@ const BAL=[['Gelirler',2192.955,3962.467,5599.066,5397.320,7086.521],['Prim geli
 $('tBal').tBodies[0].innerHTML=BAL.map(r=>{const b=r[0]==='Gelirler'||r[0]==='Giderler'||r[0].startsWith('Açık');return `<tr><td>${b?'<b>'+r[0]+'</b>':r[0]}</td>${r.slice(1).map(v=>`<td>${v<0?'−'+nf(-v,1):(r[0].startsWith('Açık')?'+':'')+nf(v,1)}</td>`).join('')}</tr>`}).join('');
 
 /* transfer */
-const TY=['2021','2022','2023','2024','2025','2026*','2026 t','2027 t'];
+const TY=['2021','2022','2023','2024','2025','2026*','2026 T','2027 T'];
 const T5=k=>k.concat([null,null,null]);
 const TRS=[{n:'Devlet katkısı',c:'var(--red)',v:T5([106.848,174.712,325.630,637.657,888.670])},{n:'Faturalı ödemeler',c:'var(--c4)',v:T5([43.541,54.693,265.350,306.653,388.517])},{n:'Prim teşvikleri',c:'var(--teal)',v:T5([30.694,53.049,84.992,245.652,317.688])},{n:'Sağlık sigortası primleri',c:'var(--c2)',v:T5([34.474,33.552,61.169,103.046,127.240])},{n:'Ek ödeme',c:'var(--slate)',v:T5([16.857,26.380,59.897,109.284,156.705])},{n:'Açık finansmanı',c:'var(--c5)',v:T5([19.670,46.644,52.807,40.340,75.018])},{n:'Toplam (kalem ayrımı yok)',c:'var(--base)',v:[null,null,null,null,null,1594.952,2075.889,3450.0]}];
 const TT=[252.084,389.031,849.845,1442.633,1953.839,1594.952,2075.889,3450.0];
-svgCols('chTrans',TY,TRS,{stack:1,proj:TY.map((t,i)=>i>5),tipx:i=>i===5?'<br>Ocak–Eylül 2026 gerçekleşme (SGK Tablo 31)':'',f:v=>nf(v,1)+' milyar TL',ax:axT,short:c=>c.replace(/^20/,'’').replace(' t',''),top:i=>nf(TT[i]/1000,2)+' tr',topY:i=>TT[i],topAll:1,conv:{u:'btl',partial:['2026*']}});
+svgCols('chTrans',TY,TRS,{stack:1,proj:TY.map((t,i)=>i>5),tipx:i=>i===5?'<br>Ocak–Eylül 2026 gerçekleşme (SGK Tablo 31)':'',f:v=>nf(v,1)+' milyar TL',ax:axT,short:c=>c.replace(/^20/,'’').replace(' T',''),top:i=>nf(TT[i]/1000,2)+' tr',topY:i=>TT[i],topAll:1,conv:{u:'btl',partial:['2026*']}});
 const GY=[];for(let y=2008;y<=2025;y++)GY.push(''+y);
 const TG=[3.47,5.19,4.70,3.73,3.69,3.89,3.75,3.36,4.11,4.07,3.95,4.47,4.84,3.39,2.54,3.14,3.23,3.09];
 svgLines('chTrG',GY,[{n:'Transfer / GSYH',c:'var(--red)',v:TG}],{min:0,max:6,ticks:[0,2,4,6],every:3,ax:v=>'%'+v,f:v=>'%'+nf(v,1),short:yr});
 
 /* sağlık */
-const HY=['2021','2022','2023','2024','2025','2026 t','2027 p'];
+const HY=['2021','2022','2023','2024','2025','2026 T','2027 P'];
 const H5=k=>k.concat([null,null]);
 const HT=[177.241,283.224,553.143,980.870,1353.134,1816.447,2339.013];
 svgCols('chHealth',HY,[{n:'Devlet hastaneleri',c:'var(--slate)',v:H5([81.159,128.0,258.0,479.0,681.0])},{n:'Üniversite hastaneleri',c:'var(--c2)',v:H5([19.116,38.588,74.573,115.060,162.703])},{n:'Özel hastaneler',c:'var(--c4)',v:H5([14.363,20.586,34.525,69.316,82.546])},{n:'İlaç',c:'var(--red)',v:H5([60.350,91.714,178.273,305.461,411.640])},{n:'Diğer',c:'var(--c5)',v:H5([2.252,4.337,7.773,12.034,15.244])},{n:'Toplam (kalem ayrımı yok)',c:'var(--base)',v:[null,null,null,null,null,1816.447,2339.013]}],{stack:1,proj:HY.map((t,i)=>i>4),f:v=>nf(v,1)+' milyar TL',ax:axT,short:c=>c.replace(/^20/,'’').replace(/ [tp]$/,''),top:i=>nf(HT[i]/1000,2)+' tr',topY:i=>HT[i],topAll:1,conv:{u:'btl'}});
@@ -354,9 +354,9 @@ const IT=[108.884207727,205.891321589,296.242713411,435.138602545];
 const I5=[56.304425751,120.962564787,183.118162249,268.728204199],IA=[4.163101778,34.098328397,41.945769191,62.347286848],IG=[4.384981436,14.699972927,18.193512812,26.131295868],IY2=[4.444006325,10.922404943,16.403047683,27.023583749],IR=[2.243578654,5.569689089,9.502285447,18.954839640];
 const ID=IT.map((t,i)=>+(t-I5[i]-IA[i]-IG[i]-IY2[i]-IR[i]).toFixed(3));
 svgCols('chInc',IY,[{n:'5 puanlık indirim',c:'var(--slate)',v:I5},{n:'Asgari ücret desteği',c:'var(--red)',v:IA},{n:'Genç, kadın, mesleki belgeli',c:'var(--teal)',v:IG},{n:'Yatırım ve bölgesel',c:'var(--c4)',v:IY2},{n:'Ar-Ge',c:'var(--c2)',v:IR},{n:'Diğer',c:'var(--base)',v:ID}],{stack:1,f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v),top:i=>nf(IT[i],1),topY:i=>IT[i],topAll:1,conv:{u:'btl'}});
-const BY=['2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','2026 t'];
+const BY=['2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','2026 T'];
 const BV=[19.0,27.7,20.3,22.3,24.4,30.7,53.5,84.5,267.8,295.6,342.2];
-svgCols('chIncB',BY,[{n:'Teşvik transferi',c:'var(--teal)',v:BV}],{proj:BY.map((b,i)=>i===BY.length-1),f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v),short:c=>c.replace(/^20/,'’').replace(' t',''),top:i=>nf(BV[i],1),topY:i=>BV[i],conv:{u:'btl'}});
+svgCols('chIncB',BY,[{n:'Teşvik transferi',c:'var(--teal)',v:BV}],{proj:BY.map((b,i)=>i===BY.length-1),f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v),short:c=>c.replace(/^20/,'’').replace(' T',''),top:i=>nf(BV[i],1),topY:i=>BV[i],conv:{u:'btl'}});
 
 /* alacak */
 $('debtFigs').innerHTML=[card('4/a (SSK\'lı) prim alacağı','1,34 trilyon TL','İşverenlerden'),card('4/b (Bağ-Kur\'lu) prim alacağı','892,3 milyar TL','Esnaf ve çiftçilerden'),card('İcra takibine giden','340,3 milyar TL','2025; icradan tahsilat 154,3 milyar'),card('Tecil ve taksitlendirme','110,1 milyar TL','2024–2025; 170.376 işveren dosyası'),card('Belediyelerin SGK borcu','234,2 milyar TL','Ağustos 2025, şirketleri dahil (basın)'),card('Alacaklardan tahsilat, 2025','558,5 milyar TL','Bütçe geliri olarak')].join('');
@@ -368,7 +368,7 @@ $('tRate').tBodies[0].innerHTML=[['Malullük, yaşlılık ve ölüm','%9','%12',
 $('tPek').tBodies[0].innerHTML=[['Prime esas kazanç alt sınırı (brüt asgari ücret)','33.030,00'],['Prime esas kazanç üst sınırı (9 kat)','297.270,00'],['Bağ-Kur primi, en düşük (%35,75)','11.808,23'],['Bağ-Kur primi, en yüksek','106.274,03'],['İsteğe bağlı sigorta primi, en düşük (%33)','10.899,90'],['Genel sağlık sigortası primi (%6)','1.981,80']].map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('');
 
 /* isf */
-const FY=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','2026 t','2027 p'];
+const FY=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','2026 T','2027 P'];
 const FV=[93.080,103.208,116.726,127.650,131.542,103.213,90.752,124.307,196.951,358.972,628.479,931.386,1083.208];
 svgCols('chIsf',FY,[{n:'Fon varlığı',c:'var(--teal)',v:FV}],{proj:FY.map((f,i)=>i>10),every:2,f:v=>nf(v,1)+' milyar TL',ax:axT,short:c=>c.replace(/^20/,'’').replace(/ [tp]$/,''),top:i=>FV[i]>=1000?nf(FV[i]/1000,2)+' tr':nf(FV[i],0),topY:i=>FV[i],conv:{u:'btl'}});
 rows('rIsf',[['Teşvik ve destek ödemeleri',97.232],['İşsizlik ödeneği (sağlık primi dahil)',80.651],['Aktif işgücü programları',43.763],['Ücret garanti fonu',0.579],['Kısa çalışma ve yarım çalışma',0.157],['Diğer',5.078],['Bültende kaleme ayrılmayan (hesap)',29.04]],{f:v=>nf(v,v<1?2:1),c:'var(--teal)',hl:r=>r[0].startsWith('İşsizlik')});

@@ -135,9 +135,9 @@ rows('rOran',[
  ['2024 denetim oranı (alt bant)',2.06,0]
 ],{f:v=>'%'+nf(v,2),c:'var(--slate)',hc:'var(--teal)',hl:r=>r[2],max:8});
 
-const GY=['2018','2019','2020','2021','2022','2023','2024','2025','O–E 26','2026 b','2027 t'];
+const GY=['2018','2019','2020','2021','2022','2023','2024','2025','O–E 26','2026 B','2027 T'];
 const GV=[3.38,3.83,4.49,5.66,9.43,18.95,36.93,53.05,58.65,70.56,90.43];
-svgCols('chGib',GY,[{n:'GİB bütçesi',c:'var(--teal)',v:GV}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v,0),short:c=>c==='O–E 26'?'’26*':c.replace(/^20/,'’'),proj:GY.map(c=>c==='O–E 26'||c==='2026 b'||c==='2027 t'),top:i=>i>=7?nf(GV[i],1):'',topY:i=>GV[i],topAll:1,conv:{u:'btl',partial:['O–E 26']}});
+svgCols('chGib',GY,[{n:'GİB bütçesi',c:'var(--teal)',v:GV}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v,0),short:c=>c==='O–E 26'?'’26*':c.replace(/^20/,'’'),proj:GY.map(c=>c==='O–E 26'||c==='2026 B'||c==='2027 T'),top:i=>i>=7?nf(GV[i],1):'',topY:i=>GV[i],topAll:1,conv:{u:'btl',partial:['O–E 26']}});
 
 $('tAlacak').tBodies[0].innerHTML=[
  ['Tahsil edilemeyen vergi ve prim alacağı (toplam tahmin)','~1,60 trilyon TL','2024–2025 dönem sonu birikimli alacaklar'],
