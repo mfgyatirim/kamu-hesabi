@@ -49,11 +49,11 @@
    <div>
     <h3>Düzenlenen yatırım teşvik belgesi sayısı</h3>
     <div class="fig"><svg id="chBel" aria-label="Teşvik belgesi sayısı"></svg></div>
-    <p class="src">Düzenlendiği yıla göre. 2020–2021: Sanayi ve Teknoloji Bakanlığı faaliyet raporları; 2022 ve 2023: basın aktarımı (Bakan açıklaması ve Bakanlık faaliyet raporuna atıfla TRT Haber; açık renk); 2024–2025: İstanbul Sanayi Odası Yatırım Teşvik Bülteni 2025 (Bakanlık verisi). Bakanlığın 2025 faaliyet raporu 7.354 belge veriyor; fark veri kesim tarihinden.</p>
+    <p class="src">Düzenlendiği yıla göre. 2020–2023: Sanayi ve Teknoloji Bakanlığı yıllık faaliyet raporları; 2024–2025: İstanbul Sanayi Odası Yatırım Teşvik Bülteni 2025 (Bakanlık verisi). Bakanlığın 2025 faaliyet raporu 7.354 belge veriyor; fark veri kesim tarihinden.</p>
    </div>
    <div>
     <div class="tw"><table id="tBel"><thead><tr><th>Yıl</th><th class="num">Belge</th><th class="num">Öngörülen sabit yatırım</th><th class="num">Öngörülen istihdam</th></tr></thead><tbody></tbody></table></div>
-    <p class="src">Nominal TL. Belgedeki tutarlar yatırımcının taahhüdü; yatırımın gerçekleşen tutarı değil. 2022–2023 basın aktarımı.</p>
+    <p class="src">Nominal TL. Belgedeki tutarlar yatırımcının taahhüdü; yatırımın gerçekleşen tutarı değil. 2020–2023 Sanayi ve Teknoloji Bakanlığı yıllık faaliyet raporları.</p>
     <ul class="facts">
      <li><b>2026'da aylık:</b> Ocak 478, Şubat 452, Nisan 408, Haziran 411, Temmuz 480, Eylül 454 belge. Mart, Mayıs, Ağustos, Ekim ve Kasım için ayrı veri bulunamadı. Şubat dışındaki aylar basın aktarımı.</li>
      <li><b>Yeni sistemde ilk 14 ay:</b> Haziran 2025'ten Temmuz 2026'ya kadar 5.651 belge, 1,21 trilyon TL yatırım ve 135.503 kişilik istihdam öngörüsü (basın aktarımı).</li>
@@ -196,9 +196,9 @@ const yr=c=>c.replace(/^20/,'’');
 $('figs').innerHTML=[card('Teşvik belgesi, 2025','7.331','1,19 trilyon TL yatırım, 151.752 kişilik istihdam öngörüsü'),card('Vergi yoluyla teşvik, 2026','≈467 milyar TL','Yatırım, teknokent, Ar-Ge ve serbest bölge istisnaları <span class="hs" data-f="Yatırım teşvik belgeli indirimli KV 173,7 + teknokent 109,9 + teşvik belgeli KDV istisnası 81,8 + Ar-Ge 71,3 + serbest bölge 30,8 = 467,5 milyar TL (GİB, 2026 tahmini)">(hesap)</span>'),card('Esnaf kredisi faiz desteği, 2025','59,6 milyar TL','Halkbank kredileri için Hazine\'nin ödediği faiz farkı'),card('KOSGEB desteği, 2025','17,3 milyar TL','57.437 işletmeye'),card('TÜBİTAK sanayi Ar-Ge hibesi, 2025','6,25 milyar TL','3.100 kuruluşun 3.788 projesine'),card('Ar-Ge ve tasarım merkezi','1.720','Eylül 2026; 1.372 Ar-Ge, 348 tasarım merkezi (toplam hesap)')].join('');
 
 /* belge */
-const BY=['2020','2021','2022','2023','2024','2025'],BN=[10505,12743,13653,15745,12218,7331];
-svgCols('chBel',BY,[{n:'Belge',c:'var(--c1)',v:BN}],{f:v=>nf(v)+' belge',ax:v=>nf(v),every:1,proj:BY.map(y=>y==='2022'||y==='2023'),tipx:i=>(BY[i]==='2022'||BY[i]==='2023')?'<br>Basın aktarımı':''});
-$('tBel').tBodies[0].innerHTML=[['2020','10.505','238,4 milyar TL','305.342'],['2021','12.743','270,3 milyar TL','381.704'],['2022','13.653','≈579 milyar TL','≈357 bin'],['2023','15.745','≈1,1 trilyon TL','339.952'],['2024','12.218','1,28 trilyon TL','270.929'],['2025','7.331','1,19 trilyon TL','151.752']].map(r=>'<tr><td>'+r[0]+'</td><td class="num">'+r[1]+'</td><td class="num">'+r[2]+'</td><td class="num">'+r[3]+'</td></tr>').join('');
+const BY=['2020','2021','2022','2023','2024','2025'],BN=[10505,12743,13662,15745,12218,7331];
+svgCols('chBel',BY,[{n:'Belge',c:'var(--c1)',v:BN}],{f:v=>nf(v)+' belge',ax:v=>nf(v),every:1});
+$('tBel').tBodies[0].innerHTML=[['2020','10.505','238,4 milyar TL','305.342'],['2021','12.743','270,3 milyar TL','381.704'],['2022','13.662','571 milyar TL','357.385'],['2023','15.745','1,1 trilyon TL','339.952'],['2024','12.218','1,28 trilyon TL','270.929'],['2025','7.331','1,19 trilyon TL','151.752']].map(r=>'<tr><td>'+r[0]+'</td><td class="num">'+r[1]+'</td><td class="num">'+r[2]+'</td><td class="num">'+r[3]+'</td></tr>').join('');
 $('tAda').tBodies[0].innerHTML=[[2010,3162,278448],[2011,3322,197167],[2012,3355,259468],[2013,3788,269285],[2014,3109,231377],[2015,3726,226230],[2016,4701,191043],[2017,6839,201278],[2018,5501,171234],[2019,5402,104670],[2020,10134,125514],[2021,12474,102766],[2022,13527,85151],[2023,15761,52591]].map(r=>'<tr><td>'+r[0]+'</td><td class="num">'+nf(r[1])+'</td><td class="num">'+nf(r[2])+'</td></tr>').join('');
 
 /* dagilim */

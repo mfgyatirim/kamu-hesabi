@@ -93,7 +93,7 @@
    </div>
    <div>
     <div class="cards" id="infFigs"></div>
-    <p class="src">2026 3. çeyrek rakamları TÜİK verisine dayanan TEPAV raporundan, basın aktarımı (Karar): bir önceki çeyrekte oran %24,4, tarımda %81,3 idi. 2026 3. çeyrekte erkeklerde %22,3, kadınlarda %30,6. Kadınlarda kayıt dışılık %30,7, erkeklerde %23,1 (2025); tarımda çalışan kadınların %91,9'u kayıt dışı.</p>
+    <p class="src">TÜİK Dönemsel İşgücü İstatistikleri, 2026 III. Çeyrek (toplam 32.987 bin çalışanın 8.246 bini kayıt dışı: tarımda 4.009 bin, tarım dışında 4.238 bin). Bir önceki çeyrekte oran %24,4, tarımda %81,3 idi. 2026 3. çeyrekte erkeklerde %22,3, kadınlarda %30,6. Kadınlarda kayıt dışılık %30,7, erkeklerde %23,1 (2025); tarımda çalışan kadınların %91,9'u kayıt dışı.</p>
    </div>
   </div>
  </div>
@@ -183,7 +183,7 @@
  <div class="wrap">
   <h2>Kamu iş yerlerinde günlük prime esas kazanç özel sektörün 1,5 katı</h2>
   <div class="cards six" id="wageFigs"></div>
-  <p class="src">SGK prime esas kazançları tavanla sınırlı olduğu için yüksek ücretleri olduğundan düşük gösterir. TÜİK Kazanç Yapısı 2023'te yıllık ortalama brüt kazanç 305.784 TL (kadın 289.720, erkek 314.242; basın aktarımı).</p>
+  <p class="src">SGK prime esas kazançları tavanla sınırlı olduğu için yüksek ücretleri olduğundan düşük gösterir. TÜİK Kazanç Yapısı İstatistikleri 2023'te yıllık ortalama brüt kazanç 305.784 TL (kadın 289.720, erkek 314.242).</p>
  </div>
 </section>
 
@@ -212,7 +212,7 @@ const WHO=[
 const TOT=WHO.reduce((a,w)=>a+w[1],0);
 rows('rWho',WHO,{f:v=>nf(Math.round(v)),hl:r=>r[2],sub:r=>'%'+nf(r[1]/TOT*100,1),tipf:r=>nf(Math.round(r[1]))+' bin kişi<br>Çalışanların %'+nf(r[1]/TOT*100,1)+'\'i'});
 stackBar('sbAll',[['Kamu',KAMU,'var(--red)'],['Özel sektör ücretli',OZ,'var(--slate)'],['Kendi hesabına',KH_,'var(--teal)'],['İşveren',IV,'var(--c1)'],['Ücretsiz aile işçisi',UA,'var(--base)']]);
-$('figs').innerHTML=[card('Çalışan, Ekim 2026','32,58 milyon','Mevsimsellikten arındırılmış'),card('İşsizlik oranı','%8,3','2,94 milyon işsiz'),card('Kamu çalışanı','5.425.526','Eylül 2026, SBB'),card('Kayıt dışı','%25,0','2026 3. çeyrek; basın aktarımı'),card('Varlık Fonu şirketlerinde','188.631','2024; kamu ve özel rakamların içinde'),card('Atıl işgücü oranı','%31,6','Ekim 2026')].join('');
+$('figs').innerHTML=[card('Çalışan, Ekim 2026','32,58 milyon','Mevsimsellikten arındırılmış'),card('İşsizlik oranı','%8,3','2,94 milyon işsiz'),card('Kamu çalışanı','5.425.526','Eylül 2026, SBB'),card('Kayıt dışı','%25,0','2026 3. çeyrek, TÜİK'),card('Varlık Fonu şirketlerinde','188.631','2024; kamu ve özel rakamların içinde'),card('Atıl işgücü oranı','%31,6','Ekim 2026')].join('');
 /* işgücü */
 const EMP=[['2014',25933,9.9,34.5,66.0,17.3,4.5,12.2],['2015',26621,10.3,33.4,67.0,16.8,4.4,11.8],['2016',27205,10.9,33.6,67.6,16.7,4.6,11.2],['2017',28189,10.9,34.1,67.3,17.1,4.5,11.1],['2018',28738,11.0,33.6,68.0,17.1,4.5,10.5],['2019',28042,13.7,34.8,68.4,16.8,4.5,10.3],['2020',26695,13.1,30.9,70.0,16.0,4.4,9.5],['2021',28797,12.0,29.0,69.9,16.1,4.6,9.4],['2022',30752,10.4,26.8,70.5,16.3,4.5,8.7],['2023',31632,9.4,26.1,71.2,16.2,4.6,7.9],['2024',32620,8.7,26.5,70.9,16.2,4.6,8.2],['2025',32566,8.3,25.6,71.7,16.1,4.7,7.6]];
 svgCols('chEmp',EMP.map(e=>e[0]),[{n:'İstihdam',c:'var(--slate)',v:EMP.map(e=>e[1]/1000)}],{f:v=>nf(v,2)+' milyon',ax:v=>nf(v),short:yr,top:i=>nf(EMP[i][1]/1000,1),topY:i=>EMP[i][1]/1000,topAll:1});
@@ -221,7 +221,7 @@ rows('rSec',[['Hizmetler',19558,60.3],['Sanayi',6260,19.3],['Tarım',4411,13.6],
 $('tStat').tBodies[0].innerHTML=EMP.filter(e=>['2014','2018','2019','2022','2025'].includes(e[0])).map(e=>`<tr><td>${e[0]}</td><td>%${nf(e[4],1)}</td><td>%${nf(e[5],1)}</td><td>%${nf(e[6],1)}</td><td>%${nf(e[7],1)}</td></tr>`).join('');
 /* kayıt dışı */
 svgLines('chInf',EMP.map(e=>e[0]),[{n:'Kayıt dışı istihdam',c:'var(--red)',v:EMP.map(e=>e[3])},{n:'İşsizlik',c:'var(--slate)',v:EMP.map(e=>e[2])}],{min:0,max:40,ticks:[0,10,20,30,40],ax:v=>'%'+v,f:v=>'%'+nf(v,1),short:yr});
-$('infFigs').innerHTML=[card('Kayıt dışı, 2026 3. çeyrek','%25,0','2. çeyrek %24,4; 2025 yılı %25,6'),card('Tarımda','%82,6','2026 3. çeyrek'),card('Tarım dışında','%15,1','2026 3. çeyrek'),card('Kayıt dışı çalışan','~8,2 milyon','2026 3. çeyrek; basın aktarımı')].join('');
+$('infFigs').innerHTML=[card('Kayıt dışı, 2026 3. çeyrek','%25,0','2. çeyrek %24,4; 2025 yılı %25,6'),card('Tarımda','%82,6','2026 3. çeyrek'),card('Tarım dışında','%15,1','2026 3. çeyrek'),card('Kayıt dışı çalışan','8,25 milyon','8.246 bin kişi; 2026 3. çeyrek, TÜİK')].join('');
 /* kamu */
 stackBar('sbType',[['Kadrolu',K.kad,'var(--slate)'],['Sürekli işçi',K.sur,'var(--red)'],['Sözleşmeli',K.soz,'var(--teal)'],['Diğer',K.dig,'var(--c1)'],['Geçici işçi',K.gec,'var(--base)']]);
 const PUB=[['2014',3440039],['2017',3602735],['2018',4352182],['2019',4644074],['2020',4791571],['2021',4877270],['2022',5010904],['2023',5175771],['2024',5249928],['2025',5342254],['Eyl 26',5425526]];
@@ -243,7 +243,7 @@ rows('rUni',[['Kamu görevlileri',77.96],['Kamu işçileri',76.29],['Tüm işçi
 rows('rConf',[['Memur-Sen',1130008],['Türkiye Kamu-Sen',536151],['Birleşik Kamu-İş',199888],['KESK',161591]],{f:v=>nf(v),c:'var(--slate)'});
 $('uniFigs').innerHTML=[card('İşçi','17.630.475','Sendikalı 2.432.789'),card('Kamu görevlisi','3.082.768','Sendikalı 2.403.189'),card('Özel sektör işçisi','16.017.498','Sendikalı 1.038.048')].join('');
 /* ücret */
-$('wageFigs').innerHTML=[card('Asgari ücret, net','28.075,50 TL','Brüt 33.030 TL, 2026'),card('Günlük prime esas kazanç, kamu','3.232 TL','Eylül 2026'),card('Günlük prime esas kazanç, özel','2.181 TL','Genel ortalama 2.312 TL'),card('KİT işçi maliyeti','171.384 TL','Aylık, kişi başı işveren maliyeti, 2025; 2024\'te 104.722'),card('KİT memur maliyeti','110.362 TL','Aylık; memur ve sözleşmeli, 2025; 2024\'te 76.336'),card('Yıllık brüt kazanç, 2023','305.784 TL','TÜİK, basın aktarımı')].join('');
+$('wageFigs').innerHTML=[card('Asgari ücret, net','28.075,50 TL','Brüt 33.030 TL, 2026'),card('Günlük prime esas kazanç, kamu','3.232 TL','Eylül 2026'),card('Günlük prime esas kazanç, özel','2.181 TL','Genel ortalama 2.312 TL'),card('KİT işçi maliyeti','171.384 TL','Aylık, kişi başı işveren maliyeti, 2025; 2024\'te 104.722'),card('KİT memur maliyeti','110.362 TL','Aylık; memur ve sözleşmeli, 2025; 2024\'te 76.336'),card('Yıllık brüt kazanç, 2023','305.784 TL','TÜİK Kazanç Yapısı')].join('');
 
 }
 </script>
