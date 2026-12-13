@@ -93,6 +93,9 @@ const htmlFiles = fs
   .sort();
 
 const TOOL_PAGES = new Set([
+  "karne.html",
+  "butce-tahmini.html",
+  "alim-gucu.html",
   "vergim.html",
   "butce-simulatoru.html",
   "enflasyon.html",
