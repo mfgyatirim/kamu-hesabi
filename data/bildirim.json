@@ -1,35 +1,35 @@
 {
-  "id": "2026-12-10-v5",
-  "tarih": "2026-12-10",
-  "etiket": "Yeni Veri",
-  "baslik": "10 Yeni Kamu Veri Sayfası Eklendi (Toplam 63 Sayfa)",
-  "ozet": "Milli Emlak & kiralar, ucuz krediler, VDK vergi incelemeleri, madencilik, belediye şirketleri, TİKA, su/DSİ, cepten sağlık, BTK/ÖİV ve proje maliyetleri eklendi.",
-  "link": "index.html#konular",
-  "linkMetin": "Tüm 63 sayfayı keşfet →",
+  "id": "2026-12-13-v6",
+  "tarih": "2026-12-13",
+  "etiket": "Yeni Güncelleme",
+  "baslik": "Aylık Bütçe Tahmin Motoru + 10–11 Aralık Resmî Verileri İşlendi",
+  "ozet": "Kasım–Aralık 2026 ve Ocak 2027 kalem kalem bütçe tahmin motoru açıldı; 10 Aralık PPK (%36 sabit), OECD Revenue Statistics 2026 (+1,2 puan) ve 11 Aralık Ekim Ödemeler Dengesi (+1,04 mr $ fazla) sayfalara işlendi.",
+  "link": "butce-tahmini.html",
+  "linkMetin": "Bütçe tahmin motorunu aç →",
   "yaklasan": [
-    {
-      "tarih": "2026-12-10",
-      "ad": "PPK faiz kararı",
-      "kurum": "TCMB",
-      "sayfa": "merkez-bankasi.html"
-    },
-    {
-      "tarih": "2026-12-10",
-      "ad": "OECD Revenue Statistics 2026 (Türkiye dahil vergi/GSYH)",
-      "kurum": "OECD",
-      "sayfa": "vergiler.html"
-    },
-    {
-      "tarih": "2026-12-11",
-      "ad": "Ödemeler dengesi istatistikleri (Ekim 2026)",
-      "kurum": "TCMB",
-      "sayfa": "dis-ticaret.html"
-    },
     {
       "tarih": "2026-12-15",
       "ad": "Merkezi yönetim bütçe gerçekleşmeleri (Kasım 2026)",
       "kurum": "HMB",
-      "sayfa": "index.html"
+      "sayfa": "butce-tahmini.html"
+    },
+    {
+      "tarih": "2026-12-18",
+      "ad": "2027 Yılı Para Politikası Metni",
+      "kurum": "TCMB",
+      "sayfa": "merkez-bankasi.html"
+    },
+    {
+      "tarih": "2026-12-20",
+      "ad": "2027 Bütçe Kanunu Teklifi — TBMM Genel Kurulu son oylama",
+      "kurum": "TBMM",
+      "sayfa": "butce-simulatoru.html"
+    },
+    {
+      "tarih": "2026-12-21",
+      "ad": "Merkezi yönetim borç stoku (Kasım 2026)",
+      "kurum": "HMB",
+      "sayfa": "borclanma.html"
     }
   ]
 }

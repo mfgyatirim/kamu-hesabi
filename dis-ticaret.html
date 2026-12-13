@@ -166,8 +166,8 @@
    </div>
   </div>
   <ul class="facts" style="margin-top:20px">
-   <li><b>Son durum:</b> 2026 Ocak–Eylül cari açığı 28,0 milyar $ (bir yıl önce 19,1). Son 12 ayda (Eylül 2026) 39,2 milyar $. TCMB'ye göre bu 12 ayda açığın ana kaynağı 52,7 milyar $'lık kredi girişi; doğrudan yatırımların katkısı yalnızca 0,2 milyar $ oldu ve Merkez Bankası rezervleri 31,4 milyar $ azaldı. Ekim verisi Aralık ortasında açıklanacak.</li>
-   <li><b>Enerji ve altın hariç fazla veriyor:</b> Altın ve enerji çıkarıldığında cari denge 2025'te 37,1 milyar $ fazla verdi (2024: 49,1). 2026 Ocak–Eylül'de bu fazla 19,8 milyar $'a geriledi (bir yıl önce 28,9) (hesap, TCMB Tablo 5).</li>
+   <li><b>Son durum (Ekim 2026, TCMB 11 Aralık):</b> Ekim 2026'da cari işlemler hesabı <b>1,04 milyar $</b> (1.043 mn $) fazla vererek üst üste dördüncü fazla ayını kaydetti; 12 aylık yıllıklandırılmış cari açık <b>38,4 milyar $</b>'a geriledi (Eylül'de 39,2 milyar $'dı). Ekim'de hizmetler dengesi 8,55 milyar $ (seyahat 5,95 milyar $, yıllıklandırılmış hizmet fazlası 66,8 milyar $) fazla verdi.</li>
+   <li><b>Enerji ve altın hariç fazla veriyor:</b> Altın ve enerji çıkarıldığında cari denge 2025'te 37,1 milyar $ fazla verdi (2024: 49,1). Yalnız Ekim 2026'da altın ve enerji hariç cari fazla <b>8,15 milyar $</b> (8.151 mn $) oldu (TCMB).</li>
    <li><b>Devletle bağlantısı:</b> Dışarıdan sağlanan kredilerin bir kısmı Hazine'nin dış borçlanması ve kamu bankalarının yurt dışı kredileri; ayrıntı <a href="borclanma.html">Borçlanma</a> sayfasında. Rezervlerin seyri ve Merkez Bankası bilançosu <a href="merkez-bankasi.html">Merkez Bankası</a> sayfasında.</li>
    <li><b>Rekor ve istisna:</b> En büyük açık 2011'de (74,4 milyar $, milli gelirin %8,8'i). 2002'den bu yana cari fazla verilen tek yıl 2019 (15,0 milyar $).</li>
   </ul>
@@ -229,16 +229,16 @@
 </section>
 </main>
 
-<footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Veriler HMB, SBB, TÜİK, TCMB, SGK ve Sayıştay'ın resmî yayınlarından derlenmiştir. Rakamlar 9 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="karne.html">Bütçe karnesi</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a> · <a href="https://github.com/mfgyatirim/kamu-hesabi/issues/new" target="_blank" rel="noopener">Hata bildir / Veri öner</a> · <a href="english.html" lang="en" hreflang="en">English summary</a>.</p></div></footer>
+<footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Veriler HMB, SBB, TÜİK, TCMB, SGK ve Sayıştay'ın resmî yayınlarından derlenmiştir. Rakamlar 13 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="karne.html">Bütçe karnesi</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a> · <a href="https://github.com/mfgyatirim/kamu-hesabi/issues/new" target="_blank" rel="noopener">Hata bildir / Veri öner</a> · <a href="english.html" lang="en" hreflang="en">English summary</a>.</p></div></footer>
 <div id="tip" role="status"></div>
-<script src="kh.js?v=d04f770e"></script>
+<script src="kh.js?v=5fe8f7fe"></script>
 <script>
 {
 const {$,nf,esc,card,rows,svgCols,svgLines,stackBar,srcs,svgPN,dumb}=KH;
 const yr=c=>c.replace(/^20/,'’');
 /* özet */
 rows('rOz',[['İthalattan alınan vergiler',2047.8],['İhracatçıya KDV iadesi',591.0],['Reeskont faiz desteği (yıllık ort.)',295],['Bütçeden ihracat desteği',33.5]],{f:v=>(v===295?'≈':'')+nf(v,1),c:'var(--slate)',hl:r=>r[0].startsWith('İthalattan'),tipf:r=>nf(r[1],1)+' milyar TL'+(r[1]===295?'<br>Bakan beyanından yıllık ortalama (hesap); Merkez Bankası':r[1]===591?'<br>Muhasebat ret ve iade tablosu':r[1]===33.5?'<br>Ticaret Bakanlığı cari transferleri':'<br>İthalde KDV, gümrük vergisi ve diğer; vergi gelirinin %18,5\'i')});
-$('figs').innerHTML=[card('Dış ticaret açığı, 2026 Ocak–Kasım','88,1 milyar $','Bir yıl önce 82,7; son 12 ayda 97,5'),card('Cari açık, son 12 ay','39,2 milyar $','Eylül 2026; 2025 yılı: 30,3 (milli gelirin %1,9\'u)'),card('İthalattan alınan vergiler, 2025','2.047,8 milyar TL','Vergi gelirinin %18,5\'i; 2027 teklifi 3.430,8'),card('Bütçeden ihracat desteği, 2025','33,5 milyar TL','2027 teklifi: 65,6 milyar TL'),card('Eximbank kredi ve sigorta, 2025','54,2 milyar $','26,8 kredi + 27,5 sigorta'),card('İlave gümrük vergili ürün','4.618','Temmuz 2026; AB ve STA dışı ülkelerden')].join('');
+$('figs').innerHTML=[card('Dış ticaret açığı, 2026 Ocak–Kasım','88,1 milyar $','Bir yıl önce 82,7; son 12 ayda 97,5'),card('Cari açık, son 12 ay','38,4 milyar $','Ekim 2026 (TCMB 11 Ara); Ekim +1,04 mr $ fazla'),card('İthalattan alınan vergiler, 2025','2.047,8 milyar TL','Vergi gelirinin %18,5\'i; 2027 teklifi 3.430,8'),card('Bütçeden ihracat desteği, 2025','33,5 milyar TL','2027 teklifi: 65,6 milyar TL'),card('Eximbank kredi ve sigorta, 2025','54,2 milyar $','26,8 kredi + 27,5 sigorta'),card('İlave gümrük vergili ürün','4.618','Temmuz 2026; AB ve STA dışı ülkelerden')].join('');
 
 /* ithalat vergileri */
 const IY=['2010','2011','2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','O–E 26','2026*','2027*'];

@@ -164,7 +164,7 @@
    <div>
     <h3>Bir hafta vadeli repo faizi, ay sonu, %</h3>
     <div class="fig"><svg id="chRate" aria-label="Politika faizi"></svg></div>
-    <p class="src">1 Mart–23 Ağustos 2026 arasında bir hafta vadeli repo ihalelerine ara verildi; bu dönemde bankaların fonlama maliyeti gecelik borç verme faizinde (%40) oluştu. İhaleler 23 Ağustos'ta yeniden başladı (TCMB duyurusu 2026-35); 22 Ekim kararıyla gecelik borç verme faizi %39'a, borçlanma faizi %34,5'e indi (duyuru 2026-45). Mart ayındaki PPK özeti ara verme tarihini 2 Mart olarak verir; burada duyurudaki tarih kullanıldı.</p>
+    <p class="src">1 Mart–23 Ağustos 2026 arasında bir hafta vadeli repo ihalelerine ara verildi; bu dönemde bankaların fonlama maliyeti gecelik borç verme faizinde (%40) oluştu. İhaleler 23 Ağustos'ta yeniden başladı (TCMB duyurusu 2026-35); 22 Ekim kararıyla politika faizi %36'ya, gecelik borç verme %39'a, borçlanma %34,5'e indi (duyuru 2026-45). 10 Aralık 2026 PPK toplantısında tüm oranlar sabit tutuldu.</p>
    </div>
    <div>
     <h3>Başkanlar</h3>
@@ -173,7 +173,7 @@
     <ul class="facts" style="margin-top:16px">
      <li><b>Eylül 2021–Şubat 2023:</b> Faiz %19'dan %8,5'e indirildi; KKM bu dönemde, Aralık 2021'de başlatıldı.</li>
      <li><b>Haziran 2023 sonrası:</b> Faiz dokuz ayda %8,5'ten %50'ye çıkarıldı; Aralık 2024'te indirimler başladı.</li>
-     <li><b>Sıradaki karar:</b> Para Politikası Kurulu 10 Aralık 2026'da toplanacak.</li>
+     <li><b>10 Aralık 2026 PPK kararı:</b> Yılın son toplantısında politika faizi %36'da sabit tutuldu (gecelik borç verme %39, gecelik borçlanma %34,5). Bir sonraki PPK toplantısı 21 Ocak 2027'de.</li>
     </ul>
    </div>
   </div>
@@ -223,9 +223,9 @@
 
 </main>
 
-<footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Veriler HMB, SBB, TÜİK, TCMB, SGK ve Sayıştay'ın resmî yayınlarından derlenmiştir. Rakamlar 9 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="karne.html">Bütçe karnesi</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a> · <a href="https://github.com/mfgyatirim/kamu-hesabi/issues/new" target="_blank" rel="noopener">Hata bildir / Veri öner</a> · <a href="english.html" lang="en" hreflang="en">English summary</a>.</p></div></footer>
+<footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Veriler HMB, SBB, TÜİK, TCMB, SGK ve Sayıştay'ın resmî yayınlarından derlenmiştir. Rakamlar 13 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="karne.html">Bütçe karnesi</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a> · <a href="https://github.com/mfgyatirim/kamu-hesabi/issues/new" target="_blank" rel="noopener">Hata bildir / Veri öner</a> · <a href="english.html" lang="en" hreflang="en">English summary</a>.</p></div></footer>
 <div id="tip" role="status"></div>
-<script src="kh.js?v=d04f770e"></script>
+<script src="kh.js?v=5fe8f7fe"></script>
 <script>
 {
 const {$,nf,esc,card,rows,svgCols,svgLines,stackBar,srcs,divRows,svgPN}=KH;
@@ -255,9 +255,9 @@ svgCols('chRes',RY,[{n:'Altın',v:RG,c:'var(--c4)'},{n:'Döviz ve diğer',v:RF,c
 divRows('rNet',[['24.12.2021',-55.7,'basın aktarımı'],['29.03.2024 (en düşük)',-65.5,'basın aktarımı'],['31.12.2024',45.2,'TCMB'],['26.12.2025',67.5,'basın aktarımı'],['27.11.2026',-0.1,'basın aktarımı']],{f:v=>nf(v,1),sub:r=>r[2]});
 
 /* politika faizi */
-const RC=[['2017-01-01',8],['2018-06-01',16.5],['2018-06-08',17.75],['2018-09-14',24],['2019-07-26',19.75],['2019-09-13',16.5],['2019-10-25',14],['2019-12-13',12],['2020-01-17',11.25],['2020-02-20',10.75],['2020-03-18',9.75],['2020-04-23',8.75],['2020-05-22',8.25],['2020-09-25',10.25],['2020-11-20',15],['2020-12-25',17],['2021-03-19',19],['2021-09-24',18],['2021-10-22',16],['2021-11-19',15],['2021-12-17',14],['2022-08-19',13],['2022-09-23',12],['2022-10-21',10.5],['2022-11-25',9],['2023-02-24',8.5],['2023-06-23',15],['2023-07-21',17.5],['2023-08-25',25],['2023-09-22',30],['2023-10-27',35],['2023-11-24',40],['2023-12-22',42.5],['2024-01-26',45],['2024-03-22',50],['2024-12-27',47.5],['2025-01-24',45],['2025-03-07',42.5],['2025-04-18',46],['2025-07-25',43],['2025-09-12',40.5],['2025-10-24',39.5],['2025-12-12',38],['2026-01-23',37],['2026-10-23',36]];
+const RC=[['2017-01-01',8],['2018-06-01',16.5],['2018-06-08',17.75],['2018-09-14',24],['2019-07-26',19.75],['2019-09-13',16.5],['2019-10-25',14],['2019-12-13',12],['2020-01-17',11.25],['2020-02-20',10.75],['2020-03-18',9.75],['2020-04-23',8.75],['2020-05-22',8.25],['2020-09-25',10.25],['2020-11-20',15],['2020-12-25',17],['2021-03-19',19],['2021-09-24',18],['2021-10-22',16],['2021-11-19',15],['2021-12-17',14],['2022-08-19',13],['2022-09-23',12],['2022-10-21',10.5],['2022-11-25',9],['2023-02-24',8.5],['2023-06-23',15],['2023-07-21',17.5],['2023-08-25',25],['2023-09-22',30],['2023-10-27',35],['2023-11-24',40],['2023-12-22',42.5],['2024-01-26',45],['2024-03-22',50],['2024-12-27',47.5],['2025-01-24',45],['2025-03-07',42.5],['2025-04-18',46],['2025-07-25',43],['2025-09-12',40.5],['2025-10-24',39.5],['2025-12-12',38],['2026-01-23',37],['2026-10-23',36],['2026-12-10',36]];
 const MM=[],MV=[];const AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
-for(let y=2018;y<=2026;y++)for(let m=1;m<=12;m++){if(y===2026&&m>11)break;const end=new Date(y,m,0).toISOString().slice(0,10);let v=null;for(const c of RC)if(c[0]<=end)v=c[1];MM.push(AY[m-1]+' '+y);MV.push(v)}
+for(let y=2018;y<=2026;y++)for(let m=1;m<=12;m++){const end=new Date(y,m,0).toISOString().slice(0,10);let v=null;for(const c of RC)if(c[0]<=end)v=c[1];MM.push(AY[m-1]+' '+y);MV.push(v)}
 svgLines('chRate',MM,[{n:'Politika faizi',v:MV,c:'var(--red)'}],{max:55,ticks:[0,10,20,30,40,50],f:v=>'%'+nf(v,2),ax:v=>'%'+nf(v),every:12,lab:c=>c.replace(/^(\S+) 20(\d\d)$/,'$1’$2')});
 const rateAt=d=>{let v=null;for(const c of RC)if(c[0]<=d)v=c[1];return v};
 tb('tGov',[['Murat Çetinkaya','Nisan 2016 – Temmuz 2019','2019-07-06'],['Murat Uysal','Temmuz 2019 – Kasım 2020','2019-07-06','2020-11-07'],['Naci Ağbal','Kasım 2020 – Mart 2021','2020-11-07','2021-03-19'],['Şahap Kavcıoğlu','Mart 2021 – Haziran 2023','2021-03-20','2023-06-09'],['Hafize Gaye Erkan','Haziran 2023 – Şubat 2024','2023-06-09','2024-02-03'],['Yaşar Fatih Karahan','Şubat 2024 – görevde','2024-02-03','2026-12-08']].map(r=>r.length===3?[r[0],r[1],'– → %'+nf(rateAt(r[2]),2)]:[r[0],r[1],'%'+nf(rateAt(r[2]),2)+' → %'+nf(rateAt(r[3]),2)]),r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td></tr>`);
