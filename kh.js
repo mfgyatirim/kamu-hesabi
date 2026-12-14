@@ -736,7 +736,8 @@ document.querySelectorAll('.mainnav details').forEach(d=>d.addEventListener('tog
     [/itfa|borç servisi/i,'Borç servisi ve itfa takvimi','Devletin vadesi gelen tahvil ve krediler için ödediği anapara ve faiz tutarının toplamıdır. Anapara ödemesi yeni borçla çevrilir (bütçe gideri yazılmaz); bütçe açığını yalnızca faiz kısmı büyütür.'],
     [/anapara/i,'Anapara ödemesi (finansman)','Vadesi dolan devlet tahvillerinin borç aslıdır. Devlet muhasebesinde bütçe giderine ve bütçe açığına yazılmaz; Hazine\'nin yeni borçlanma ihtiyacı (finansman) tarafında izlenir.'],
     [/hazine nakit|nakit.*tahakkuk|tahakkuk köprü/i,'Hazine nakit dengesi ve tahakkuk farkı','Hazine nakit dengesi her ayın 7\'sinde kasaya giren-çıkan fiilî parayı, Muhasebat bütçesi ise ayın 15\'inde tahakkuk eden gelir-gideri açıklar. Emanet ve mahsup zamanlaması nedeniyle iki seri arasında aylık 20–50 milyar TL fark oluşabilir.'],
-    [/mevsimsellik|yıl sonu s[ıi]çrama/i,'Aralık harcama sıçraması (mevsimsellik)','Yıl bitmeden ödeneklerin kullanılması ve müteahhit hakedişlerinin kapatılması nedeniyle yatırım ve mal-hizmet harcamaları Aralık ayında normal ayların 2–3 katına çıkar.']
+    [/mevsimsellik|yıl sonu s[ıi]çrama/i,'Aralık harcama sıçraması (mevsimsellik)','Yıl bitmeden ödeneklerin kullanılması ve müteahhit hakedişlerinin kapatılması nedeniyle yatırım ve mal-hizmet harcamaları Aralık ayında normal ayların 2–3 katına çıkar.'],
+    [/deprem harcama|deprem hariç|çekirdek.*bütçe|tek seferlik şok/i,'Deprem hariç (çekirdek) bütçe dengesi','6 Şubat 2023 depremi ve KKM gibi geçici, tek seferlik şoklar bütçeden arındırıldığında geriye kalan kalıcı mali dengedir. Deprem harcaması 2023\'te GSYH\'nin %3,6\'sıyken 2026–2027\'de %0,7–0,8\'e, 2028\'de %0,2\'ye geriliyor.']
   ];
   const findInfo=txt=>{
     const hits=[],used=new Set();
@@ -782,11 +783,15 @@ document.querySelectorAll('.mainnav details').forEach(d=>d.addEventListener('tog
       if(hits.length)sp.append(mkBtn([hits[0]],hits[0][0]));
     });
     /* 2. Özet KPI kartlarındaki (.fg .l) ekonomik terimlerin yanına (i) ekle */
-    root.querySelectorAll('.fg .l').forEach(lbl=>{
-      if(lbl.querySelector('.kh-ibtn'))return;
-      const hits=findInfo(lbl.textContent);
-      if(hits.length)lbl.append(mkBtn([hits[0]],hits[0][0]));
-    });
+    const attachKpi=()=>{
+      root.querySelectorAll('.fg .l').forEach(lbl=>{
+        if(lbl.querySelector('.kh-ibtn'))return;
+        const hits=findInfo(lbl.textContent);
+        if(hits.length)lbl.append(mkBtn([hits[0]],hits[0][0]));
+      });
+    };
+    attachKpi();
+    if(window.KH)window.KH.refreshInfo=attachKpi;
     /* 3. Her grafik / tablo başlığına (h3) mutlaka bilgi kutucuğu (i) ekle */
     root.querySelectorAll('main h3').forEach(h3=>{
       if(h3.querySelector('.kh-ibtn')||h3.closest('.route-card,.tool-card,.topic,.ks'))return;
