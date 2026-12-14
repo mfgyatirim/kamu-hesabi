@@ -32,8 +32,8 @@ h1{font-size:clamp(30px,4.2vw,50px)}
 h2{font-size:clamp(26px,3.2vw,38px);margin-bottom:18px}
 h3{font-size:21px;margin-bottom:6px}
 p{margin:0 0 12px;max-width:70ch}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(2.5vw,16px,env(safe-area-inset-left,0px));padding-right:max(2.5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1520px;margin:0 auto}
 .mast{background:var(--band);color:#fff;padding-block:14px}
 .mast .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
 .logo{font:700 22px/1 "Libre Caslon Text",Georgia,serif;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
