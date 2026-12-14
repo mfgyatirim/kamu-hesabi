@@ -547,7 +547,7 @@ body.has-unit-bar .conv .cvn:empty{display:none}
 body.has-unit-bar .conv .cvn{display:inline-block;margin-left:0;font-size:12px;background:var(--surface-muted);padding:2px 9px;border-radius:999px;border:1px solid var(--card-border)}
 
 /* Grafik altındaki Tablo / CSV / PNG / Büyüt butonlarını sadeleştir */
-.dls{display:inline-flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.dls{display:flex;width:100%;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center;font-style:normal}
 .csvdl{text-decoration:none;font:500 12.5px Inter,sans-serif;color:var(--mute);background:var(--surface-muted);border:1px solid var(--card-border);border-radius:999px;padding:4px 11px;transition:all .14s}
 .csvdl:hover,.csvdl:focus-visible{color:var(--ink);border-color:var(--ink);background:var(--card-bg);text-decoration:none}
 .csvdl.zbtn::before,.csvdl.shareb::before{content:none!important}
