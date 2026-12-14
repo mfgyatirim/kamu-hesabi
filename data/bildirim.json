@@ -11,25 +11,25 @@
       "tarih": "2026-12-15",
       "ad": "Merkezi yönetim bütçe gerçekleşmeleri (Kasım 2026)",
       "kurum": "HMB",
-      "sayfa": "butce-tahmini.html#kalibrasyon"
+      "sayfa": "index.html"
+    },
+    {
+      "tarih": "2026-12-17",
+      "ad": "PPK toplantı özeti",
+      "kurum": "TCMB",
+      "sayfa": "merkez-bankasi.html"
     },
     {
       "tarih": "2026-12-18",
-      "ad": "2027 Yılı Para Politikası Metni",
+      "ad": "2027 Yılı Para Politikası metni",
       "kurum": "TCMB",
-      "sayfa": "merkez-bankasi.html#rezerv"
+      "sayfa": "merkez-bankasi.html"
     },
     {
       "tarih": "2026-12-20",
-      "ad": "2027 Bütçe Kanunu Teklifi — TBMM Genel Kurulu son oylama",
+      "ad": "2027 Merkezi Yönetim Bütçe Kanunu Teklifi ve 2025 Kesin Hesap Kanunu Tek",
       "kurum": "TBMM",
-      "sayfa": "butce-simulatoru.html"
-    },
-    {
-      "tarih": "2026-12-21",
-      "ad": "Merkezi yönetim borç stoku (Kasım 2026)",
-      "kurum": "HMB",
-      "sayfa": "borclanma.html#ihale-duvari"
+      "sayfa": "index.html"
     }
   ]
 }

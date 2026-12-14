@@ -32,7 +32,8 @@ const asJson = args.includes("--json");
 const asMd = args.includes("--markdown");
 const syncBildirim = args.includes("--sync-bildirim");
 
-const TODAY = tarihArg ? tarihArg.slice(8) : new Date().toISOString().slice(0, 10);
+// Istanbul (+03:00) local date so 00:00–02:59 TRT checks use the correct calendar day
+const TODAY = tarihArg ? tarihArg.slice(8) : new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10);
 
 function daysDiff(isoA, isoB) {
   const a = new Date(isoA + "T00:00:00Z").getTime();
