@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kamu Hesabı: Aylık Bütçe Tahmin Motoru (Kasım 2026 – Ocak 2027)</title>
 <!-- SEO:START -->
-<meta name="description" content="Hazine nakit gerçekleşmesi, resmî iç/dış borç itfa takvimi, 2025–2026 mevsimselliği ve kalan ödenek baskısıyla Kasım 2026, Aralık 2026 ve Ocak 2027 kalem kalem…">
+<meta name="description" content="Resmî bütçe sonuçları açıklanmadan önce 5 katmanlı tahmin algoritmasıyla üretilen aylık merkezi yönetim bütçe öngörüsü: (1) 7 Aralık Kasım 2026 Hazine nakit…">
 <meta name="theme-color" content="#c8102e">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,17 +15,17 @@
 <meta property="og:site_name" content="Kamu Hesabı">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Kamu Hesabı: Aylık Bütçe Tahmin Motoru (Kasım 2026 – Ocak 2027)">
-<meta property="og:description" content="Hazine nakit gerçekleşmesi, resmî iç/dış borç itfa takvimi, 2025–2026 mevsimselliği ve kalan ödenek baskısıyla Kasım 2026, Aralık 2026 ve Ocak 2027 kalem kalem…">
+<meta property="og:description" content="Resmî bütçe sonuçları açıklanmadan önce 5 katmanlı tahmin algoritmasıyla üretilen aylık merkezi yönetim bütçe öngörüsü: (1) 7 Aralık Kasım 2026 Hazine nakit…">
 <meta property="og:url" content="https://mfgyatirim.github.io/kamu-hesabi/butce-tahmini.html">
 <meta property="og:image" content="https://mfgyatirim.github.io/kamu-hesabi/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Kamu Hesabı: Aylık Bütçe Tahmin Motoru (Kasım 2026 – Ocak 2027)">
-<meta name="twitter:description" content="Hazine nakit gerçekleşmesi, resmî iç/dış borç itfa takvimi, 2025–2026 mevsimselliği ve kalan ödenek baskısıyla Kasım 2026, Aralık 2026 ve Ocak 2027 kalem kalem…">
+<meta name="twitter:description" content="Resmî bütçe sonuçları açıklanmadan önce 5 katmanlı tahmin algoritmasıyla üretilen aylık merkezi yönetim bütçe öngörüsü: (1) 7 Aralık Kasım 2026 Hazine nakit…">
 <meta name="twitter:image" content="https://mfgyatirim.github.io/kamu-hesabi/og-card.png">
 <!-- SEO:END -->
-<link rel="stylesheet" href="site.css?v=1bf98115">
+<link rel="stylesheet" href="site.css?v=2e214ef1">
 </head>
 <body>
 <header class="mast band">
@@ -254,7 +254,7 @@
 
 <footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Veriler HMB, SBB, TÜİK, TCMB, SGK ve Sayıştay'ın resmî yayınlarından derlenmiştir. Rakamlar 13 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="karne.html">Bütçe karnesi</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a> · <a href="https://github.com/mfgyatirim/kamu-hesabi/issues/new" target="_blank" rel="noopener">Hata bildir / Veri öner</a>.</p></div></footer>
 <div id="tip" role="status"></div>
-<script src="kh.js?v=294623be"></script>
+<script src="kh.js?v=c87c38be"></script>
 <script>
 {
 const {$,nf,esc,card,rows,svgCols,svgPN}=KH;
@@ -471,7 +471,8 @@ function renderAll(){
  const R=compute(P);
  syncPresets();
  PARAMS.forEach(p=>{
-  $('sv_'+p.k).textContent=(P[p.k]>0?'+':P[p.k]<0?'−':'')+Math.abs(P[p.k])+p.u;
+  const sgnStr=P[p.k]>0?'+':P[p.k]<0?'−':'';
+  $('sv_'+p.k).textContent=p.u==='%'?(sgnStr+'%'+Math.abs(P[p.k])):(sgnStr+Math.abs(P[p.k])+p.u);
   $('sr_'+p.k).classList.toggle('chg',P[p.k]!==0);
  });
 
@@ -482,7 +483,7 @@ function renderAll(){
   card('2026 yıl sonu açığı (T)',tl(R.y26.bal),`GSYH %${nf(Math.abs(R.y26.gdpPct),2)} · OVP −2,63 tr`),
   card('Ocak 2027 itfası (Resmî)','777,8 mr TL','Anapara 280,1 + Faiz 497,7 mr (5,6× Ara)'),
   card('Ocak 2027 faiz gideri (T)',nf(R.oca.gid.faiz,1)+' mr TL',`2027 ödeneğinin %${nf(R.oca.gid.faiz/3975*100,1)}'i tek ayda`),
-  card('Ocak 2027 dengesi (T)',sgn(R.oca.bal,1)+' mr TL',`Faiz dışı ${sgn(R.oca.fdd,1)} mr FAZLA`)
+  card('Ocak 2027 dengesi (T)',sgn(R.oca.bal,1)+' mr TL',`Faiz dışı ${sgn(R.oca.fdd,1)} mr fazla`)
  ].join('');
 
  const diffOvp=R.y26.bal-(OVP26.gel-OVP26.gid);
@@ -617,17 +618,18 @@ function renderAll(){
   /* 8 Ana Kalem + Diğerleri Tablosu */
   const rowHtml=(grpTitle,side)=>{
    const items=CAL_SPEC.filter(x=>x[2]===side);
-   let head=`<tr style="background:var(--surface-muted)"><td colspan="6" style="text-align:left;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)">${grpTitle}</td></tr>`;
+   let head=`<tr style="background:var(--surface-muted)"><td colspan="6" style="text-align:left;font-weight:700;font-size:12.5px;letter-spacing:.02em;color:var(--mute)">${grpTitle}</td></tr>`;
    return head+items.map(([k,lbl,,bv])=>{
     const av=CAL&&CAL.items?CAL.items[k]:null;
     const diff=av==null?null:+(av-bv).toFixed(1);
     const pct=av==null?null:+((av/bv-1)*100).toFixed(1);
+    const pctTxt=pct==null?'—':(pct>0?'+%':pct<0?'−%':'%')+nf(Math.abs(pct),1);
     const wt=W[k];
     const good=diff==null?null:(side==='gel'?diff>=0:diff<=0);
-    return `<tr><td>${lbl}</td><td class="num">${nf(bv,1)}</td><td class="num"><input id="cal_${k}" type="text" inputmode="decimal" value="${av==null?'':nf(av,1)}" placeholder="${nf(bv,1)}" aria-label="${lbl} gerçekleşme" style="width:94px;text-align:right;font:500 13.5px Inter,sans-serif;padding:5px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)"></td><td class="num" style="color:${diff==null?'var(--muted)':good?'var(--teal)':'var(--red)'}">${diff==null?'—':sgn(diff,1)}</td><td class="num" style="color:${pct==null?'var(--muted)':good?'var(--teal)':'var(--red)'}">${pct==null?'—':sgn(pct,1)+'%'}</td><td class="num" style="font-weight:600">×${nf(wt,3)}</td></tr>`;
+    return `<tr><td>${lbl}</td><td class="num">${nf(bv,1)}</td><td class="num"><input id="cal_${k}" type="text" inputmode="decimal" value="${av==null?'':nf(av,1)}" placeholder="${nf(bv,1)}" aria-label="${lbl} gerçekleşme" style="width:94px;text-align:right;font:500 13.5px Inter,sans-serif;padding:5px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)"></td><td class="num" style="color:${diff==null?'var(--muted)':good?'var(--teal)':'var(--red)'}">${diff==null?'—':sgn(diff,1)}</td><td class="num" style="color:${pct==null?'var(--muted)':good?'var(--teal)':'var(--red)'}">${pctTxt}</td><td class="num" style="font-weight:600">×${nf(wt,3)}</td></tr>`;
    }).join('');
   };
-  $('tCalItems').tBodies[0].innerHTML=rowHtml('GİDER KALEMLERİ (Model Toplam: 1.654,9 mr TL)','gid')+rowHtml('GELİR & VERGİ KALEMLERİ (Model Toplam: 1.644,4 mr TL)','gel');
+  $('tCalItems').tBodies[0].innerHTML=rowHtml('Gider Kalemleri (Model Toplam: 1.654,9 milyar TL)','gid')+rowHtml('Gelir & Vergi Kalemleri (Model Toplam: 1.644,4 milyar TL)','gel');
 
   if(CAL){
    const dG=kG-1644.4,dFd=kFd-1527.7,dFz=kFz-127.2,dB=kBal-(-10.5);

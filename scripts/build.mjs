@@ -30,8 +30,22 @@ const urlArg = process.argv.find((a) => a.startsWith("--url="));
 const SITE_URL = (urlArg ? urlArg.slice(6) : config.siteUrl).replace(/\/+$/, "");
 const LAST_MOD = config.lastModified || new Date().toISOString().slice(0, 10);
 
+function unescAttr(s) {
+  let prev, cur = String(s || "");
+  for (let i = 0; i < 12 && cur !== prev; i++) {
+    prev = cur;
+    cur = cur
+      .replace(/&amp;/g, "&")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">");
+  }
+  return cur;
+}
+
 function escAttr(s) {
-  return String(s || "")
+  return unescAttr(s)
     .replace(/&/g, "&amp;")
     .replace(/"/g, "&quot;")
     .replace(/</g, "&lt;")
@@ -120,11 +134,11 @@ for (const file of htmlFiles) {
   const dekMatch = html.match(/<p\s+class="dek"[^>]*>([\s\S]*?)<\/p>/i);
 
   let rawDesc =
-    (existingDesc && existingDesc[1]) ||
     (dekMatch && stripTags(dekMatch[1])) ||
+    (existingDesc && unescAttr(existingDesc[1])) ||
     (claudeDesc && claudeDesc[1].replace(/\s*Beyaz zemin[^.]*\./gi, "").replace(/\s*Kırmızı başlık[^.]*\./gi, "")) ||
     config.defaultDescription;
-  const description = trimDesc(rawDesc, 165);
+  const description = trimDesc(unescAttr(rawDesc), 165);
 
   const isEn = file === "english.html";
   const pageUrl = file === "index.html" ? `${SITE_URL}/` : `${SITE_URL}/${file}`;
