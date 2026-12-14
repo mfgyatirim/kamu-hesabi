@@ -200,25 +200,22 @@
    <p class="src">Ekim 2026 satırı geriye dönük faiz doğrulamasıdır (Hazine nakit faizi 279,1 mr × 1,045 = 291,7 mr tahmin vs 301,3 mr gerçekleşme; %3,2 sapma). Kasım, Aralık ve Ocak satırları resmî bülten öncesi dondurulmuş baz model kayıtlarıdır.</p>
   </div>
 
-  <div class="g2e blk" data-no-pdf>
+  <div class="blk" data-no-pdf>
    <div class="il-karne" style="margin-top:0">
-    <h3 style="margin-top:0">15 Aralık Canlı Kalibrasyon (Kasım 2026 Gerçekleşmesini Gir)</h3>
-    <p class="note" style="margin:6px 0 14px">HMB 15 Aralık'ta Kasım 2026 bütçe sonuçlarını açıkladığında üç ana kalemi (milyar TL) yazın; motor sapmayı hesaplayıp Aralık 2026 ve Ocak 2027'yi güncel katsayılarla yeniden kalibre eder.</p>
-    <div class="il-pickers c3">
-     <label>Kasım Gerç. Gelir (mr TL)<input id="calGel" type="text" inputmode="decimal" placeholder="ör. 1644,4" style="font:500 15px Inter,sans-serif;padding:9px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)"></label>
-     <label>Kasım Faiz Dışı Gider (mr TL)<input id="calFd" type="text" inputmode="decimal" placeholder="ör. 1527,7" style="font:500 15px Inter,sans-serif;padding:9px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)"></label>
-     <label>Kasım Faiz Gideri (mr TL)<input id="calFz" type="text" inputmode="decimal" placeholder="ör. 127,2" style="font:500 15px Inter,sans-serif;padding:9px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)"></label>
-    </div>
-    <div class="preset-bar" style="margin-top:12px">
-     <button type="button" class="preset-btn" id="btnCalApply" aria-pressed="true">Sapmayı ölç &amp; Aralık/Ocak'ı kalibre et</button>
+    <h3 style="margin-top:0">15 Aralık Kalem Kalem Sapma Karnesi &amp; Otomatik Ağırlık Kalibratörü (Kasım 2026)</h3>
+    <p class="note" style="margin:6px 0 14px">15 Aralık saat 11:00'de HMB Muhasebat Kasım 2026 bültenini açıkladığında her gider ve vergi kaleminin kesin gerçekleşmesini (milyar TL) aşağıya girin. Motor <b>kalem bazında sapmayı</b> ölçer, her kalem için <b>sönümlemeli yeni öğrenilen ağırlığı (%50 aktarım)</b> otomatik hesaplar ve Aralık 2026 ile Ocak 2027 tahminlerini kalem kalem yeniden kalibre eder.</p>
+    <div class="tw"><table id="tCalItems" class="lastnum" style="min-width:740px"><thead><tr><th>Bütçe Kalemi (Kasım 2026)</th><th class="num">13 Ara Model<br>(mr TL)</th><th class="num">15 Ara HMB Gerç.<br>(mr TL — Düzenle)</th><th class="num">Sapma<br>(mr TL)</th><th class="num">Sapma<br>(%)</th><th class="num">Yeni Kalem<br>Ağırlığı (×)</th></tr></thead><tbody></tbody></table></div>
+    <div class="preset-bar" style="margin-top:14px">
+     <button type="button" class="preset-btn" id="btnCalApply" aria-pressed="true">Sapmaları ölç &amp; kalem ağırlıklarını kalibre et</button>
+     <button type="button" class="preset-btn" id="btnCalDemo">Örnek 15 Aralık Sapma Testi</button>
      <button type="button" class="preset-btn" id="btnCalReset">Kalibrasyonu sıfırla</button>
     </div>
-    <p class="src" id="calStatus" style="margin-top:10px">Henüz Kasım 2026 gerçekleşmesi girilmedi (15 Aralık 11:00 bekleniyor). Girilen kalibrasyon tarayıcınızda saklanır; 15 Aralık'ta resmî veri açıklandığında site koduna da kalıcı olarak işlenecektir.</p>
+    <p class="src" id="calStatus" style="margin-top:10px">Henüz Kasım 2026 gerçekleşmesi girilmedi (15 Aralık 11:00 bekleniyor). "Örnek 15 Aralık Sapma Testi" ile motorun kalem bazlı ağırlık kalibrasyonunu hemen deneyebilirsiniz.</p>
    </div>
-   <div>
-    <h3>Kalibrasyon Özeti ve Yeni Öğrenilen Katsayılar</h3>
+   <div class="blk">
+    <h3>Kalibrasyon Özeti ve Güncellenen Toplam Katsayılar</h3>
     <div class="cards" id="calCards"></div>
-    <p class="src" id="calCoeffNote" style="margin-top:12px">Kalibrasyon yöntemi (sönümlemeli güncelleme): Kasım'da gözlenen nakit→tahakkuk katsayısı sapmasının yarısı (%50 ağırlık) Aralık 2026 ve Ocak 2027 tahmin katsayılarına aktarılır; tek aylık gürültüye aşırı tepki önlenir.</p>
+    <p class="src" id="calCoeffNote" style="margin-top:12px">Kalibrasyon yöntemi (kalem bazlı sönümlemeli ağırlık güncellemesi): Her kalemde gözlenen Kasım sapmasının yarısı (%50 ağırlık, <i>w = 1 + 0,5 × (Gerç/Model − 1)</i>) yalnızca ilgili kalemin Aralık 2026 ve Ocak 2027 tahminine aktarılır; böylece örneğin sadece KDV veya faizdeki sapma tüm bütçeyi bozmadan doğrudan kendi kalemini kalibre eder.</p>
    </div>
   </div>
  </div>
@@ -257,7 +254,7 @@
 
 <footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Veriler HMB, SBB, TÜİK, TCMB, SGK ve Sayıştay'ın resmî yayınlarından derlenmiştir. Rakamlar 13 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="karne.html">Bütçe karnesi</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a> · <a href="https://github.com/mfgyatirim/kamu-hesabi/issues/new" target="_blank" rel="noopener">Hata bildir / Veri öner</a>.</p></div></footer>
 <div id="tip" role="status"></div>
-<script src="kh.js?v=3f88ea21"></script>
+<script src="kh.js?v=80749a23"></script>
 <script>
 {
 const {$,nf,esc,card,rows,svgCols,svgPN}=KH;
@@ -326,8 +323,21 @@ const SCEN={
  loose:{dp:30,ar:12,zm:6,vg:-4,fx:8,fz:10}
 };
 const P={dp:0,ar:0,zm:0,vg:0,fx:0,fz:0};
-let CAL=null; // {gel, fd, fz} — 15 Aralık Kasım gerçekleşmesi girildiğinde aktif olur
-try{const sv=localStorage.getItem('khCalKas26');if(sv){const j=JSON.parse(sv);if(j&&isFinite(j.gel)&&isFinite(j.fd)&&isFinite(j.fz))CAL=j}}catch(e){}
+const CAL_SPEC=[
+ // [key, label, side, baseVal, demoVal]
+ ['per','Personel giderleri','gid',445.0,451.8],
+ ['faiz','Faiz giderleri','gid',127.2,125.4],
+ ['cari','Cari transferler','gid',622.0,636.5],
+ ['serm','Sermaye giderleri (yatırım)','gid',168.0,154.2],
+ ['dgid','Diğer faiz dışı giderler (SGK, mal-hizmet, transfer, borç)','gid',292.7,288.6],
+ ['gv','Gelir vergisi','gel',392.0,404.5],
+ ['kv','Kurumlar vergisi','gel',275.0,289.0],
+ ['kdv','KDV toplamı (Dahilde + İthalde)','gel',380.0,374.2],
+ ['otv','ÖTV','gel',182.0,186.8],
+ ['dgel','Diğer vergiler & vergi dışı gelirler (BSMV, harç, diğer)','gel',415.4,412.1]
+];
+let CAL=null; // {items:{per,faiz,...}, gel, fd, fz, isDemo}
+try{const sv=localStorage.getItem('khCalKas26v2');if(sv){const j=JSON.parse(sv);if(j&&j.items&&isFinite(j.gel)&&isFinite(j.fd)&&isFinite(j.fz))CAL=j}}catch(e){}
 let curMonth='kas',curBal='bal',urlReady=false;
 
 /* URL'den senaryo oku */
@@ -340,69 +350,85 @@ const sgn=(v,d=1)=>(v>0.04?'+':v<-0.04?'−':'')+nf(Math.abs(v),d);
 const tl=v=>{const a=Math.abs(v);return (v<-0.04?'−':v>0.04?'+':'')+(a>=1000?nf(a/1000,2)+' tr':nf(a,1)+' mr')+' TL'};
 const tlU=v=>{const a=Math.abs(v);return (a>=1000?nf(a/1000,2)+' tr':nf(a,1)+' mr')+' TL'};
 
+function calWeights(cal){
+ const w={};
+ CAL_SPEC.forEach(([k,, ,bv])=>{
+  const av=cal&&cal.items&&isFinite(cal.items[k])?cal.items[k]:bv;
+  w[k]=1+0.5*((av/bv)-1);
+ });
+ return w;
+}
+
 function compute(p,useCal=true){
  const cal=useCal?CAL:null;
- /* Kalibrasyon aktifse: Kasım'da gözlenen gerçek sapmanın %50'si Aralık/Ocak katsayılarına sönümlemeli aktarılır */
+ const W=calWeights(cal);
  const cGel=cal?(1+0.5*((cal.gel/1644.4)-1)):1;
  const cFd=cal?(1+0.5*((cal.fd/1527.7)-1)):1;
- const cFz=cal?(1+0.5*((cal.fz/127.2)-1)):1;
+ const cFz=W.faiz;
 
  const mGid=(m)=>{
   const b=BASE[m].gid,o={...b};
   if(m==='kas'){
-   if(cal){
-    const scFd=cal.fd/1527.7;
-    ['per','sgk','mal','cari','serm','str','borc'].forEach(k=>{o[k]=+(b[k]*scFd).toFixed(1)});
-    o.faiz=+cal.fz.toFixed(1);
-    const tot=+(cal.fd+cal.fz).toFixed(1);
-    return {...o,tot,fd:+cal.fd.toFixed(1)};
+   if(cal&&cal.items){
+    const scDg=cal.items.dgid/292.7;
+    o.per=+cal.items.per.toFixed(1);
+    o.faiz=+cal.items.faiz.toFixed(1);
+    o.cari=+cal.items.cari.toFixed(1);
+    o.serm=+cal.items.serm.toFixed(1);
+    ['sgk','mal','str','borc'].forEach(k=>{o[k]=+(b[k]*scDg).toFixed(1)});
+    const tot=+(o.per+o.sgk+o.mal+o.faiz+o.cari+o.serm+o.str+o.borc).toFixed(1);
+    return {...o,tot,fd:+(tot-o.faiz).toFixed(1)};
    }
    o.faiz=+(b.faiz*(1+p.fz*0.002+p.fx*0.0015)).toFixed(1);
   }else if(m==='ara'){
-   const k=(1+p.ar/100)*cFd;
    const dpAdd=(p.dp||0)/100;
-   o.per=+(b.per*cFd).toFixed(1);
-   o.sgk=+(b.sgk*cFd).toFixed(1);
-   o.mal=+(b.mal*k).toFixed(1);
-   o.serm=+(b.serm*k+65*dpAdd).toFixed(1);
-   o.str=+(b.str*k+110*dpAdd).toFixed(1);
-   o.cari=+(b.cari*(1+p.ar*0.0045)*cFd).toFixed(1);
-   o.borc=+(b.borc*(1+p.ar*0.005)*cFd).toFixed(1);
-   o.faiz=+(b.faiz*(1+p.fz*0.0085+p.fx*0.0015)*cFz).toFixed(1);
+   o.per=+(b.per*W.per).toFixed(1);
+   o.sgk=+(b.sgk*W.dgid).toFixed(1);
+   o.mal=+(b.mal*(1+p.ar/100)*W.dgid).toFixed(1);
+   o.serm=+(b.serm*(1+p.ar/100)*W.serm+65*dpAdd).toFixed(1);
+   o.str=+(b.str*(1+p.ar/100)*W.dgid+110*dpAdd).toFixed(1);
+   o.cari=+(b.cari*(1+p.ar*0.0045)*W.cari).toFixed(1);
+   o.borc=+(b.borc*(1+p.ar*0.005)*W.dgid).toFixed(1);
+   o.faiz=+(b.faiz*(1+p.fz*0.0085+p.fx*0.0015)*W.faiz).toFixed(1);
   }else{
-   const z=(1+p.zm/100)*cFd;
    const dpAdd=(p.dp||0)/100;
-   o.per=+(b.per*z).toFixed(1);
-   o.sgk=+(b.sgk*z).toFixed(1);
-   o.mal=+(b.mal*cFd).toFixed(1);
-   o.serm=+(b.serm*cFd+14*dpAdd).toFixed(1);
-   o.str=+(b.str*cFd+16*dpAdd).toFixed(1);
-   o.borc=+(b.borc*cFd).toFixed(1);
-   o.cari=+(b.cari*(1+p.zm*0.007)*cFd).toFixed(1);
-   o.faiz=+(b.faiz*(1+p.fz*0.0088+p.fx*0.0012)*cFz).toFixed(1);
+   o.per=+(b.per*(1+p.zm/100)*W.per).toFixed(1);
+   o.sgk=+(b.sgk*(1+p.zm/100)*W.dgid).toFixed(1);
+   o.mal=+(b.mal*W.dgid).toFixed(1);
+   o.serm=+(b.serm*W.serm+14*dpAdd).toFixed(1);
+   o.str=+(b.str*W.dgid+16*dpAdd).toFixed(1);
+   o.borc=+(b.borc*W.dgid).toFixed(1);
+   o.cari=+(b.cari*(1+p.zm*0.007)*W.cari).toFixed(1);
+   o.faiz=+(b.faiz*(1+p.fz*0.0088+p.fx*0.0012)*W.faiz).toFixed(1);
   }
   const tot=+(o.per+o.sgk+o.mal+o.faiz+o.cari+o.serm+o.str+o.borc).toFixed(1);
   return {...o,tot,fd:+(tot-o.faiz).toFixed(1)};
  };
  const mGel=(m)=>{
   const b=BASE[m].gel,o={...b};
-  if(m==='kas'&&cal){
-   const scG=cal.gel/1644.4;
-   ['gv','kv','dkdv','ikdv','otv','bsmv','harc','dvg','vd'].forEach(k=>{o[k]=+(b[k]*scG).toFixed(1)});
+  if(m==='kas'&&cal&&cal.items){
+   const scKdv=cal.items.kdv/380.0,scDg=cal.items.dgel/415.4;
+   o.gv=+cal.items.gv.toFixed(1);
+   o.kv=+cal.items.kv.toFixed(1);
+   o.dkdv=+(b.dkdv*scKdv).toFixed(1);
+   o.ikdv=+(b.ikdv*scKdv).toFixed(1);
+   o.otv=+cal.items.otv.toFixed(1);
+   ['bsmv','harc','dvg','vd'].forEach(k=>{o[k]=+(b[k]*scDg).toFixed(1)});
    const vergi=+(o.gv+o.kv+o.dkdv+o.ikdv+o.otv+o.bsmv+o.harc+o.dvg).toFixed(1);
-   return {...o,vergi,tot:+cal.gel.toFixed(1)};
+   const tot=+(vergi+o.vd).toFixed(1);
+   return {...o,vergi,tot};
   }
-  const vgM=(m==='kas'?(1+p.vg*0.003):(1+p.vg/100))*cGel;
+  const vgM=(m==='kas'?(1+p.vg*0.003):(1+p.vg/100));
   const fxM=m==='kas'?(1+p.fx*0.002):(1+p.fx*0.0065);
-  o.gv=+(b.gv*vgM*(m==='oca'?(1+p.zm*0.0035):1)).toFixed(1);
-  o.kv=+(b.kv*vgM).toFixed(1);
-  o.dkdv=+(b.dkdv*vgM).toFixed(1);
-  o.ikdv=+(b.ikdv*vgM*fxM).toFixed(1);
-  o.otv=+(b.otv*vgM).toFixed(1);
-  o.bsmv=+(b.bsmv*vgM).toFixed(1);
-  o.harc=+(b.harc*vgM).toFixed(1);
-  o.dvg=+(b.dvg*vgM).toFixed(1);
-  o.vd=+(b.vd*(1+p.vg*0.003)*cGel).toFixed(1);
+  o.gv=+(b.gv*vgM*W.gv*(m==='oca'?(1+p.zm*0.0035):1)).toFixed(1);
+  o.kv=+(b.kv*vgM*W.kv).toFixed(1);
+  o.dkdv=+(b.dkdv*vgM*W.kdv).toFixed(1);
+  o.ikdv=+(b.ikdv*vgM*fxM*W.kdv).toFixed(1);
+  o.otv=+(b.otv*vgM*W.otv).toFixed(1);
+  o.bsmv=+(b.bsmv*vgM*W.dgel).toFixed(1);
+  o.harc=+(b.harc*vgM*W.dgel).toFixed(1);
+  o.dvg=+(b.dvg*vgM*W.dgel).toFixed(1);
+  o.vd=+(b.vd*(1+p.vg*0.003)*W.dgel).toFixed(1);
   const vergi=+(o.gv+o.kv+o.dkdv+o.ikdv+o.otv+o.bsmv+o.harc+o.dvg).toFixed(1);
   const tot=+(vergi+o.vd).toFixed(1);
   return {...o,vergi,tot};
@@ -576,27 +602,43 @@ function renderAll(){
  ];
  $('tCore').tBodies[0].innerHTML=depRows.map(r=>`<tr${r[4]?' class="est"':''}><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num" style="color:var(--red)">${r[2]}</td><td class="num"><b>${r[3]}</b></td></tr>`).join('');
 
- /* Kalibrasyon & Doğrulama Karnesi */
+ /* Kalibrasyon & Doğrulama Karnesi (A5 — 8 Ana Kalem + Toplamlar) */
  const renderCalibration=()=>{
   const kG=CAL?CAL.gel:null,kFd=CAL?CAL.fd:null,kFz=CAL?CAL.fz:null,kTot=CAL?(kFd+kFz):null,kBal=CAL?(kG-kTot):null;
+  const W=calWeights(CAL);
   const scoreRows=[
    ['Ekim 2026 (Faiz Backtest)','16 Kas 2026','—','—','291,7','—','Gerç. 301,3 mr (sapma −9,6 mr · %3,2)'],
-   ['<b>Kasım 2026 (13 Ara Kilidi)</b>','15 Ara 2026','1.644,4','1.654,9','127,2','−10,5',CAL?`<b style="color:var(${Math.abs(kBal-(-10.5))<50?'--teal':'--red'})">Gerç. ${sgn(kBal,1)} mr (sapma ${sgn(kBal-(-10.5),1)} mr)</b>`:'15 Aralık 11:00 bekleniyor'],
+   ['<b>Kasım 2026 (13 Ara Kilidi)</b>','15 Ara 2026','1.644,4','1.654,9','127,2','−10,5',CAL?`<b style="color:var(${Math.abs(kBal-(-10.5))<50?'--teal':'--red'})">${CAL.isDemo?'[Test] ':''}Gerç. ${sgn(kBal,1)} mr (sapma ${sgn(kBal-(-10.5),1)} mr)</b>`:'15 Aralık 11:00 bekleniyor'],
    ['Aralık 2026 (Deprem Düzeltmeli T)','15 Oca 2027','1.675,0','2.189,5','138,0','−514,5',CAL?`Kalibreli yeni tahmin: <b>${sgn(R.ara.bal,1)} mr</b>`:'15 Ocak 2027 bekleniyor'],
    ['Ocak 2027 (Deprem Düzeltmeli T)','15 Şub 2027','1.925,0','2.246,5','525,0','−321,5',CAL?`Kalibreli yeni tahmin: <b>${sgn(R.oca.bal,1)} mr</b>`:'15 Şubat 2027 bekleniyor']
   ];
   $('tScore').tBodies[0].innerHTML=scoreRows.map(r=>`<tr><td>${r[0]}</td><td style="white-space:nowrap">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td><td class="num">${r[4]}</td><td class="num">${r[5]}</td><td class="num">${r[6]}</td></tr>`).join('');
+
+  /* 8 Ana Kalem + Diğerleri Tablosu */
+  const rowHtml=(grpTitle,side)=>{
+   const items=CAL_SPEC.filter(x=>x[2]===side);
+   let head=`<tr style="background:var(--surface-muted)"><td colspan="6" style="text-align:left;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)">${grpTitle}</td></tr>`;
+   return head+items.map(([k,lbl,,bv])=>{
+    const av=CAL&&CAL.items?CAL.items[k]:null;
+    const diff=av==null?null:+(av-bv).toFixed(1);
+    const pct=av==null?null:+((av/bv-1)*100).toFixed(1);
+    const wt=W[k];
+    const good=diff==null?null:(side==='gel'?diff>=0:diff<=0);
+    return `<tr><td>${lbl}</td><td class="num">${nf(bv,1)}</td><td class="num"><input id="cal_${k}" type="text" inputmode="decimal" value="${av==null?'':nf(av,1)}" placeholder="${nf(bv,1)}" aria-label="${lbl} gerçekleşme" style="width:94px;text-align:right;font:500 13.5px Inter,sans-serif;padding:5px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)"></td><td class="num" style="color:${diff==null?'var(--muted)':good?'var(--teal)':'var(--red)'}">${diff==null?'—':sgn(diff,1)}</td><td class="num" style="color:${pct==null?'var(--muted)':good?'var(--teal)':'var(--red)'}">${pct==null?'—':sgn(pct,1)+'%'}</td><td class="num" style="font-weight:600">×${nf(wt,3)}</td></tr>`;
+   }).join('');
+  };
+  $('tCalItems').tBodies[0].innerHTML=rowHtml('GİDER KALEMLERİ (Model Toplam: 1.654,9 mr TL)','gid')+rowHtml('GELİR & VERGİ KALEMLERİ (Model Toplam: 1.644,4 mr TL)','gel');
 
   if(CAL){
    const dG=kG-1644.4,dFd=kFd-1527.7,dFz=kFz-127.2,dB=kBal-(-10.5);
    const nCG=(kG/1624.9).toFixed(3).replace('.',','),nCFd=(kFd/1476.0).toFixed(3).replace('.',','),nCFz=(kFz/121.7).toFixed(3).replace('.',',');
    $('calCards').innerHTML=[
     card('Kasım denge sapması',sgn(dB,1)+' mr TL',`Model −10,5 mr vs Gerç. ${sgn(kBal,1)} mr`),
-    card('Gelir / Faiz dışı sapma',sgn(dG,1)+' / '+sgn(dFd,1)+' mr',`Yeni katsayı: gelir ×${nCG} · gider ×${nCFd}`),
-    card('Faiz sapması',sgn(dFz,1)+' mr TL',`Yeni nakit→tahakkuk faiz katsayısı: ×${nCFz}`),
+    card('Gelir / Faiz dışı sapma',sgn(dG,1)+' / '+sgn(dFd,1)+' mr',`Nakit→tahakkuk: gelir ×${nCG} · gider ×${nCFd}`),
+    card('Faiz & vergi kalem ağırlığı',`Faiz ×${nf(W.faiz,3)}`,`KDV ×${nf(W.kdv,3)} · GV ×${nf(W.gv,3)} · KV ×${nf(W.kv,3)}`),
     card('Kalibreli 2026 açığı',tl(R.y26.bal),`Çekirdek (deprem hariç): −%${nf(Math.abs(R.y26.corePct),2)} GSYH`)
    ].join('');
-   $('calStatus').innerHTML=`<b style="color:var(--teal)">Kalibrasyon aktif:</b> Kasım 2026 gerçekleşmesi (Gelir ${nf(kG,1)}, Faiz dışı ${nf(kFd,1)}, Faiz ${nf(kFz,1)}, Denge ${sgn(kBal,1)} mr TL) işlendi ve Aralık/Ocak katsayıları sönümlemeli olarak güncellendi.`;
+   $('calStatus').innerHTML=`<b style="color:var(--teal)">${CAL.isDemo?'Örnek Test Kalibrasyonu Aktif:':'15 Aralık Kalibrasyonu Aktif:'}</b> Kasım toplam gelir ${nf(kG,1)}, gider ${nf(kTot,1)} (faiz ${nf(kFz,1)}), denge <b>${sgn(kBal,1)} mr TL</b>. Her kalemin yeni öğrenilen ağırlığı Aralık 2026 (yeni denge ${sgn(R.ara.bal,1)} mr) ve Ocak 2027 (yeni denge ${sgn(R.oca.bal,1)} mr) tahminlerine aktarıldı.`;
   }else{
    $('calCards').innerHTML=[
     card('Kilitli Kasım tahmini','−10,5 mr TL','Güven aralığı: −65 / +45 mr · Nakit +27,2 mr'),
@@ -604,7 +646,7 @@ function renderAll(){
     card('Mevcut faiz dışı katsayı','×1,035','Nakit 1.476,0 → Model 1.527,7 mr'),
     card('2026 çekirdek açık (deprem hariç)',tl(R.y26.coreBal),`GSYH −%${nf(Math.abs(R.y26.corePct),2)} · Deprem yükü %${nf(R.y26.depPct,2)}`)
    ].join('');
-   $('calStatus').textContent='Henüz Kasım 2026 gerçekleşmesi girilmedi (15 Aralık 11:00 bekleniyor). Girilen kalibrasyon tarayıcınızda saklanır; 15 Aralık\'ta resmî veri açıklandığında site koduna da kalıcı olarak işlenecektir.';
+   $('calStatus').textContent='Henüz Kasım 2026 gerçekleşmesi girilmedi (15 Aralık 11:00 bekleniyor). "Örnek 15 Aralık Sapma Testi" ile kalem kalem sapma karnesi ve ağırlık kalibrasyonunu hemen test edebilirsiniz.';
   }
  };
  renderCalibration();
@@ -692,18 +734,31 @@ $('btnCopySc').addEventListener('click',async()=>{
 });
 
 const parseTrNum=s=>{if(!s)return NaN;s=String(s).trim().replace(/\s/g,'');if(/,\d+$/.test(s))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return parseFloat(s)};
-if(CAL){$('calGel').value=nf(CAL.gel,1);$('calFd').value=nf(CAL.fd,1);$('calFz').value=nf(CAL.fz,1)}
-$('btnCalApply').addEventListener('click',()=>{
- const g=parseTrNum($('calGel').value),fd=parseTrNum($('calFd').value),fz=parseTrNum($('calFz').value);
- if(!isFinite(g)||!isFinite(fd)||!isFinite(fz)||g<=0||fd<=0||fz<0){$('calStatus').innerHTML='<b style="color:var(--red)">Lütfen üç alana da geçerli milyar TL değeri girin</b> (ör. 1644,4 / 1527,7 / 127,2).';return}
- CAL={gel:+g.toFixed(1),fd:+fd.toFixed(1),fz:+fz.toFixed(1)};
- try{localStorage.setItem('khCalKas26',JSON.stringify(CAL))}catch(e){}
+const applyCalObj=(items,isDemo)=>{
+ const gel=+(items.gv+items.kv+items.kdv+items.otv+items.dgel).toFixed(1);
+ const fz=+items.faiz.toFixed(1);
+ const fd=+(items.per+items.cari+items.serm+items.dgid).toFixed(1);
+ CAL={items,gel,fd,fz,isDemo:!!isDemo};
+ try{localStorage.setItem('khCalKas26v2',JSON.stringify(CAL))}catch(e){}
  renderAll();
+};
+$('btnCalApply').addEventListener('click',()=>{
+ const items={};let anyInput=false;
+ for(const [k,,,bv] of CAL_SPEC){
+  const el=$('cal_'+k);const raw=el?el.value.trim():'';
+  if(raw){const v=parseTrNum(raw);if(!isFinite(v)||v<0){$('calStatus').innerHTML=`<b style="color:var(--red)">"${k}" kalemi için geçerli bir milyar TL değeri girin.</b>`;return}items[k]=+v.toFixed(1);anyInput=true}
+  else items[k]=bv;
+ }
+ if(!anyInput){$('calStatus').innerHTML='<b style="color:var(--red)">En az bir kalem için 15 Aralık gerçekleşmesi girin</b> veya "Örnek 15 Aralık Sapma Testi" düğmesini kullanın.';return}
+ applyCalObj(items,false);
+});
+$('btnCalDemo').addEventListener('click',()=>{
+ const items={};CAL_SPEC.forEach(([k,,,,dv])=>{items[k]=dv});
+ applyCalObj(items,true);
 });
 $('btnCalReset').addEventListener('click',()=>{
  CAL=null;
- try{localStorage.removeItem('khCalKas26')}catch(e){}
- $('calGel').value='';$('calFd').value='';$('calFz').value='';
+ try{localStorage.removeItem('khCalKas26v2');localStorage.removeItem('khCalKas26')}catch(e){}
  renderAll();
 });
 

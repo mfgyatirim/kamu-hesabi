@@ -1,23 +1,23 @@
 {
-  "id": "2026-12-13-v6",
-  "tarih": "2026-12-13",
+  "id": "2026-12-14-v7",
+  "tarih": "2026-12-14",
   "etiket": "Yeni Güncelleme",
-  "baslik": "Aylık Bütçe Tahmin Motoru + 10–11 Aralık Resmî Verileri İşlendi",
-  "ozet": "Kasım–Aralık 2026 ve Ocak 2027 kalem kalem bütçe tahmin motoru açıldı; 10 Aralık PPK (%36 sabit), OECD Revenue Statistics 2026 (+1,2 puan) ve 11 Aralık Ekim Ödemeler Dengesi (+1,04 mr $ fazla) sayfalara işlendi.",
-  "link": "butce-tahmini.html",
-  "linkMetin": "Bütçe tahmin motorunu aç →",
+  "baslik": "Piyasa Masası Paketi: Hazine İtfa Duvarı, Nakit–Bütçe Makası, TCMB Rezerv Şelalesi & Enerji Simülatörü",
+  "ozet": "5 yeni kurumsal modül eklendi: Borçlanma'da 12 aylık 2027 itfa duvarı, ihale–AOFM makası ve 8 gün önceden öncü sinyal veren Nakit–Bütçe makası; Merkez Bankası'nda 4 Aralık (140,25 mr $) Rezerv Şelalesi ve 240,2 mr $ kalan vadeli KV dış borç; Enerji'de 2027 sübvansiyon azaltım simülatörü; Bütçe Tahmini'nde 8 kalemli 15 Aralık kalibratörü.",
+  "link": "borclanma.html#ihale-duvari",
+  "linkMetin": "İhale & 12A itfa duvarını aç →",
   "yaklasan": [
     {
       "tarih": "2026-12-15",
       "ad": "Merkezi yönetim bütçe gerçekleşmeleri (Kasım 2026)",
       "kurum": "HMB",
-      "sayfa": "butce-tahmini.html"
+      "sayfa": "butce-tahmini.html#kalibrasyon"
     },
     {
       "tarih": "2026-12-18",
       "ad": "2027 Yılı Para Politikası Metni",
       "kurum": "TCMB",
-      "sayfa": "merkez-bankasi.html"
+      "sayfa": "merkez-bankasi.html#rezerv"
     },
     {
       "tarih": "2026-12-20",
@@ -29,7 +29,7 @@
       "tarih": "2026-12-21",
       "ad": "Merkezi yönetim borç stoku (Kasım 2026)",
       "kurum": "HMB",
-      "sayfa": "borclanma.html"
+      "sayfa": "borclanma.html#ihale-duvari"
     }
   ]
 }
