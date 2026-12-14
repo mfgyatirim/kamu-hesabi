@@ -125,7 +125,7 @@ footer{background:#14181e;color:#d8dfe7;border-top:1px solid #28303b}
 footer p,footer a{color:#d8dfe7}
 footer p:first-child{color:#ffffff}
 footer a:hover{color:#ffffff}
-#tip{position:fixed;z-index:80;pointer-events:none;background:#14181e;color:#f6f8fa;border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 26px rgba(15,18,22,.24);font-size:13px;line-height:1.45;padding:8px 12px;border-radius:8px;max-width:280px;opacity:0;transition:opacity .1s}
+#tip{position:fixed;z-index:300;pointer-events:none;background:#14181e;color:#f6f8fa;border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 26px rgba(15,18,22,.24);font-size:13px;line-height:1.45;padding:8px 12px;border-radius:8px;max-width:280px;opacity:0;transition:opacity .1s}
 #tip b{font-weight:600;color:#ffffff}
 @media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hero .figs{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));column-gap:24px}}
 @media(max-width:860px){.g2,.g2e,.calc{grid-template-columns:minmax(0,1fr)}.g3{grid-template-columns:minmax(0,1fr)}}
@@ -626,7 +626,7 @@ body.has-unit-bar .conv .cvn{display:inline-block;margin-left:0;font-size:12px;b
 /* Grafik ve lejant kavram bilgi kutucuğu (i) */
 .kh-ibtn{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:5px;padding:0;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--mute);font:italic 700 11px/1 Georgia,'Libre Caslon Text',serif;cursor:pointer;vertical-align:middle;flex-shrink:0;transition:border-color .15s,color .15s,background .15s}
 .kh-ibtn:hover,.kh-ibtn:focus-visible,.kh-ibtn[aria-expanded="true"]{border-color:var(--red);color:var(--red);background:rgba(200,16,46,.08);outline:none}
-.kh-ipop{position:absolute;z-index:80;background:var(--card-bg);color:var(--ink);border:1px solid var(--card-border);border-radius:10px;padding:13px 15px;box-shadow:var(--card-shadow-lg);font:400 13px/1.55 Inter,system-ui,sans-serif;text-align:left}
+.kh-ipop{position:absolute;z-index:260;background:var(--card-bg);color:var(--ink);border:1px solid var(--card-border);border-radius:10px;padding:13px 15px;box-shadow:var(--card-shadow-lg);font:400 13px/1.55 Inter,system-ui,sans-serif;text-align:left}
 .kh-ipop .kh-ii+.kh-ii{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}
 .kh-ipop .kh-ii b{display:block;font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:3px}
 .kh-ipop .kh-ii p{margin:0;color:var(--mute);font-size:12.8px;line-height:1.5}
@@ -718,8 +718,38 @@ body.has-unit-bar .conv .cvn{display:inline-block;margin-left:0;font-size:12px;b
 @media(max-width:860px){.eco-desc{margin-left:0;width:100%}}
 @media(max-width:480px){.eco-bar{padding:8px 10px}.eco-tabs{max-width:100%;gap:2px}.eco-tab{padding:5px 8px;font-size:11.8px;gap:5px}}
 
+/* Tam ekran grafik / tablo / şema büyütme penceresi (Lightbox + Zoom) */
+.csvdl.zbtn{border-color:color-mix(in srgb,var(--teal) 45%,var(--rule));color:var(--teal);font-weight:600}
+.csvdl.zbtn:hover{border-color:var(--teal);background:var(--soft-teal);color:var(--teal)}
+.kh-zmod{position:fixed;inset:0;z-index:220;background:rgba(10,13,18,.78);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:clamp(10px,2vw,24px)}
+.kh-zmod[hidden]{display:none!important}
+.kh-zbox{width:min(1640px,96vw);max-height:94vh;background:var(--bg);color:var(--ink);border:1px solid var(--card-border);border-radius:14px;box-shadow:0 24px 64px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden}
+.kh-zhdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 18px;border-bottom:1px solid var(--rule);background:var(--panel)}
+.kh-ztit{font:700 18px/1.25 "Libre Caslon Text",Georgia,serif;color:var(--ink);margin:0;flex:1;min-width:200px}
+.kh-zctl{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.kh-zb{font:600 12.5px Inter,sans-serif;padding:6px 10px;border-radius:7px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;min-height:32px;transition:border-color .14s,background .14s,color .14s}
+.kh-zb:hover{border-color:var(--teal);color:var(--teal)}
+.kh-zb.close{background:var(--red);border-color:var(--red);color:#fff;padding:6px 12px}
+.kh-zb.close:hover{opacity:.9;color:#fff}
+.kh-zpct{font:700 12px Inter,sans-serif;color:var(--mute);min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+.kh-zleg{padding:10px 20px 0}
+.kh-zleg:empty{display:none}
+.kh-zbody{flex:1;overflow:auto;padding:18px 22px 24px;min-height:0}
+.kh-zstage{width:100%;transition:width .16s ease}
+.kh-zmod .fig{min-height:min(68vh,640px)!important;width:100%!important}
+.kh-zmod .fig.s{min-height:min(62vh,560px)!important}
+.kh-zmod .waf{max-width:min(64vh,580px)!important;margin:0 auto!important}
+.kh-zmod .tw,.kh-zmod .tw.sticky-tbl{max-height:none!important;overflow:visible!important}
+.kh-zmod table{font-size:15px!important}
+.kh-zmod .rows{font-size:15.5px}
+.kh-zmod .rows .row{padding:8px 0}
+.kh-zmod .sbar{height:28px}
+.kh-zph{visibility:hidden;pointer-events:none}
+@media(max-width:640px){.kh-zbox{width:98vw;max-height:95vh;border-radius:10px}.kh-zhdr{padding:10px 12px}.kh-ztit{font-size:15px}.kh-zbody{padding:12px}}
+
 /* Performans: ekran altı bölümler kaydırıldıkça çizilir; baskı ve PDF'de kapalı */
 main > section.band:nth-of-type(n+3){content-visibility:auto;contain-intrinsic-size:auto 560px}
 :root.pdf-export main > section.band{content-visibility:visible!important}
+:root.pdf-export .zbtn,:root.pdf-export #khZoomMod{display:none!important}
 
-@media print{main > section.band{content-visibility:visible!important}#khProg,.kh-unit-bar,.hero-search-wrap,.topic-bar,.news-toggle,.thmbtn,.seg-tabs,.notifbtn,.kh-new-bar,.kh-notif-pop,#khTop,.shareb,.kh-ibtn,.kh-ipop,.live-strip,.preset-bar,.eco-bar{display:none!important}}
+@media print{main > section.band{content-visibility:visible!important}#khProg,.kh-unit-bar,.hero-search-wrap,.topic-bar,.news-toggle,.thmbtn,.seg-tabs,.notifbtn,.kh-new-bar,.kh-notif-pop,#khTop,.shareb,.kh-ibtn,.kh-ipop,.live-strip,.preset-bar,.eco-bar,.zbtn,#khZoomMod{display:none!important}}

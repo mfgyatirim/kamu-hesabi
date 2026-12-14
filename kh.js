@@ -82,6 +82,9 @@ const csvReg=(id,cats,series,opt={})=>{const s=$(id);if(!s)return;csvStore.set(i
   tb.closest('p').after(box);tb.setAttribute('aria-expanded','true');tb.textContent='Tabloyu gizle'});
  const pg=document.createElement('button');pg.type='button';pg.className='csvdl';pg.textContent='Resim (PNG)';if(!opt.rows)a.after(pg);
  pg.addEventListener('click',()=>{const curS=$(id);pngSave(curS||s,(curS||s).closest('.fig')||fig)});
+ const zb=document.createElement('button');zb.type='button';zb.className='csvdl zbtn';zb.textContent='⤢ Büyüt';zb.title='Tam ekranda büyüt ve incele';
+ zb.addEventListener('click',()=>{const curS=$(id)||s;if(window.khZoomOpen)window.khZoomOpen(curS.closest('.fig')||curS)});
+ (opt.rows?a:pg).after(zb);
  a.addEventListener('click',()=>{const st=csvStore.get(id)||{cats,series,opt};const curS=$(id)||s,curFig=curS.closest('.fig')||fig;let h=null,e=curFig;while(e&&!h&&e.tagName!=='SECTION'){let q=e.previousElementSibling;while(q&&!h){if(/^H[34]$/.test(q.tagName))h=q;else if(q.querySelector&&q.querySelector('.fig'))break;q=q.previousElementSibling}e=e.parentElement}if(!h)h=curFig.closest('section')?.querySelector('h2');const t=(h?h.textContent:id).trim();
   const num=v=>v==null||isNaN(v)?'':String(Math.round(v*1e4)/1e4);
   const L=[csvQ(t)].concat([(st.opt&&st.opt.rows)?'Kalem':'Dönem'].concat(st.series.map(se=>se.n||'Değer')).map(x=>csvQ(String(x))).join(','),st.cats.map((c,i)=>[csvQ(String(c))].concat(st.series.map(se=>num(se.v[i]))).join(',')),['Kamu Hesabı · '+location.href.split('#')[0].split('/').pop()+' · Cari değerler'].map(csvQ));
@@ -238,7 +241,9 @@ const csvSave=(t,lines)=>{const b=new Blob(['﻿'+lines.join('\n')],{type:'text/
 const csvCell=x=>{x=x.replace(/\s+/g,' ').trim();const m=x.replace(/[−–]/g,'-').match(/^([+-]?)%?\s?([+-]?[\d.]+(?:,\d+)?)\s?%?$/);if(m&&/\d/.test(m[2])&&!/^\d{4}$/.test(m[2])&&!/\.\d{1,2}$/.test(m[2])){const v=m[2].replace(/\./g,'').replace(',','.').replace(/^\+/,'');return (m[1]==='-'&&!v.startsWith('-')?'-':'')+v}return csvQ(x)};
 const tblInit=()=>{if(document.getElementById('csvBtn'))return;document.querySelectorAll('main table').forEach(tb=>{if(tb._csvA||tb.closest('.fig'))return;const w=tb.closest('.tw')||tb;
  const a=document.createElement('button');a.type='button';a.className='csvdl';a.textContent='Tabloyu indir (CSV)';tb._csvA=a;
- const dl=document.createElement('span');dl.className='dls';dl.append(a);const p=w.nextElementSibling;if(p&&p.classList.contains('src'))p.append(dl);else{const q=document.createElement('p');q.className='src';q.append(dl);w.after(q)}
+ const zb=document.createElement('button');zb.type='button';zb.className='csvdl zbtn';zb.textContent='⤢ Büyüt';zb.title='Tabloyu tam ekranda büyüt';
+ zb.addEventListener('click',()=>{if(window.khZoomOpen)window.khZoomOpen(w)});
+ const dl=document.createElement('span');dl.className='dls';dl.append(a,zb);const p=w.nextElementSibling;if(p&&p.classList.contains('src'))p.append(dl);else{const q=document.createElement('p');q.className='src';q.append(dl);w.after(q)}
  a.addEventListener('click',()=>{const t=csvHead(w);const L=[csvQ(t)];tb.querySelectorAll('tr').forEach(tr=>{L.push([...tr.children].map(c=>csvCell(c.innerText||c.textContent)).join(','))});L.push(csvQ('Kamu Hesabı · '+location.href.split('#')[0].split('/').pop()));csvSave(t,L)})})};
 const khIdle=(fn,t=120)=>{if(window.requestIdleCallback)requestIdleCallback(fn,{timeout:t});else setTimeout(fn,t)};
 window.addEventListener('DOMContentLoaded',()=>khIdle(tblInit,100));
@@ -833,10 +838,95 @@ document.querySelectorAll('.mainnav details').forEach(d=>d.addEventListener('tog
     addEventListener('scroll',()=>{if(!pop.hidden)close()},{passive:true});
   };
 
+  /* Evrensel Tam Ekran Büyütme & Yakınlaştırma (Grafik, Tablo, Şema, Harita, Waffle) */
+  let zMod=null,zAct=null,zLvl=100;
+  const ensureZMod=()=>{
+    if(zMod)return zMod;
+    zMod=document.createElement('div');zMod.id='khZoomMod';zMod.className='kh-zmod';zMod.hidden=true;
+    zMod.setAttribute('role','dialog');zMod.setAttribute('aria-modal','true');zMod.setAttribute('aria-label','Tam ekran görünüm');
+    zMod.innerHTML='<div class="kh-zbox"><div class="kh-zhdr"><h3 class="kh-ztit" id="khZTit"></h3><div class="kh-zctl"><button type="button" class="kh-zb" id="khZOut" aria-label="Küçült">−</button><span class="kh-zpct" id="khZPct">%100</span><button type="button" class="kh-zb" id="khZIn" aria-label="Yakınlaştır">+</button><button type="button" class="kh-zb" id="khZFit">Sığdır</button><button type="button" class="kh-zb close" id="khZClose" aria-label="Kapat">✕ Kapat</button></div></div><div class="kh-zleg" id="khZLeg"></div><div class="kh-zbody" id="khZBody"><div class="kh-zstage" id="khZStage"></div></div></div>';
+    document.body.append(zMod);
+    const applyZ=()=>{
+      const st=$('khZStage');if(!st)return;
+      $('khZPct').textContent='%'+zLvl;
+      st.style.width=zLvl===100?'100%':(zLvl+'%');
+      st.style.fontSize=zLvl>100?(zLvl+'%'):'';
+      requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+    };
+    $('khZIn').addEventListener('click',()=>{zLvl=Math.min(175,zLvl+25);applyZ()});
+    $('khZOut').addEventListener('click',()=>{zLvl=Math.max(75,zLvl-25);applyZ()});
+    $('khZFit').addEventListener('click',()=>{zLvl=100;applyZ()});
+    $('khZClose').addEventListener('click',khZoomClose);
+    zMod.addEventListener('click',e=>{if(e.target===zMod)khZoomClose()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&zAct)khZoomClose()});
+    return zMod;
+  };
+  const khZoomClose=()=>{
+    if(!zAct)return;
+    const {el,ph}=zAct;zAct=null;
+    if(ph&&ph.parentNode){ph.parentNode.insertBefore(el,ph);ph.remove()}
+    if(zMod)zMod.hidden=true;
+    document.body.style.overflow='';
+    requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+  };
+  const khZoomOpen=(el,titleOverride)=>{
+    if(!el)return;
+    if(zAct)khZoomClose();
+    ensureZMod();
+    zLvl=100;
+    const tit=titleOverride||csvHead(el)||'Görsel Görünüm';
+    $('khZTit').textContent=tit;
+    $('khZPct').textContent='%100';
+    const legHost=$('khZLeg');legHost.innerHTML='';
+    let prev=el.previousElementSibling;
+    for(let k=0;k<3&&prev;k++){
+      if(prev.classList.contains('keys')){const cl=prev.cloneNode(true);cl.querySelectorAll('.kh-ibtn').forEach(x=>x.remove());legHost.append(cl);break}
+      if(/^H[234]$/.test(prev.tagName))break;
+      prev=prev.previousElementSibling;
+    }
+    const ph=document.createElement('div');ph.className='kh-zph';ph.style.height=Math.max(40,el.offsetHeight)+'px';
+    el.parentNode.insertBefore(ph,el);
+    const st=$('khZStage');st.innerHTML='';st.style.width='100%';st.style.fontSize='';st.append(el);
+    zAct={el,ph};
+    zMod.hidden=false;
+    document.body.style.overflow='hidden';
+    requestAnimationFrame(()=>{window.dispatchEvent(new Event('resize'));const sv=el.querySelector('svg');if(sv&&sv._draw)sv._draw()});
+  };
+  window.khZoomOpen=khZoomOpen;
+  window.khZoomClose=khZoomClose;
+  const zoomInit=()=>{
+    const root=document.querySelector('main');if(!root)return;
+    const attachExtra=(target,title)=>{
+      if(!target||target._khZ||target.closest('#khZoomMod'))return;
+      const nx=target.nextElementSibling;
+      if(nx&&nx.classList.contains('src')&&nx.querySelector('.zbtn')){target._khZ=1;return}
+      if(target.parentElement&&target.parentElement.querySelector(':scope > .dls .zbtn, :scope > .src .zbtn')){
+        if(target.matches('.fig,.tw,.rows')){target._khZ=1;return}
+      }
+      target._khZ=1;
+      const zb=document.createElement('button');zb.type='button';zb.className='csvdl zbtn';zb.textContent='⤢ Büyüt';zb.title='Tam ekranda büyüt';
+      zb.addEventListener('click',()=>khZoomOpen(target,title));
+      const dl=document.createElement('span');dl.className='dls';dl.append(zb);
+      if(nx&&nx.classList.contains('src'))nx.append(dl);
+      else{const q=document.createElement('p');q.className='src';q.append(dl);target.after(q)}
+    };
+    root.querySelectorAll('.waf').forEach(w=>attachExtra(w,'Bütçe Dağılımı (100 Kare Izgara)'));
+    root.querySelectorAll('.sbar').forEach(sb=>attachExtra(sb.parentElement||sb));
+    root.querySelectorAll('.dumb').forEach(db=>attachExtra(db));
+    root.querySelectorAll('.fig').forEach(f=>{
+      const nx=f.nextElementSibling;
+      if(!(nx&&nx.classList.contains('src')&&nx.querySelector('.zbtn')))attachExtra(f);
+    });
+    root.querySelectorAll('svg[id*="map" i],svg[id*="harita" i],.mapwrap').forEach(m=>{
+      const host=m.closest('.fig,.mapwrap')||m;
+      attachExtra(host,'Türkiye 81 İl Haritası');
+    });
+  };
+
   const boot=()=>{
     initHeaderTools();
     initProgress();
-    khIdle(()=>{initUnitBar();infoInit()},180);
+    khIdle(()=>{initUnitBar();infoInit();zoomInit()},180);
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
