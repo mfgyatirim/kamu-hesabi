@@ -332,7 +332,7 @@ p.src.hlsrc{background:var(--band);outline:2px solid var(--red);outline-offset:4
 .pdf-export body{background:#ffffff!important;color:#111317!important}
 .pdf-export main .band{padding:14px 0!important;background:#ffffff!important;border-top:1px solid #d5dae1!important}
 .pdf-export main .band.alt{background:#f7f8fa!important}
-.pdf-export main .wrap{max-width:952px!important;width:952px!important;padding:12px 16px!important;margin:0 auto!important;box-sizing:border-box!important}
+.pdf-export main .wrap{max-width:1280px!important;width:1280px!important;padding:10px 16px!important;margin:0 auto!important;box-sizing:border-box!important}
 .pdf-export button.hs{text-decoration:none!important;color:inherit!important}
 .pdf-export .upd{color:#464d56!important}
 .pdf-export .pdfsep{display:none!important}
@@ -352,12 +352,14 @@ p.src.hlsrc{background:var(--band);outline:2px solid var(--red);outline-offset:4
 .pdf-export svg text{fill:#374151!important;stroke:#ffffff!important;stroke-width:3px!important}
 .pdf-export .alt svg text{stroke:#f7f8fa!important}
 .pdf-export svg text.k{fill:#111317!important;font-weight:700!important}
-.pdf-export .conv,.pdf-export .dls,.pdf-export #tip,.pdf-export .pdfb,.pdf-export .pdfpr,.pdf-export .pdfsep,.pdf-export .pdfrow,.pdf-export .ctbl,.pdf-export .seg-tabs,.pdf-export .hero-search-wrap,.pdf-export .topic-bar,.pdf-export .news-toggle,.pdf-export .rel,.pdf-export #khProg,.pdf-export .kh-unit-bar,.pdf-export .kh-new-bar,.pdf-export #khNotifPop,.pdf-export #khTop,.pdf-export .shareb{display:none!important}
-.pdf-export .tw{overflow:visible!important}
-.pdf-export table{width:100%!important;font-size:13.5px!important}
-.pdf-export th,.pdf-export td{padding:6px 8px!important}
+.pdf-export .conv,.pdf-export .dls,.pdf-export #tip,.pdf-export .pdfb,.pdf-export .pdfpr,.pdf-export .pdfsep,.pdf-export .pdfrow,.pdf-export .ctbl,.pdf-export .seg-tabs,.pdf-export .hero-search-wrap,.pdf-export .topic-bar,.pdf-export .news-toggle,.pdf-export .rel,.pdf-export #khProg,.pdf-export .kh-unit-bar,.pdf-export .kh-new-bar,.pdf-export #khNotifPop,.pdf-export #khTop,.pdf-export .shareb,.pdf-export .kh-ibtn,.pdf-export .kh-ipop,.pdf-export .live-strip,.pdf-export .preset-bar,.pdf-export .eco-bar{display:none!important}
+.pdf-export .tw{overflow:visible!important;max-height:none!important}
+.pdf-export .rows .row{grid-template-columns:minmax(145px,1.05fr) 1fr minmax(128px,auto)!important}
+.pdf-export .rows .row .n{white-space:nowrap!important;overflow:visible!important}
+.pdf-export table{width:100%!important;font-size:12.2px!important}
+.pdf-export th,.pdf-export td{padding:5px 7px!important}
 
-@page{size:A4 portrait;margin:13mm 12mm 14mm 12mm}
+@page{size:A4 landscape;margin:9mm 10mm}
 @media print{
  *{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
  :root,:root[data-theme=dark],:root[data-theme=light]{
