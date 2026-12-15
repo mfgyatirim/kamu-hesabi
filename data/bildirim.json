@@ -1,18 +1,12 @@
 {
-  "id": "2026-12-14-v7",
-  "tarih": "2026-12-14",
+  "id": "2026-12-15-v8",
+  "tarih": "2026-12-15",
   "etiket": "Yeni Güncelleme",
-  "baslik": "Piyasa Masası Paketi: Hazine İtfa Duvarı, Nakit–Bütçe Makası, TCMB Rezerv Şelalesi & Enerji Simülatörü",
-  "ozet": "5 yeni kurumsal modül eklendi: Borçlanma'da 12 aylık 2027 itfa duvarı, ihale–AOFM makası ve 8 gün önceden öncü sinyal veren Nakit–Bütçe makası; Merkez Bankası'nda 4 Aralık (140,25 mr $) Rezerv Şelalesi ve 240,2 mr $ kalan vadeli KV dış borç; Enerji'de 2027 sübvansiyon azaltım simülatörü; Bütçe Tahmini'nde 8 kalemli 15 Aralık kalibratörü.",
-  "link": "borclanma.html#ihale-duvari",
-  "linkMetin": "İhale & 12A itfa duvarını aç →",
+  "baslik": "Kasım 2026 Bütçesi +143,7 mr TL Fazla Verdi (11 Aylık Açık 2,18 tr TL) · 2 Saatlik Otomatik Veri Takibi Aktif",
+  "ozet": "HMB Muhasebat Kasım 2026 gerçekleşmeleri işlendi: Kasım bütçe geliri 1.768,2 mr TL, gideri 1.624,5 mr TL (+143,7 mr fazla; faiz dışı +276,0 mr fazla). 11 aylık kümülatif açık −2.177,7 mr TL (−2,18 tr TL), faiz dışı fazla +507,0 mr TL. Bütçe Tahmini motoru Kasım gerçekle kalibre edildi ve 2 saatlik otomatik resmî veri takibi başlatıldı.",
+  "link": "butce-tahmini.html",
+  "linkMetin": "Kasım 2026 gerçekleşmesini incele →",
   "yaklasan": [
-    {
-      "tarih": "2026-12-15",
-      "ad": "Merkezi yönetim bütçe gerçekleşmeleri (Kasım 2026)",
-      "kurum": "HMB",
-      "sayfa": "index.html"
-    },
     {
       "tarih": "2026-12-17",
       "ad": "PPK toplantı özeti",
