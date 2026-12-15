@@ -17,10 +17,6 @@ from pathlib import Path
 
 import xlrd
 import xlrd.biffh
-import xlrd.book
-import xlrd.formatting
-import xlrd.formula
-import xlrd.sheet
 import xlrd.timemachine
 
 
@@ -31,20 +27,8 @@ def _safe_unicode(b: bytes, enc: str) -> str:
         return b.decode(enc, errors="replace")
 
 
-for _mod in (xlrd.timemachine, xlrd.biffh, xlrd.book, xlrd.formatting, xlrd.sheet, xlrd.formula):
-    if hasattr(_mod, "unicode"):
-        _mod.unicode = _safe_unicode
-
-if hasattr(xlrd.formatting, "handle_format"):
-    _orig_handle_format = xlrd.formatting.handle_format
-
-    def _safe_handle_format(book, data):
-        try:
-            return _orig_handle_format(book, data)
-        except Exception:
-            return None
-
-    xlrd.formatting.handle_format = _safe_handle_format
+xlrd.timemachine.unicode = _safe_unicode
+xlrd.biffh.unicode = _safe_unicode
 
 ROOT = Path(__file__).resolve().parent.parent
 CANLI_PATH = ROOT / "data" / "canli-durum.json"
@@ -207,7 +191,7 @@ def main() -> int:
         print(f"HMB .xls indirme uyarısı (atlaniyor): {exc}")
         return 0
 
-    wb = xlrd.open_workbook(file_contents=raw_bytes, ignore_workbook_corruption=True)
+    wb = xlrd.open_workbook(file_contents=raw_bytes)
     target = None
     for idx in range(wb.nsheets):
         sh = wb.sheet_by_index(idx)
