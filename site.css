@@ -44,7 +44,7 @@ nav.scroll a:hover,nav.scroll a:focus-visible{background:rgba(255,255,255,.16);o
 .mast nav a[aria-current=page]{background:rgba(255,255,255,.2);font-weight:700}
 @media(min-width:900px){.mast nav.scroll{flex-wrap:wrap;overflow:visible;gap:2px}.mast nav.scroll a{padding:10px 9px}}
 .sub{padding-block:0;border-bottom:1px solid var(--rule);background:var(--bg)}
-.sub nav.scroll a{color:var(--ink);font-size:14px;padding:10px 12px 10px 0;margin-right:10px}
+.sub nav.scroll a{color:var(--ink);font-size:14px;padding:10px 12px 10px 0;margin-right:10px}@media(min-width:641px){.sub nav.scroll{flex-wrap:wrap;gap:0 18px;overflow:visible}.sub nav.scroll a{font-size:13.5px;padding:9px 0;margin-right:0;min-height:40px}}
 .sub nav.scroll a:hover,.sub nav.scroll a:focus-visible{background:none;color:var(--red)}
 @media(min-width:900px){.mast{position:sticky;top:0;z-index:20}}
 .pagehead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:end}
@@ -116,7 +116,7 @@ label{font-weight:600;display:block;margin-bottom:6px}
 .big{font:600 clamp(34px,5vw,56px)/1 Inter,sans-serif;letter-spacing:-.02em;margin:14px 0 4px;white-space:nowrap}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:0 28px;border-top:1px solid var(--ink)}
 .cards .fg .v{font-size:26px}
-.cards.six{grid-template-columns:repeat(auto-fit,minmax(10em,1fr))}
+.cards.six{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:1180px){.cards.six{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:640px){.cards.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
 details{margin-top:18px;border-top:1px solid var(--rule);padding-top:10px}
 summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .srcs{columns:2 320px;column-gap:40px;font-size:14px;padding-left:18px}
@@ -727,7 +727,7 @@ body.has-unit-bar .conv .cvn{display:inline-block;margin-left:0;font-size:12px;b
 
 /* Kardeş platform: G20 & Portföy Masası üst menü hapı + ana sayfa geçiş şeridi */
 .mainnav>a.g20-nav-pill{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.34);border-radius:999px;padding:6px 12px;min-height:34px;font-size:13.5px;font-weight:600;margin-left:6px;letter-spacing:-.005em;transition:background .15s,border-color .15s}
-.mainnav>a.g20-nav-pill:hover,.mainnav>a.g20-nav-pill:focus-visible{background:rgba(0,0,0,.36);border-color:rgba(255,255,255,.62)}
+.mainnav>a.g20-nav-pill:hover,.mainnav>a.g20-nav-pill:focus-visible{background:rgba(0,0,0,.36);border-color:rgba(255,255,255,.62)}@media(max-width:1240px) and (min-width:861px){.mast .wrap{gap:6px 10px;flex-wrap:nowrap}.logo{font-size:19.5px;gap:8px;white-space:nowrap}.mainnav{gap:1px}.mainnav>a,.mainnav summary{font-size:13.5px;padding:8px 8px;min-height:40px}.mainnav summary::after{margin-left:6px}.mainnav>a.g20-nav-pill{font-size:12.5px;padding:5px 10px;margin-left:2px}.hdr-tools{gap:6px;flex:none}.srbtn{padding:0 11px;font-size:13px;min-height:36px}.thmbtn,.notifbtn{width:36px;height:36px}}@media(max-width:940px) and (min-width:861px){.srbtn kbd{display:none}.mainnav>a,.mainnav summary{font-size:13px;padding:8px 6px}}
 @media(max-width:640px){.mainnav>a.g20-nav-pill{font-size:12.5px;padding:5px 9px;min-height:32px;margin-left:2px}}
 
 .eco-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:9px 14px;margin:0 0 18px;border:1px solid var(--rule);border-radius:10px;background:var(--panel);font-size:13px}
