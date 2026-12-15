@@ -210,122 +210,131 @@ def main() -> int:
         print(f"HMB .xls indirme uyarısı (atlanıyor): {exc}")
         return 0
 
-    wb = xlrd.open_workbook(file_contents=raw_bytes)
-    target = None
-    for idx in range(wb.nsheets):
-        sh = wb.sheet_by_index(idx)
-        hdr = find_header_row(sh)
-        if hdr:
-            target = (sh, hdr)
-            break
-
-    if not target:
-        print("Uygun ay başlık satırı bulunamadı.")
+    try:
+        wb = xlrd.open_workbook(file_contents=raw_bytes)
+    except Exception as exc:
+        print(f"UYARI: HMB .xls dosyası açılamadı (geçici HTML/WAF yanıtı olabilir, atlanıyor): {exc}")
         return 0
 
-    sheet, (hdr_row, month_cols, total_candidates) = target
-    divisor, unit_raw = detect_unit_divisor(sheet)
-    hdr_cols = [(c, str(sheet.cell_value(hdr_row, c) or "").strip()) for c in range(sheet.ncols)]
-    print(f"Sayfa='{sheet.name}', Birim='{unit_raw}' (divisor={divisor}), BaslikSatiri={hdr_row}, Sutunlar={hdr_cols}")
-
-    rows_data: dict[str, tuple[int, str]] = {}
-    for r in range(hdr_row + 1, sheet.nrows):
-        lbl_parts = []
-        for c in range(min(3, min(month_cols.values()))):
-            v = str(sheet.cell_value(r, c) or "").strip()
-            if v:
-                lbl_parts.append(v)
-        lbl = " ".join(lbl_parts).strip()
-        if not lbl:
-            continue
-        metric = match_metric(lbl)
-        if metric and metric not in rows_data:
-            rows_data[metric] = (r, lbl)
-
-    print("Eşleşen satırlar:", {k: f"r{v[0]}:{v[1]}" for k, v in rows_data.items()})
-    if "gider" not in rows_data or "gelir" not in rows_data:
-        print("UYARI: Temel satırlar eksik.")
-        return 0
-
-    monthly: dict[str, dict[str, float]] = {}
-    active_months: list[str] = []
-    for mn in NORM_MONTH_NAMES:
-        if mn not in month_cols:
-            continue
-        col = month_cols[mn]
-        gider_v = to_float(sheet.cell_value(rows_data["gider"][0], col))
-        gelir_v = to_float(sheet.cell_value(rows_data["gelir"][0], col))
-        if gider_v is None or gelir_v is None or (abs(gider_v) < 1e-9 and abs(gelir_v) < 1e-9):
-            continue
-        disp = NORM_TO_DISP[mn]
-        active_months.append(disp)
-        m_obj: dict[str, float] = {}
-        for metric, (r_idx, _) in rows_data.items():
-            raw_v = to_float(sheet.cell_value(r_idx, col))
-            if raw_v is not None:
-                m_obj[metric] = round(raw_v / divisor, 2)
-        monthly[disp] = m_obj
-
-    if not active_months:
-        print("Aktif aylık gerçekleşme sütunu bulunamadı.")
-        return 0
-
-    latest_month = active_months[-1]
-    sum_gider = sum(monthly[m].get("gider", 0.0) for m in active_months)
-    valid_total_col = None
-    for tc in reversed(total_candidates):
-        tot_g = to_float(sheet.cell_value(rows_data["gider"][0], tc))
-        if tot_g is not None:
-            tot_g_mr = tot_g / divisor
-            if sum_gider > 0 and abs(tot_g_mr - sum_gider) / sum_gider < 0.05:
-                valid_total_col = tc
+    try:
+        target = None
+        for idx in range(wb.nsheets):
+            sh = wb.sheet_by_index(idx)
+            hdr = find_header_row(sh)
+            if hdr:
+                target = (sh, hdr)
                 break
 
-    ytd: dict[str, float] = {}
-    for metric, (r_idx, _) in rows_data.items():
-        if valid_total_col is not None:
-            tot_raw = to_float(sheet.cell_value(r_idx, valid_total_col))
-            if tot_raw is not None:
-                ytd[metric] = round(tot_raw / divisor, 2)
+        if not target:
+            print("Uygun ay başlık satırı bulunamadı.")
+            return 0
+
+        sheet, (hdr_row, month_cols, total_candidates) = target
+        divisor, unit_raw = detect_unit_divisor(sheet)
+        hdr_cols = [(c, str(sheet.cell_value(hdr_row, c) or "").strip()) for c in range(sheet.ncols)]
+        print(f"Sayfa='{sheet.name}', Birim='{unit_raw}' (divisor={divisor}), BaslikSatiri={hdr_row}, Sutunlar={hdr_cols}")
+
+        rows_data: dict[str, tuple[int, str]] = {}
+        for r in range(hdr_row + 1, sheet.nrows):
+            lbl_parts = []
+            for c in range(min(3, min(month_cols.values()))):
+                v = str(sheet.cell_value(r, c) or "").strip()
+                if v:
+                    lbl_parts.append(v)
+            lbl = " ".join(lbl_parts).strip()
+            if not lbl:
                 continue
-        vals = [monthly[m][metric] for m in active_months if metric in monthly[m]]
-        if vals:
-            ytd[metric] = round(sum(vals), 2)
+            metric = match_metric(lbl)
+            if metric and metric not in rows_data:
+                rows_data[metric] = (r, lbl)
 
-    print(f"ToplamSutunuSecildi={valid_total_col} (adaylar={total_candidates})")
-    print(f"Son ay: {latest_month} ({len(active_months)} ay) -> {monthly[latest_month]}")
-    print(f"Kümülatif YTD -> {ytd}")
+        print("Eşleşen satırlar:", {k: f"r{v[0]}:{v[1]}" for k, v in rows_data.items()})
+        if "gider" not in rows_data or "gelir" not in rows_data:
+            print("UYARI: Temel satırlar eksik; atlanıyor.")
+            return 0
 
-    payload = {
-        "source_url": url,
-        "year": muh.get("year") or "2026",
-        "unit": "milyar TL",
-        "unit_detected": unit_raw,
-        "latest_month": latest_month,
-        "months_count": len(active_months),
-        "parsed_rows_count": len(rows_data),
-        "ytd_source": f"col_{valid_total_col}" if valid_total_col is not None else "sum_monthly",
-        "ytd": ytd,
-        "monthly": monthly,
-    }
+        monthly: dict[str, dict[str, float]] = {}
+        active_months: list[str] = []
+        for mn in NORM_MONTH_NAMES:
+            if mn not in month_cols:
+                continue
+            col = month_cols[mn]
+            gider_v = to_float(sheet.cell_value(rows_data["gider"][0], col))
+            gelir_v = to_float(sheet.cell_value(rows_data["gelir"][0], col))
+            if gider_v is None or gelir_v is None or (abs(gider_v) < 1e-9 and abs(gelir_v) < 1e-9):
+                continue
+            disp = NORM_TO_DISP[mn]
+            active_months.append(disp)
+            m_obj: dict[str, float] = {}
+            for metric, (r_idx, _) in rows_data.items():
+                raw_v = to_float(sheet.cell_value(r_idx, col))
+                if raw_v is not None:
+                    m_obj[metric] = round(raw_v / divisor, 2)
+            monthly[disp] = m_obj
 
-    existing_payload = None
-    if OUT_PATH.exists():
-        try:
-            old = json.loads(OUT_PATH.read_text(encoding="utf-8"))
-            existing_payload = {k: v for k, v in old.items() if k != "parsed_at"}
-        except Exception:
-            existing_payload = None
+        if not active_months:
+            print("Aktif aylık gerçekleşme sütunu bulunamadı.")
+            return 0
 
-    if existing_payload == payload:
-        print("HMB aylık verilerinde değişiklik yok; data/hmb-aylik.json değiştirilmedi.")
+        latest_month = active_months[-1]
+        sum_gider = sum(monthly[m].get("gider", 0.0) for m in active_months)
+        valid_total_col = None
+        for tc in reversed(total_candidates):
+            tot_g = to_float(sheet.cell_value(rows_data["gider"][0], tc))
+            if tot_g is not None:
+                tot_g_mr = tot_g / divisor
+                if sum_gider > 0 and abs(tot_g_mr - sum_gider) / sum_gider < 0.05:
+                    valid_total_col = tc
+                    break
+
+        ytd: dict[str, float] = {}
+        for metric, (r_idx, _) in rows_data.items():
+            if valid_total_col is not None:
+                tot_raw = to_float(sheet.cell_value(r_idx, valid_total_col))
+                if tot_raw is not None:
+                    ytd[metric] = round(tot_raw / divisor, 2)
+                    continue
+            vals = [monthly[m][metric] for m in active_months if metric in monthly[m]]
+            if vals:
+                ytd[metric] = round(sum(vals), 2)
+
+        print(f"ToplamSutunuSecildi={valid_total_col} (adaylar={total_candidates})")
+        print(f"Son ay: {latest_month} ({len(active_months)} ay) -> {monthly[latest_month]}")
+        print(f"Kümülatif YTD -> {ytd}")
+
+        payload = {
+            "source_url": url,
+            "year": muh.get("year") or "2026",
+            "unit": "milyar TL",
+            "unit_detected": unit_raw,
+            "latest_month": latest_month,
+            "months_count": len(active_months),
+            "parsed_rows_count": len(rows_data),
+            "ytd_source": f"col_{valid_total_col}" if valid_total_col is not None else "sum_monthly",
+            "ytd": ytd,
+            "monthly": monthly,
+        }
+
+        existing_payload = None
+        if OUT_PATH.exists():
+            try:
+                old = json.loads(OUT_PATH.read_text(encoding="utf-8"))
+                existing_payload = {k: v for k, v in old.items() if k != "parsed_at"}
+            except Exception:
+                existing_payload = None
+
+        if existing_payload == payload:
+            print("HMB aylık verilerinde değişiklik yok; data/hmb-aylik.json değiştirilmedi.")
+            return 0
+
+        out = {"parsed_at": dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z"), **payload}
+        OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+        OUT_PATH.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print("data/hmb-aylik.json güncellendi.")
         return 0
-
-    out = {"parsed_at": dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z"), **payload}
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("data/hmb-aylik.json güncellendi.")
-    return 0
+    except Exception as exc:
+        print(f"UYARI: HMB .xls ayrıştırma hatası (atlanıyor): {exc}")
+        return 0
 
 
 if __name__ == "__main__":
