@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 HMB Muhasebat Merkezi Yönetim Bütçe Denge Tablosu (.xls) otomatik ayrıştırıcısı.
-data/canli-durum.json içindeki denge_xls_url adresini indirir,
-BİN TL / MİLYON TL birimini tespit edip MİLYAR TL birimine ölçekler ve
-yalnızca veri veya source_url değiştiğinde data/hmb-aylik.json yazar.
+data/canli-durum.json içindeki denge_xls_url adresini indirir, BİN TL / MİLYON TL
+birimini tespit edip MİLYAR TL birimine ölçekler ve yalnızca veri veya source_url
+değiştiğinde data/hmb-aylik.json yazar.
 """
 
 from __future__ import annotations
@@ -16,6 +16,39 @@ import urllib.request
 from pathlib import Path
 
 import xlrd
+import xlrd.biffh
+import xlrd.book
+import xlrd.formatting
+import xlrd.formula
+import xlrd.sheet
+import xlrd.timemachine
+
+
+def _safe_unicode(b: bytes, enc: str) -> str:
+    try:
+        return b.decode(enc)
+    except UnicodeDecodeError:
+        return b.decode(enc, errors="replace")
+
+
+for _mod in (xlrd.timemachine, xlrd.biffh, xlrd.book, xlrd.formatting, xlrd.sheet, xlrd.formula):
+    if hasattr(_mod, "unicode"):
+        _mod.unicode = _safe_unicode
+
+_orig_handle_format = xlrd.book.Book.handle_format
+
+
+def _safe_handle_format(self, data, recsize=0):
+    try:
+        return _orig_handle_format(self, data, recsize)
+    except Exception:
+        try:
+            return _orig_handle_format(self, data)
+        except Exception:
+            return None
+
+
+xlrd.book.Book.handle_format = _safe_handle_format
 
 ROOT = Path(__file__).resolve().parent.parent
 CANLI_PATH = ROOT / "data" / "canli-durum.json"
@@ -36,7 +69,6 @@ TR_MONTHS = [
     ("KASIM", "KASIM"),
     ("ARALIK", "ARALIK"),
 ]
-
 NORM_TO_DISP = dict(TR_MONTHS)
 NORM_MONTH_NAMES = [m[0] for m in TR_MONTHS]
 
@@ -58,7 +90,6 @@ def norm_tr(s: object) -> str:
 
 def clean_label(s: object) -> str:
     n = norm_tr(s)
-    # Remove leading numbering like "I.", "II.", "A-", "1.", "1)"
     n = re.sub(r"^(?:[IVX]+|[A-Z]|\d+)\s*[\.\)\-]\s*", "", n)
     n = re.sub(r"\s+", " ", n).strip()
     return n
@@ -72,7 +103,6 @@ def to_float(val: object) -> float | None:
     s = str(val).strip()
     if not s or s in {"-", "—", "..", "...", "N/A"}:
         return None
-    # Handle Turkish or English number formatting
     if "," in s and "." in s:
         if s.rfind(",") > s.rfind("."):
             s = s.replace(".", "").replace(",", ".")
@@ -87,8 +117,8 @@ def to_float(val: object) -> float | None:
 
 
 def detect_unit_divisor(sheet: xlrd.sheet.Sheet) -> tuple[float, str]:
-    for r in range(min(12, sheet.nrows)):
-        for c in range(min(15, sheet.ncols)):
+    for r in range(min(15, sheet.nrows)):
+        for c in range(min(18, sheet.ncols)):
             raw = str(sheet.cell_value(r, c) or "").strip()
             if not raw:
                 continue
@@ -106,7 +136,7 @@ def detect_unit_divisor(sheet: xlrd.sheet.Sheet) -> tuple[float, str]:
 
 def find_header_row(sheet: xlrd.sheet.Sheet):
     best = None
-    for r in range(min(25, sheet.nrows)):
+    for r in range(min(30, sheet.nrows)):
         month_cols = {}
         total_col = None
         for c in range(sheet.ncols):
@@ -117,7 +147,12 @@ def find_header_row(sheet: xlrd.sheet.Sheet):
                 if n == mn or re.match(rf"^{mn}(?:\b|\s|\()", n):
                     if mn not in month_cols:
                         month_cols[mn] = c
-            if any(k in n for k in ["TOPLAM", "KUMULATIF", "OCAK-KASIM", "OCAK - KASIM", "OCAK-ARALIK", "GERCEKLESME TOPLAMI"]) and "ODENEK" not in n and "HEDEF" not in n and "ONCEKI" not in n:
+            if (
+                any(k in n for k in ["TOPLAM", "KUMULATIF", "OCAK-KASIM", "OCAK - KASIM", "OCAK-ARALIK", "GERCEKLESME TOPLAMI"])
+                and "ODENEK" not in n
+                and "HEDEF" not in n
+                and "ONCEKI" not in n
+            ):
                 total_col = c
         if len(month_cols) >= 3:
             if best is None or len(month_cols) > len(best[1]):
@@ -154,7 +189,6 @@ def main() -> int:
     if not CANLI_PATH.exists():
         print("data/canli-durum.json bulunamadı; çıkılıyor.")
         return 0
-
     canli = json.loads(CANLI_PATH.read_text(encoding="utf-8"))
     muh = canli.get("sources", {}).get("muhasebat_butce", {})
     url = muh.get("denge_xls_url")
@@ -177,7 +211,7 @@ def main() -> int:
         print(f"HMB .xls indirme uyarısı (atlaniyor): {exc}")
         return 0
 
-    wb = xlrd.open_workbook(file_contents=raw_bytes)
+    wb = xlrd.open_workbook(file_contents=raw_bytes, ignore_workbook_corruption=True)
     target = None
     for idx in range(wb.nsheets):
         sh = wb.sheet_by_index(idx)
@@ -187,14 +221,17 @@ def main() -> int:
             break
 
     if not target:
-        print("Uygun ay başlık satırı bulunamadı; çıkılıyor.")
+        print("Uygun ay başlık satırı bulunamadı; sayfa örnekleri:")
+        for idx in range(min(2, wb.nsheets)):
+            sh = wb.sheet_by_index(idx)
+            for rr in range(min(15, sh.nrows)):
+                print(sh.name, rr, [str(sh.cell_value(rr, cc) or "").strip() for cc in range(min(10, sh.ncols))])
         return 0
 
     sheet, (hdr_row, month_cols, total_col) = target
     divisor, unit_raw = detect_unit_divisor(sheet)
     print(f"Sayfa='{sheet.name}', Birim='{unit_raw}' (divisor={divisor}), BaslikSatiri={hdr_row}, Aylar={list(month_cols.keys())}, ToplamSutunu={total_col}")
 
-    # Determine label column (usually col 0 or col 1)
     rows_data: dict[str, tuple[int, str]] = {}
     for r in range(hdr_row + 1, sheet.nrows):
         lbl_parts = []
@@ -211,10 +248,9 @@ def main() -> int:
 
     print("Eşleşen satırlar:", {k: f"r{v[0]}:{v[1]}" for k, v in rows_data.items()})
     if "gider" not in rows_data or "gelir" not in rows_data:
-        # Print first 35 row labels for diagnostics if core rows missed
         sample_rows = [
             (r, [str(sheet.cell_value(r, c) or "").strip() for c in range(min(3, sheet.ncols))])
-            for r in range(hdr_row + 1, min(sheet.nrows, hdr_row + 40))
+            for r in range(hdr_row + 1, min(sheet.nrows, hdr_row + 45))
         ]
         print("UYARI: Temel satirlar eksik. Ornek satirlar:", sample_rows)
         return 0
