@@ -1,11 +1,11 @@
 {
-  "id": "2026-12-15-v8",
+  "id": "2026-12-15-v9",
   "tarih": "2026-12-15",
-  "etiket": "Yeni Güncelleme",
-  "baslik": "Kasım 2026 Bütçesi +143,7 mr TL Fazla Verdi (11 Aylık Açık 2,18 tr TL) · 2 Saatlik Otomatik Veri Takibi Aktif",
-  "ozet": "HMB Muhasebat Kasım 2026 gerçekleşmeleri işlendi: Kasım bütçe geliri 1.768,2 mr TL, gideri 1.624,5 mr TL (+143,7 mr fazla; faiz dışı +276,0 mr fazla). 11 aylık kümülatif açık −2.177,7 mr TL (−2,18 tr TL), faiz dışı fazla +507,0 mr TL. Bütçe Tahmini motoru Kasım gerçekle kalibre edildi ve 2 saatlik otomatik resmî veri takibi başlatıldı.",
-  "link": "butce-tahmini.html",
-  "linkMetin": "Kasım 2026 gerçekleşmesini incele →",
+  "etiket": "Tüm Site Güncellendi",
+  "baslik": "Kasım 2026 Bütçesi (+143,7 mr TL Fazla) Tüm Sayfalara & 230 Kuruma İşlendi",
+  "ozet": "HMB Muhasebat Ocak–Kasım 2026 (11 ay) kesin gerçekleşmeleri tüm 35+ bütçe/sektör sayfasına ve 230 kurum bütçesine eksiksiz işlendi: 11 aylık gider 17,35 tr TL (%91,4), gelir 15,17 tr TL (%93,3), vergi 13,12 tr TL (%94,8), bütçe açığı −2,18 tr TL, faiz dışı fazla +507,0 mr TL. Bütçe Tahmin Motoru Kasım sapma karnesiyle kalibre edildi.",
+  "link": "karne.html",
+  "linkMetin": "Kasım 2026 Bütçe Karnesi'ni incele →",
   "yaklasan": [
     {
       "tarih": "2026-12-17",
@@ -20,10 +20,10 @@
       "sayfa": "merkez-bankasi.html"
     },
     {
-      "tarih": "2026-12-20",
-      "ad": "2027 Merkezi Yönetim Bütçe Kanunu Teklifi ve 2025 Kesin Hesap Kanunu Tek",
-      "kurum": "TBMM",
-      "sayfa": "index.html"
+      "tarih": "2026-12-21",
+      "ad": "Merkezi yönetim borç stoku (Kasım 2026)",
+      "kurum": "HMB",
+      "sayfa": "borclanma.html"
     }
   ]
 }

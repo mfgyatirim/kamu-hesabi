@@ -25,7 +25,7 @@
 <meta name="twitter:description" content="Kamu Hesabı (&quot;the public account&quot;) is an independent compilation of official data on Turkey's public finances: the central government budget, taxes, debt, social…">
 <meta name="twitter:image" content="https://mfgyatirim.github.io/kamu-hesabi/og-card.png">
 <!-- SEO:END -->
-<link rel="stylesheet" href="site.css?v=20261215e1">
+<link rel="stylesheet" href="site.css?v=8deda7f4">
 </head>
 <body>
 <header class="mast band">
@@ -61,7 +61,7 @@
     <ul style="padding-left:18px;max-width:60ch">
      <li><b>Turkish number format:</b> the comma is the decimal mark and the dot separates thousands. <i>1.234,5</i> means 1,234.5; <i>%30,08</i> means 30.08%.</li>
      <li><b>Units:</b> <i>bin</i> = thousand, <i>milyon</i> = million, <i>milyar</i> = billion, <i>trilyon</i> = trillion. TL is the Turkish lira; <i>$</i> is the US dollar.</li>
-     <li><b>Years:</b> the budget year is the calendar year. <i>Ocak–Ekim</i> means January–October; <i>teklif</i> is the government's budget proposal before parliament votes on it; <i>gerçekleşme</i> is actual outturn.</li>
+     <li><b>Years:</b> the budget year is the calendar year. <i>Ocak–Kasım</i> means January–November; <i>teklif</i> is the government's budget proposal before parliament votes on it; <i>gerçekleşme</i> is actual outturn.</li>
      <li><b>Downloads:</b> CSV files use plain machine-readable numbers (1234.5). The link at the bottom of every page, <i>Tüm veriyi indir (zip)</i>, downloads the data of every chart and table on the site in one file, with a file list and source list.</li>
     </ul>
    </div>
@@ -95,9 +95,9 @@
 </section>
 </main>
 
-<footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Rakamlar 13 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a>. · Data compiled from official HMB, SBB, TÜİK, TCMB, SGK and Sayıştay publications. · <a href="https://github.com/mfgyatirim/kamu-hesabi/issues/new" target="_blank" rel="noopener">Report an error / Suggest data</a>.</p></div></footer>
+<footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Rakamlar 15 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a>. · Data compiled from official HMB, SBB, TÜİK, TCMB, SGK and Sayıştay publications. · <a href="https://github.com/mfgyatirim/kamu-hesabi/issues/new" target="_blank" rel="noopener">Report an error / Suggest data</a>.</p></div></footer>
 <div id="tip" role="status"></div>
-<script src="kh.js?v=20261215e4"></script>
+<script src="kh.js?v=c2dc80e9"></script>
 <script>
 {
 const {$,nf,esc,card,rows,svgCols,svgLines,stackBar,srcs,svgPN,dumb}=KH;
@@ -105,9 +105,9 @@ const yr=c=>c.replace(/^20/,'’');
 /* headline figures */
 $('figs').innerHTML=[
  card('2026 budget expenditure','18.98 trillion TL','Revenue 16.27 trillion; deficit 2.71 trillion (2026 budget law)'),
- card('Spent, January–October 2026','15.73 trillion TL','Deficit 2.32 trillion TL'),
+ card('Spent, January–November 2026','17.35 trillion TL','Deficit 2.18 trillion TL (Nov +143.7 bn surplus)'),
  card('2027 budget proposal','27.3 trillion TL spending','Revenue 23.4 trillion; deficit 3.5% of GDP'),
- card('Interest / tax revenue','22.1%','January–October 2026; 2024: 17.4%, 2025: 18.6%'),
+ card('Interest / tax revenue','20.5%','January–November 2026; 2024: 17.4%, 2025: 18.6%'),
  card('Central government debt, Oct 2026','16.44 trillion TL','329.7 billion US dollars; 1.81 trillion TL at end-2020'),
  card('Tax revenue, 2025','11 trillion TL','62% from indirect taxes'),
  card('Tax expenditures, 2027 proposal','4.88 trillion TL','Tax forgone through exemptions and deductions; about a quarter of tax revenue'),
@@ -127,7 +127,7 @@ const G=[
  ['il.html','Province by province (map)','Half of tax collection is in Istanbul; in 71 of 81 provinces the state\'s spending in the province exceeds the revenue collected there.']
 ]],
 ['Spending',[
- ['kurum-butce.html','Budget by institution','Central government spent 14.6 trillion lira in 2025; spending in the first ten months of 2026 already exceeded that amount.'],
+ ['kurum-butce.html','Budget by institution','Central government spent 14.6 trillion lira in 2025; spending in the first eleven months of 2026 reached 17.35 trillion lira.'],
  ['saglik.html','Health','Turkey spends 5.4% of GDP on health; the OECD average is 9.3%.'],
  ['egitim.html','Education','In PISA 2025 Turkey scored above the OECD average in science and reading, and 1 point below it in mathematics.'],
  ['savunma.html','Defence','Defence spending passed NATO\'s 2% target in 2024; the Ministry of National Defence budget rises 86% in 2027.'],
@@ -219,12 +219,11 @@ $('gloss').innerHTML='<div class="g2">'+GL.map(([g,items])=>'<div><h3 class="h3"
 
 /* upcoming */
 $('cal').innerHTML=[
- ['10 Dec 2026','Central bank interest rate decision (Monetary Policy Committee); OECD Revenue Statistics'],
- ['15 Dec 2026','Central government budget, January–November (Ministry of Treasury and Finance, 11:00)'],
  ['16–30 Dec 2026','List of largest taxpayers (Revenue Administration)'],
  ['20 Dec 2026','Final vote on the 2027 budget in the parliament\'s General Assembly'],
  ['21 Dec 2026','Central government debt stock, end-November (Treasury, 17:30)'],
- ['4 Jan 2027','December inflation (estimated date); the 2026 annual average CPI becomes final and the site\'s inflation-adjusted views are updated']
+ ['4 Jan 2027','December inflation (TÜİK); the 2026 annual average CPI becomes final and the site\'s inflation-adjusted views are updated'],
+ ['15 Jan 2027','Central government budget, full-year 2026 (Ministry of Treasury and Finance, 11:00)']
 ].map(r=>'<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td></tr>').join('');
 
 /* sources */

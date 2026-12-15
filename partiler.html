@@ -25,7 +25,7 @@
 <meta name="twitter:description" content="2820 sayılı Siyasi Partiler Kanunu uyarınca son milletvekili genel seçiminde barajı aşan partilere her yıl genel bütçe gelirlerinin binde 2'si oranında Hazine…">
 <meta name="twitter:image" content="https://mfgyatirim.github.io/kamu-hesabi/og-card.png">
 <!-- SEO:END -->
-<link rel="stylesheet" href="site.css?v=20261215e1">
+<link rel="stylesheet" href="site.css?v=8deda7f4">
 </head>
 <body>
 <header class="mast band">
@@ -81,7 +81,7 @@
    <div>
     <h3>TBMM bütçe harcaması ve teklifi, 2015–2027, milyar TL</h3>
     <div class="fig"><svg id="chTbmm" aria-label="TBMM harcaması ve bütçe teklifi, 2015-2027"></svg></div>
-    <p class="src">Muhasebat kesin hesap (2015–2025), 2026 Ocak–Ekim gerçekleşme (19,16 mr), 2026 bütçe kanunu (27,24 mr) ve 2027 teklifi (33,79 mr). Kadro ve pozisyon: 6.794 (Haziran 2026).</p>
+    <p class="src">Muhasebat kesin hesap (2015–2025), 2026 Ocak–Kasım gerçekleşme (20,69 mr), 2026 bütçe kanunu (27,24 mr) ve 2027 teklifi (33,79 mr). Kadro ve pozisyon: 6.794 (Haziran 2026).</p>
    </div>
    <div>
     <h3>Yasal Kurallar ve Kurumsal Çerçeve</h3>
@@ -98,9 +98,9 @@
 </section>
 </main>
 
-<footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Veriler HMB, SBB, TÜİK, TCMB, SGK ve Sayıştay'ın resmî yayınlarından derlenmiştir. Rakamlar 13 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="karne.html">Bütçe karnesi</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a> · <a href="https://github.com/mfgyatirim/kamu-hesabi/issues/new" target="_blank" rel="noopener">Hata bildir / Veri öner</a>.</p></div></footer>
+<footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Veriler HMB, SBB, TÜİK, TCMB, SGK ve Sayıştay'ın resmî yayınlarından derlenmiştir. Rakamlar 15 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="karne.html">Bütçe karnesi</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a> · <a href="https://github.com/mfgyatirim/kamu-hesabi/issues/new" target="_blank" rel="noopener">Hata bildir / Veri öner</a>.</p></div></footer>
 <div id="tip" role="status"></div>
-<script src="kh.js?v=20261215e4"></script>
+<script src="kh.js?v=c2dc80e9"></script>
 <script>
 {
 const {$,nf,esc,card,rows,svgCols}=KH;
@@ -121,7 +121,7 @@ $('figs').innerHTML=[
  card('2026 Hazine yardımı','6,41 milyar TL','5 partiye 2023 oy oranlarına göre ödendi'),
  card('2023–2027 5 yıllık toplam',nf(SUM5,2)+' milyar TL','2023 (3×) ve 2024 (2×) dahil (hesap)'),
  card('Yardım alan parti sayısı','5 parti','%7 genel seçim barajını aşanlar'),
- card('TBMM 2027 bütçe teklifi','33,79 milyar TL','2026 Oca–Eki harcama 19,16 milyar TL'),
+ card('TBMM 2027 bütçe teklifi','33,79 milyar TL','2026 Oca–Kas harcama 20,69 milyar TL'),
  card('Anayasa Mahkemesi, 2027','1,35 milyar TL','Parti mali denetimini yürüten yüksek mahkeme')
 ].join('');
 
@@ -153,9 +153,9 @@ ROWS_T.forEach(r=>{for(let i=1;i<=6;i++)totRow[i]+=r[i]});
 const fmtRow=(r,isTot)=>{const s5=r.slice(2).reduce((a,b)=>a+b,0);return `<tr${isTot?' class="tot"':''}><td>${esc(r[0])}</td>${r.slice(1).map(v=>`<td class="num">${nf(v)}</td>`).join('')}<td class="num"><b>${nf(s5)}</b></td></tr>`};
 $('tParti').tBodies[0].innerHTML=ROWS_T.map(r=>fmtRow(r,0)).join('')+fmtRow(totRow,1);
 
-const TY=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','O–E 26','2026 B','2027 T'];
-const TV=[0.73,0.83,0.92,1.09,1.32,1.55,1.86,2.94,5.70,10.95,15.46,19.16,27.24,33.79];
-svgCols('chTbmm',TY,[{n:'TBMM bütçesi',c:'var(--slate)',v:TV}],{f:v=>nf(v,2)+' milyar TL',ax:v=>nf(v,0),short:c=>c==='O–E 26'?'’26*':c.replace(/^20/,'’'),every:2,proj:TY.map(c=>c==='O–E 26'||c==='2026 B'||c==='2027 T'),top:i=>i>=10?nf(TV[i],1):'',topY:i=>TV[i],topAll:1,conv:{u:'btl',partial:['O–E 26']}});
+const TY=['2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','O–K 26','2026 B','2027 T'];
+const TV=[0.73,0.83,0.92,1.09,1.32,1.55,1.86,2.94,5.70,10.95,15.46,20.69,27.24,33.79];
+svgCols('chTbmm',TY,[{n:'TBMM bütçesi',c:'var(--slate)',v:TV}],{f:v=>nf(v,2)+' milyar TL',ax:v=>nf(v,0),short:c=>c==='O–K 26'?'’26*':c.replace(/^20/,'’'),every:2,proj:TY.map(c=>c==='O–K 26'||c==='2026 B'||c==='2027 T'),top:i=>i>=10?nf(TV[i],1):'',topY:i=>TV[i],topAll:1,conv:{u:'btl',partial:['O–K 26']}});
 }
 </script>
 </body>

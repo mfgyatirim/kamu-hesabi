@@ -25,7 +25,7 @@
 <meta name="twitter:description" content="Türkiye'nin OECD Kalkınma Yardımları Komitesi (DAC) standartlarına göre raporladığı Resmî Kalkınma Yardımları (ODA), yurt dışındaki proje ve insani yardımların…">
 <meta name="twitter:image" content="https://mfgyatirim.github.io/kamu-hesabi/og-card.png">
 <!-- SEO:END -->
-<link rel="stylesheet" href="site.css?v=20261215e1">
+<link rel="stylesheet" href="site.css?v=8deda7f4">
 </head>
 <body>
 <header class="mast band">
@@ -61,7 +61,7 @@
     <h3>TİKA ve YTB bütçe harcaması ve teklifi, 2018–2027, milyar TL</h3>
     <div class="keys"><span><i style="background:var(--slate)"></i>TİKA</span><span><i style="background:var(--teal)"></i>Yurtdışı Türkler (YTB)</span></div>
     <div class="fig"><svg id="chTika" aria-label="TİKA ve YTB yıllık bütçe harcamaları, 2018-2027"></svg></div>
-    <p class="src">Muhasebat kesin hesap (2018–2025), 2026 Ocak–Ekim gerçekleşme (TİKA 2,61 mr, YTB 2,99 mr), 2026 bütçe (3,80 ve 3,23 mr) ve 2027 teklifi (4,78 ve 4,40 mr). Kadro: TİKA 814, YTB 518.</p>
+    <p class="src">Muhasebat kesin hesap (2018–2025), 2026 Ocak–Kasım gerçekleşme (TİKA 3,10 mr, YTB 3,40 mr), 2026 bütçe (3,80 ve 3,23 mr) ve 2027 teklifi (4,78 ve 4,40 mr). Kadro: TİKA 814, YTB 518.</p>
    </div>
   </div>
  </div>
@@ -80,9 +80,9 @@
 </section>
 </main>
 
-<footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Veriler HMB, SBB, TÜİK, TCMB, SGK ve Sayıştay'ın resmî yayınlarından derlenmiştir. Rakamlar 13 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="karne.html">Bütçe karnesi</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a> · <a href="https://github.com/mfgyatirim/kamu-hesabi/issues/new" target="_blank" rel="noopener">Hata bildir / Veri öner</a>.</p></div></footer>
+<footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Veriler HMB, SBB, TÜİK, TCMB, SGK ve Sayıştay'ın resmî yayınlarından derlenmiştir. Rakamlar 15 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="karne.html">Bütçe karnesi</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a> · <a href="https://github.com/mfgyatirim/kamu-hesabi/issues/new" target="_blank" rel="noopener">Hata bildir / Veri öner</a>.</p></div></footer>
 <div id="tip" role="status"></div>
-<script src="kh.js?v=20261215e4"></script>
+<script src="kh.js?v=c2dc80e9"></script>
 <script>
 {
 const {$,nf,esc,card,rows,svgCols,stackBar}=KH;
@@ -92,8 +92,8 @@ $('figs').innerHTML=[
  card('Toplam kalkınma akışı, 2024','8,90 milyar $','Kamu ODA + STK ve özel akımlar'),
  card('ODA / GSYİH oranı, 2024','%0,56','2023: %0,60 · 2025 öncü: %0,50 (OECD)'),
  card('2022 resmî kalkınma yardımı','7,12 milyar $','TİKA Kalkınma Yardımları Raporu'),
- card('TİKA 2027 bütçe teklifi','4,78 milyar TL','2026 bütçe 3,80 mr · Oca–Eki 2,61 mr'),
- card('YTB 2027 bütçe teklifi','4,40 milyar TL','2026 bütçe 3,23 mr · Oca–Eki 2,99 mr')
+ card('TİKA 2027 bütçe teklifi','4,78 milyar TL','2026 bütçe 3,80 mr · Oca–Kas 3,10 mr'),
+ card('YTB 2027 bütçe teklifi','4,40 milyar TL','2026 bütçe 3,23 mr · Oca–Kas 3,40 mr')
 ].join('');
 
 stackBar('sbOda',[
@@ -109,10 +109,10 @@ rows('rOdaOran',[
  ['BM küresel hedefi',0.70,0]
 ],{f:v=>'%'+nf(v,2),c:'var(--slate)',hc:'var(--teal)',hl:r=>r[2],max:0.80});
 
-const TY=['2018','2019','2020','2021','2022','2023','2024','2025','O–E 26','2026 B','2027 T'];
-const TIKA=[0.39,0.43,0.36,0.49,0.82,1.40,2.39,2.99,2.61,3.80,4.78];
-const YTB=[0.35,0.35,0.36,0.40,0.68,1.13,1.99,2.73,2.99,3.23,4.40];
-svgCols('chTika',TY,[{n:'TİKA',c:'var(--slate)',v:TIKA},{n:'YTB',c:'var(--teal)',v:YTB}],{f:v=>nf(v,2)+' milyar TL',ax:v=>nf(v,0),short:c=>c==='O–E 26'?'’26*':c.replace(/^20/,'’'),proj:TY.map(c=>c==='O–E 26'||c==='2026 B'||c==='2027 T'),conv:{u:'btl',partial:['O–E 26']}});
+const TY=['2018','2019','2020','2021','2022','2023','2024','2025','O–K 26','2026 B','2027 T'];
+const TIKA=[0.39,0.43,0.36,0.49,0.82,1.40,2.39,2.99,3.10,3.80,4.78];
+const YTB=[0.35,0.35,0.36,0.40,0.68,1.13,1.99,2.73,3.40,3.23,4.40];
+svgCols('chTika',TY,[{n:'TİKA',c:'var(--slate)',v:TIKA},{n:'YTB',c:'var(--teal)',v:YTB}],{f:v=>nf(v,2)+' milyar TL',ax:v=>nf(v,0),short:c=>c==='O–K 26'?'’26*':c.replace(/^20/,'’'),proj:TY.map(c=>c==='O–K 26'||c==='2026 B'||c==='2027 T'),conv:{u:'btl',partial:['O–K 26']}});
 }
 </script>
 </body>

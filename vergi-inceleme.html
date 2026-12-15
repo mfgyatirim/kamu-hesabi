@@ -25,7 +25,7 @@
 <meta name="twitter:description" content="Kayıt dışılıkla mücadelede Vergi Denetim Kurulu (VDK) risk odaklı inceleme, izaha davet ve gözetim araçlarını genişletti. Ancak tarh edilen (kesilen) vergi ve…">
 <meta name="twitter:image" content="https://mfgyatirim.github.io/kamu-hesabi/og-card.png">
 <!-- SEO:END -->
-<link rel="stylesheet" href="site.css?v=20261215e1">
+<link rel="stylesheet" href="site.css?v=8deda7f4">
 </head>
 <body>
 <header class="mast band">
@@ -76,7 +76,7 @@
    <div>
     <h3>Gelir İdaresi Başkanlığı (GİB) bütçe harcaması ve teklifi, 2018–2027, milyar TL</h3>
     <div class="fig"><svg id="chGib" aria-label="Gelir İdaresi Başkanlığı bütçe harcaması, 2018-2027"></svg></div>
-    <p class="src">Muhasebat kesin hesap (2018–2025), 2026 Ocak–Ekim gerçekleşme (58,65 mr), 2026 bütçe kanunu (70,56 mr) ve 2027 teklifi (90,43 mr). GİB 11,54 trilyon TL'lik vergiyi yaklaşık 71.778 kadro ve 70,6 milyar TL bütçeyle (%0,6 toplama maliyeti) tahsil ediyor (hesap).</p>
+    <p class="src">Muhasebat kesin hesap (2018–2025), 2026 Ocak–Kasım gerçekleşme (64,71 mr), 2026 bütçe kanunu (70,56 mr) ve 2027 teklifi (90,43 mr). GİB 13,12 trilyon TL'lik vergiyi yaklaşık 71.778 kadro ve 70,6 milyar TL bütçeyle (%0,5 toplama maliyeti) tahsil ediyor (hesap).</p>
    </div>
    <div>
     <h3>Tahsil Edilemeyen Kamu Alacakları ve Borç Stoku Özeti</h3>
@@ -99,9 +99,9 @@
 </section>
 </main>
 
-<footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Veriler HMB, SBB, TÜİK, TCMB, SGK ve Sayıştay'ın resmî yayınlarından derlenmiştir. Rakamlar 13 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="karne.html">Bütçe karnesi</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a> · <a href="https://github.com/mfgyatirim/kamu-hesabi/issues/new" target="_blank" rel="noopener">Hata bildir / Veri öner</a>.</p></div></footer>
+<footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Veriler HMB, SBB, TÜİK, TCMB, SGK ve Sayıştay'ın resmî yayınlarından derlenmiştir. Rakamlar 15 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="karne.html">Bütçe karnesi</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a> · <a href="https://github.com/mfgyatirim/kamu-hesabi/issues/new" target="_blank" rel="noopener">Hata bildir / Veri öner</a>.</p></div></footer>
 <div id="tip" role="status"></div>
-<script src="kh.js?v=20261215e4"></script>
+<script src="kh.js?v=c2dc80e9"></script>
 <script>
 {
 const {$,nf,esc,card,rows,svgCols,stackBar}=KH;
@@ -135,9 +135,9 @@ rows('rOran',[
  ['2024 denetim oranı (alt bant)',2.06,0]
 ],{f:v=>'%'+nf(v,2),c:'var(--slate)',hc:'var(--teal)',hl:r=>r[2],max:8});
 
-const GY=['2018','2019','2020','2021','2022','2023','2024','2025','O–E 26','2026 B','2027 T'];
-const GV=[3.38,3.83,4.49,5.66,9.43,18.95,36.93,53.05,58.65,70.56,90.43];
-svgCols('chGib',GY,[{n:'GİB bütçesi',c:'var(--teal)',v:GV}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v,0),short:c=>c==='O–E 26'?'’26*':c.replace(/^20/,'’'),proj:GY.map(c=>c==='O–E 26'||c==='2026 B'||c==='2027 T'),top:i=>i>=7?nf(GV[i],1):'',topY:i=>GV[i],topAll:1,conv:{u:'btl',partial:['O–E 26']}});
+const GY=['2018','2019','2020','2021','2022','2023','2024','2025','O–K 26','2026 B','2027 T'];
+const GV=[3.38,3.83,4.49,5.66,9.43,18.95,36.93,53.05,64.71,70.56,90.43];
+svgCols('chGib',GY,[{n:'GİB bütçesi',c:'var(--teal)',v:GV}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v,0),short:c=>c==='O–K 26'?'’26*':c.replace(/^20/,'’'),proj:GY.map(c=>c==='O–K 26'||c==='2026 B'||c==='2027 T'),top:i=>i>=7?nf(GV[i],1):'',topY:i=>GV[i],topAll:1,conv:{u:'btl',partial:['O–K 26']}});
 
 $('tAlacak').tBodies[0].innerHTML=[
  ['Tahsil edilemeyen vergi ve prim alacağı (toplam tahmin)','~1,60 trilyon TL','2024–2025 dönem sonu birikimli alacaklar'],
