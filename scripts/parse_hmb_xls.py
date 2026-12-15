@@ -35,20 +35,16 @@ for _mod in (xlrd.timemachine, xlrd.biffh, xlrd.book, xlrd.formatting, xlrd.shee
     if hasattr(_mod, "unicode"):
         _mod.unicode = _safe_unicode
 
-_orig_handle_format = xlrd.book.Book.handle_format
+if hasattr(xlrd.formatting, "handle_format"):
+    _orig_handle_format = xlrd.formatting.handle_format
 
-
-def _safe_handle_format(self, data, recsize=0):
-    try:
-        return _orig_handle_format(self, data, recsize)
-    except Exception:
+    def _safe_handle_format(book, data):
         try:
-            return _orig_handle_format(self, data)
+            return _orig_handle_format(book, data)
         except Exception:
             return None
 
-
-xlrd.book.Book.handle_format = _safe_handle_format
+    xlrd.formatting.handle_format = _safe_handle_format
 
 ROOT = Path(__file__).resolve().parent.parent
 CANLI_PATH = ROOT / "data" / "canli-durum.json"
