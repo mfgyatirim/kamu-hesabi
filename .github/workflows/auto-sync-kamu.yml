@@ -1,0 +1,88 @@
+name: 2 Saatlik Otomatik Veri Takibi ve Güncelleme
+
+on:
+  schedule:
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  auto-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu çek
+        uses: actions/checkout@v4
+
+      - name: Node.js 20 kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Resmî TR verilerini kontrol et
+        run: node scripts/auto-fetch-tr.mjs
+
+      - name: Takvim güncellik kontrolü
+        run: |
+          node scripts/guncellik-kontrol.mjs --json > /tmp/guncellik.json || true
+          node scripts/guncellik-kontrol.mjs --markdown > /tmp/guncellik.md || true
+          if [ -f /tmp/guncellik.md ]; then cat /tmp/guncellik.md; fi
+
+      - name: Geciken / yeni resmî veri varsa hatırlatıcı Issue aç veya güncelle
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            if (!fs.existsSync('/tmp/guncellik.json') || !fs.existsSync('/tmp/guncellik.md')) {
+              core.info('Güncellik raporu üretilemedi; atlandı.');
+              return;
+            }
+            const report = JSON.parse(fs.readFileSync('/tmp/guncellik.json', 'utf8'));
+            const body = fs.readFileSync('/tmp/guncellik.md', 'utf8');
+            const dueCount = report.guncellemeGerekliSayisi || 0;
+            const soonCount = (report.gelecek7Gun || []).length;
+            if (dueCount === 0) {
+              core.info('Güncellenmesi gereken gecikmiş veya yeni resmî yayın yok; issue açılmadı.');
+              return;
+            }
+            const title = `Veri Güncelleme Hatırlatıcısı (${report.kontrolTarihi}): ${dueCount} güncel yayın, ${soonCount} yaklaşan`;
+            const { data: openIssues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 20
+            });
+            const existing = openIssues.find(i => i.title.startsWith(`Veri Güncelleme Hatırlatıcısı (${report.kontrolTarihi})`));
+            if (existing) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body
+              });
+              core.info(`Mevcut hatırlatıcı issue güncellendi: #${existing.number}`);
+            } else {
+              const { data: created } = await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body
+              });
+              core.info(`Yeni hatırlatıcı issue açıldı: #${created.number}`);
+            }
+
+      - name: Yeni veri varsa canli-durum.json dosyasını kaydet
+        run: |
+          if [ -f data/canli-durum.json ]; then
+            git config user.name "kamu-hesabi-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add data/canli-durum.json
+            if ! git diff --staged --quiet; then
+              git commit -m "chore(data): otomatik canlı veri güncellemesi"
+              git push
+            else
+              echo "Yeni veri değişikliği yok; commit atılmadı."
+            fi
+          fi
