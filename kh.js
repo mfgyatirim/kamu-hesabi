@@ -189,7 +189,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* grafik PNG */
 const pngSave=(s,fig)=>{const pr=document.createElement('i');pr.style.display='none';document.body.append(pr);const col=v=>{pr.style.color='';pr.style.color=v;return getComputedStyle(pr).color||'#888'};const cs={getPropertyValue:n=>col(`var(${n})`)};const rv=v=>v&&v.includes('var(')?v.replace(/var\((--[\w-]+)\)/g,(_,n)=>col(`var(${n})`)):v;
- const W=Math.round(s.clientWidth),H=Math.round(s.clientHeight);const cl=s.cloneNode(true);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');cl.setAttribute('width',W);cl.setAttribute('height',H);cl.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const k=3,W=Math.round(s.clientWidth),H=Math.round(s.clientHeight);const cl=s.cloneNode(true);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');cl.setAttribute('width',W*k);cl.setAttribute('height',H*k);if(!cl.getAttribute('viewBox'))cl.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const src=[s,...s.querySelectorAll('*')],dst=[cl,...cl.querySelectorAll('*')];
  dst.forEach((e,i)=>{const o=src[i];for(const at of ['fill','stroke','style','color','stop-color'])if(e.getAttribute(at))e.setAttribute(at,rv(e.getAttribute(at)));
   if(o instanceof SVGElement&&o.tagName!=='svg'){const c=getComputedStyle(o);if(/^(text|tspan)$/.test(o.tagName)){e.setAttribute('font-family','Inter, Helvetica, Arial, sans-serif');e.setAttribute('font-size',c.fontSize);e.setAttribute('font-weight',c.fontWeight);if(!e.getAttribute('fill')||e.getAttribute('fill').includes('currentColor'))e.setAttribute('fill',c.fill&&c.fill!=='none'?c.fill:c.color)}
@@ -198,7 +198,7 @@ const pngSave=(s,fig)=>{const pr=document.createElement('i');pr.style.display='n
  const xml=new XMLSerializer().serializeToString(cl);const img=new Image();const url='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
  const plainTxt=el=>[...el.childNodes].filter(n=>!(n.classList&&n.classList.contains('kh-ibtn'))).map(n=>n.textContent).join('').trim();
  const cvd=fig.previousElementSibling;const cvm=cvd&&cvd.classList.contains('conv')?cvd.querySelector('button[aria-pressed=true]')?.dataset.m:null;const t=csvHead(fig)+(cvm&&cvm!=='cari'?' — '+CVN[cvm]:'');let kq=fig.previousElementSibling;while(kq&&!kq.classList.contains('keys')&&!/^H[234]$/.test(kq.tagName))kq=kq.previousElementSibling;const leg=kq&&kq.classList.contains('keys')?[...kq.querySelectorAll('span')].map(sp=>[plainTxt(sp),getComputedStyle(sp.querySelector('i')||sp).backgroundColor]):[];
- img.onload=()=>{pr.remove();const k=2,P=36,fs=22,ink=cs.getPropertyValue('--ink').trim()||'#14161a',mute=cs.getPropertyValue('--mute').trim()||'#5d636b',bg=cs.getPropertyValue('--bg').trim()||'#ffffff',rule=cs.getPropertyValue('--rule').trim()||'#e3e5e8',accent='#c8102e';
+ img.onload=()=>{pr.remove();const P=36,fs=22,ink=cs.getPropertyValue('--ink').trim()||'#14161a',mute=cs.getPropertyValue('--mute').trim()||'#5d636b',bg=cs.getPropertyValue('--bg').trim()||'#ffffff',rule=cs.getPropertyValue('--rule').trim()||'#e3e5e8',accent='#c8102e';
   const CW=Math.max(W+P*2,960),inW=CW-P*2,svgX=P+Math.round((inW-W)/2);
   const c=document.createElement('canvas');const x=c.getContext('2d');
   x.font=`700 ${fs}px 'Libre Caslon Text', Georgia, serif`;
@@ -306,7 +306,7 @@ document.addEventListener('DOMContentLoaded',()=>khIdle(hsInit,120));
 /* sayfayı PDF olarak indir: yerel vendor/html2canvas + vendor/jspdf (sıfır dış CDN) */
 const ldS=u=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${u}"]`)){ok();return}const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.append(e)});
 const pdfTextCanvas=(left,right,opts={})=>{
- const c=document.createElement('canvas');const sc=3,w=opts.w||710,h=opts.h||26;c.width=w*sc;c.height=h*sc;
+ const c=document.createElement('canvas');const sc=4,w=opts.w||710,h=opts.h||26;c.width=w*sc;c.height=h*sc;
  const x=c.getContext('2d');x.scale(sc,sc);x.fillStyle=opts.bg||'#ffffff';x.fillRect(0,0,w,h);
  if(opts.bar){x.fillStyle='#c8102e';x.fillRect(0,0,w,4)}
  if(opts.topRule){x.fillStyle='#d5dae1';x.fillRect(0,0,w,1)}
@@ -348,9 +348,25 @@ const pdfSave=async btn=>{if(btn._busy)return;btn._busy=1;const t0=btn.textConte
    for(const at of ['fill','stroke']){const v=e.getAttribute(at);if(v&&v.includes('var(')){keep.push([e,at,v]);e.setAttribute(at,rv(v))}}
    if(/^(text|tspan)$/.test(e.tagName)){
     const cs=getComputedStyle(e);
-    keep.push([e,'fill',e.getAttribute('fill')]);e.setAttribute('fill',e.classList.contains('k')?'#111317':'#374151');
-    keep.push([e,'stroke',e.getAttribute('stroke')]);e.setAttribute('stroke',e.closest('.alt')?'#f7f8fa':'#ffffff');
-    if(!e.getAttribute('font-family')){keep.push([e,'font-family',null]);e.setAttribute('font-family','Inter,system-ui,sans-serif')}
+    const curFill=e.getAttribute('fill');
+    const isNeutral=!curFill||curFill.includes('var(')||curFill==='currentColor'||/^#?(fff|eee|ddd|ccc|bbb|aaa|999|888|777|666|555|444|333|222|111|000)/i.test(curFill)||/^rgb\(\s*\d+,\s*\d+,\s*\d+\)$/.test(curFill);
+    if(isNeutral&&(!cs.fill||cs.fill==='none'||/^rgb\(\s*(\d+),\s*(\d+),\s*(\d+)/.test(cs.fill))){
+     const m=(cs.fill||'').match(/rgb\(\s*(\d+),\s*(\d+),\s*(\d+)/);
+     const grey=!m||(Math.max(+m[1],+m[2],+m[3])-Math.min(+m[1],+m[2],+m[3])<24);
+     if(grey){keep.push([e,'fill',curFill]);e.setAttribute('fill',e.classList.contains('k')?'#111317':'#464d56')}
+    }
+    const hasHalo=cs.stroke&&cs.stroke!=='none'&&parseFloat(cs.strokeWidth||'0')>0;
+    keep.push([e,'stroke',e.getAttribute('stroke')]);
+    keep.push([e,'paint-order',e.getAttribute('paint-order')]);
+    if(hasHalo){
+     e.setAttribute('stroke',e.closest('.alt')?'#f7f8fa':'#ffffff');
+     e.setAttribute('paint-order','stroke fill');
+     if(!e.getAttribute('stroke-width')){keep.push([e,'stroke-width',null]);e.setAttribute('stroke-width',cs.strokeWidth||'3px')}
+     if(!e.getAttribute('stroke-linejoin')){keep.push([e,'stroke-linejoin',null]);e.setAttribute('stroke-linejoin','round')}
+    }else{
+     e.setAttribute('stroke','none');
+    }
+    if(!e.getAttribute('font-family')){keep.push([e,'font-family',null]);e.setAttribute('font-family','-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif')}
     if(!e.getAttribute('font-size')){keep.push([e,'font-size',null]);e.setAttribute('font-size',cs.fontSize)}
     if(!e.getAttribute('font-weight')){keep.push([e,'font-weight',null]);e.setAttribute('font-weight',e.classList.contains('k')?'700':cs.fontWeight)}
    }
@@ -372,8 +388,34 @@ const pdfSave=async btn=>{if(btn._busy)return;btn._busy=1;const t0=btn.textConte
   let page=1,y=20;
   addRunningHeader(1);
 
-  const ignoreEl=el=>el.matches&&el.matches('#khPdfOverlay,#khTop,#khInfoPop,.kh-ibtn,.shareb,.conv,.dls,#tip,.sub,.pdfb,.pdfpr,.pdfsep,.pdfrow,.ctbl,.seg-tabs,.hero-search-wrap,.topic-bar,.news-toggle,#khProg,.kh-unit-bar,.kh-new-bar,#khNotifPop');
-  const cap=(el,bg)=>html2canvas(el,{scale:1.75,backgroundColor:bg,logging:false,useCORS:true,imageTimeout:0,scrollX:0,scrollY:0,ignoreElements:ignoreEl});
+  const ignoreEl=el=>el.matches&&el.matches('#khPdfOverlay,#khTop,#khInfoPop,.kh-ibtn,.shareb,.conv,.dls,#tip,.sub,.pdfb,.pdfpr,.pdfsep,.pdfrow,.ctbl,.seg-tabs,.hero-search-wrap,.topic-bar,.news-toggle,#khProg,.kh-unit-bar,.kh-new-bar,#khNotifPop,.zbtn');
+  const khRasterSvg=(svgEl,sc)=>new Promise(res=>{try{
+   const rc=svgEl.getBoundingClientRect();const w=Math.max(10,Math.round(rc.width)),h=Math.max(10,Math.round(rc.height));
+   const cl=svgEl.cloneNode(true);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');
+   if(!cl.getAttribute('viewBox')){const ow=parseFloat(svgEl.getAttribute('width'))||w,oh=parseFloat(svgEl.getAttribute('height'))||h;cl.setAttribute('viewBox',`0 0 ${ow} ${oh}`)}
+   const pxW=Math.round(w*sc),pxH=Math.round(h*sc);cl.setAttribute('width',String(pxW));cl.setAttribute('height',String(pxH));
+   const src=[svgEl,...svgEl.querySelectorAll('*')],dst=[cl,...cl.querySelectorAll('*')];
+   dst.forEach((e,i)=>{const o=src[i];if(!(o instanceof SVGElement)||o.tagName==='svg')return;const c=getComputedStyle(o);
+    if(/^(text|tspan)$/.test(o.tagName)){e.setAttribute('font-family','-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif');e.setAttribute('font-size',c.fontSize);e.setAttribute('font-weight',c.fontWeight);if(c.textAnchor)e.setAttribute('text-anchor',c.textAnchor);if(c.dominantBaseline)e.setAttribute('dominant-baseline',c.dominantBaseline);if(!e.getAttribute('fill')||e.getAttribute('fill').includes('currentColor'))e.setAttribute('fill',c.fill&&c.fill!=='none'?c.fill:c.color);if(e.getAttribute('stroke')&&e.getAttribute('stroke')!=='none'){e.setAttribute('paint-order','stroke fill');e.setAttribute('stroke-linejoin','round')}}
+    else{if(!e.getAttribute('fill')&&c.fill)e.setAttribute('fill',c.fill);if(!e.getAttribute('stroke')&&c.stroke&&c.stroke!=='none')e.setAttribute('stroke',c.stroke);if(!e.getAttribute('stroke-width')&&c.strokeWidth&&c.strokeWidth!=='1px')e.setAttribute('stroke-width',c.strokeWidth);if(!e.getAttribute('stroke-dasharray')&&c.strokeDasharray&&c.strokeDasharray!=='none')e.setAttribute('stroke-dasharray',c.strokeDasharray);if(!e.getAttribute('opacity')&&c.opacity&&c.opacity!=='1')e.setAttribute('opacity',c.opacity)}});
+   const xml=new XMLSerializer().serializeToString(cl);const im=new Image();
+   im.onload=()=>{try{const cv=document.createElement('canvas');cv.width=pxW;cv.height=pxH;const cx=cv.getContext('2d');cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(im,0,0,pxW,pxH);const out=document.createElement('img');out.src=cv.toDataURL('image/png');out.width=w;out.height=h;out.style.width=w+'px';out.style.height=h+'px';out.style.maxWidth='100%';out.style.display='block';res(out)}catch(_){res(null)}};
+   im.onerror=()=>res(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
+  }catch(_){res(null)}});
+  const cap=async(el,bg)=>{
+   const sc=Math.max(1.85,Math.min(2.85,13600/Math.max(1,el.scrollHeight)));
+   const swaps=[];
+   for(const sv of [...el.querySelectorAll('svg')]){
+    const r=sv.getBoundingClientRect();if(r.width<24||r.height<20)continue;
+    const im=await khRasterSvg(sv,sc);
+    if(im&&sv.parentNode){sv.parentNode.insertBefore(im,sv);const pd=sv.style.display;sv.style.display='none';swaps.push([sv,im,pd])}
+   }
+   try{
+    return await html2canvas(el,{scale:sc,backgroundColor:bg,logging:false,useCORS:true,imageTimeout:0,scrollX:0,scrollY:0,ignoreElements:ignoreEl});
+   }finally{
+    for(const [sv,im,pd] of swaps){im.remove();sv.style.display=pd}
+   }
+  };
 
   const secs=[...document.querySelectorAll('main section.band:not(.rel):not([data-no-pdf])')].filter(x=>x.offsetHeight>0);
   const units=[];
@@ -413,12 +455,12 @@ const pdfSave=async btn=>{if(btn._busy)return;btn._busy=1;const t0=btn.textConte
    for(let j=0;j<items.length;j++){
     const {cv,k,hmm}=items[j];
     if(hmm<=PH-BOT-y){
-     pdf.addImage(cv.toDataURL('image/png'),'PNG',M,y,CW,hmm,undefined,'FAST');
+     pdf.addImage(cv.toDataURL('image/png'),'PNG',M,y,CW,hmm,undefined,'MEDIUM');
      y+=hmm+1.8;continue;
     }
     if(hmm<=UH){
      pdf.addPage();page++;addRunningHeader(page);y=TOP;
-     pdf.addImage(cv.toDataURL('image/png'),'PNG',M,y,CW,hmm,undefined,'FAST');
+     pdf.addImage(cv.toDataURL('image/png'),'PNG',M,y,CW,hmm,undefined,'MEDIUM');
      y+=hmm+1.8;continue;
     }
     let off=0;
@@ -426,9 +468,9 @@ const pdfSave=async btn=>{if(btn._busy)return;btn._busy=1;const t0=btn.textConte
      let room=PH-BOT-y;if(room<35){pdf.addPage();page++;addRunningHeader(page);y=TOP;room=UH}
      const ph=Math.min(cv.height-off,Math.floor(room/k));
      const c=document.createElement('canvas');c.width=cv.width;c.height=ph;
-     const cx=c.getContext('2d');cx.fillStyle=u.bg;cx.fillRect(0,0,c.width,ph);
+     const cx=c.getContext('2d');cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.fillStyle=u.bg;cx.fillRect(0,0,c.width,ph);
      cx.drawImage(cv,0,off,cv.width,ph,0,0,cv.width,ph);
-     pdf.addImage(c.toDataURL('image/png'),'PNG',M,y,CW,ph*k,undefined,'FAST');
+     pdf.addImage(c.toDataURL('image/png'),'PNG',M,y,CW,ph*k,undefined,'MEDIUM');
      y+=ph*k+1.8;off+=ph;
      if(off<cv.height){pdf.addPage();page++;addRunningHeader(page);y=TOP}
     }
@@ -462,7 +504,7 @@ const pdfSave=async btn=>{if(btn._busy)return;btn._busy=1;const t0=btn.textConte
  }
 };
 const pdfInit=()=>{if(!document.querySelector('main section.band'))return;const mk=()=>{const b=document.createElement('button');b.type='button';b.className='csvdl pdfb';b.textContent='PDF indir';b.addEventListener('click',()=>pdfSave(b));return b};
- const mkPrint=()=>{const b=document.createElement('button');b.type='button';b.className='csvdl pdfpr';b.textContent='Yazdır (Vektörel PDF)';b.addEventListener('click',()=>window.print());return b};
+ const mkPrint=()=>{const b=document.createElement('button');b.type='button';b.className='csvdl pdfpr';b.textContent='Yazdır (Vektörel PDF)';b.title='Sonsuz yakınlaştırmalı vektörel PDF için Yazdır penceresinde PDF olarak kaydet seçin';b.addEventListener('click',()=>{const r=document.documentElement,ot=r.dataset.theme,oc=r.style.colorScheme;let done=0;const rst=()=>{if(done)return;done=1;if(ot)r.dataset.theme=ot;else delete r.dataset.theme;r.style.colorScheme=oc};r.dataset.theme='light';r.style.colorScheme='light';addEventListener('afterprint',rst,{once:true});setTimeout(()=>{window.print();setTimeout(rst,400)},80)});return b};
  const mkShare=()=>{const b=document.createElement('button');b.type='button';b.className='csvdl shareb';b.textContent='Linki kopyala';b.addEventListener('click',async()=>{const u=location.href;try{await navigator.clipboard.writeText(u);b.textContent='✓ Kopyalandı'}catch(e){const ta=document.createElement('textarea');ta.value=u;document.body.append(ta);ta.select();try{document.execCommand('copy');b.textContent='✓ Kopyalandı'}catch(_){b.textContent='Kopyalanamadı'}ta.remove()}setTimeout(()=>{b.textContent='Linki kopyala'},2000)});return b};
  const dek=document.querySelector('main section .dek');if(dek){const u=dek.parentElement.querySelector('.upd');if(u){const sep=document.createElement('span');sep.className='pdfsep';sep.textContent=' · ';u.append(sep,mk(),' ',mkPrint(),' ',mkShare())}else{const p=document.createElement('p');p.className='upd pdfrow';p.append(mk(),' ',mkPrint(),' ',mkShare());dek.after(p)}}
  const fp=document.querySelector('footer p:last-child');if(fp){const b=mk();b.classList.add('fpdf');fp.append(' ',b)}};
