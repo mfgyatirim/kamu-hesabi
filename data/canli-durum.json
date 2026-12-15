@@ -1,17 +1,17 @@
 {
-  "checked_at": "2026-12-15T10:50:53.359Z",
+  "checked_at": "2026-12-15T12:33:55.572Z",
   "fx": {
     "ok": true,
     "status": 200,
     "url": "https://www.tcmb.gov.tr/kurlar/today.xml",
-    "tarih": "14.12.2026",
+    "tarih": "15.12.2026",
     "USD": {
-      "buying": 51.1383,
-      "selling": 51.2305
+      "buying": 51.1632,
+      "selling": 51.2554
     },
     "EUR": {
-      "buying": 55.053,
-      "selling": 55.1522
+      "buying": 54.9301,
+      "selling": 55.029
     }
   },
   "sources": {
@@ -19,13 +19,111 @@
       "ok": true,
       "status": 200,
       "url": "https://muhasebat.hmb.gov.tr/merkezi-yonetim-butce-istatistikleri",
-      "links": []
+      "api_url": "https://muhasebat.hmb.gov.tr/portal/v2/pages?slug=merkezi-yonetim-butce-istatistikleri",
+      "year": "2026",
+      "ids": {
+        "denge": "4026",
+        "gelir": "4027",
+        "gider": "4028"
+      },
+      "denge_xls_url": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Konsolide-Butce-Denge-Tablosu-c999e78fa1cae302.xls",
+      "links": [
+        {
+          "text": "Merkezi Yönetim Konsolide Bütçe Denge Tablosu",
+          "href": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Konsolide-Butce-Denge-Tablosu-c999e78fa1cae302.xls",
+          "category": "denge"
+        },
+        {
+          "text": "Merkezi Yönetim Konsolide Bütçe Denge Tablosu (Önceki Yılla Karşılaştırmalı)",
+          "href": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Konsolide-Butce-Denge-Tablosu-Onceki-Yilla-Karsilastirmali-8956c88f36170824.xls",
+          "category": "denge"
+        },
+        {
+          "text": "Merkezi Yönetim Bütçe Gelirleri Ay İçi Tahsilatları (Detay2)",
+          "href": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Butce-Gelirleri-Ay-Ici-Tahsilatlari-Detay2-69bc67c278ebf81b.xls",
+          "category": "gelir"
+        },
+        {
+          "text": "Merkezi Yönetim Bütçe Giderleri Gerçekleşmeleri Eko_Fonk",
+          "href": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Butce-Giderleri-Gerceklesmeleri-Eko_Fonk-09498170d3e8e018.xls",
+          "category": "gider"
+        },
+        {
+          "text": "Merkezi Yönetim Bütçe Giderleri Ay İçi Gerçekleşmeleri Fkod3",
+          "href": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Butce-Giderleri-Ay-Ici-Gerceklesmeleri-Fkod3-2fbc2314beb855fb.xls",
+          "category": "gider"
+        },
+        {
+          "text": "Merkezi Yönetim Bütçe Giderleri Ay İçi Gerçekleşmeleri Ekod4",
+          "href": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Butce-Giderleri-Ay-Ici-Gerceklesmeleri-Ekod4-0fc50bcdfa104017.xls",
+          "category": "gider"
+        },
+        {
+          "text": "Merkezi Yönetim Bütçe Giderleri Ay İçi Gerçekleşmeleri Detay2",
+          "href": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Butce-Giderleri-Ay-Ici-Gerceklesmeleri-Detay2-4cd93c9546342cac.xls",
+          "category": "gider"
+        },
+        {
+          "text": "Merkezi Yönetim Bütçe Giderleri Ay İçi Gerçekleşmeleri (Program Sınıflandırması)",
+          "href": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Butce-Giderleri-Ay-Ici-Gerceklesmeleri-Program-Siniflandirmasi-b9ff8ee0f4cea812.xls",
+          "category": "gider"
+        }
+      ]
     },
     "hmb_kamu_finansmani": {
       "ok": true,
       "status": 200,
       "url": "https://www.hmb.gov.tr/kamu-finansmani-istatistikleri",
-      "links": []
+      "links": [
+        {
+          "text": "Merkezi Yönetim Borç Stoku Döviz-Faiz Yapısı",
+          "href": "https://ms.hmb.gov.tr/uploads/2026/11/Merkezi_Yonetim_Borc_Stoku_Doviz-Faiz_Yapisi-b5b50d03c8e6b160.xls"
+        },
+        {
+          "text": "",
+          "href": "https://ms.hmb.gov.tr/uploads/2026/11/Merkezi_Yonetim_Borc_Stoku_Doviz-Faiz_Yapisi-b5b50d03c8e6b160.xls"
+        },
+        {
+          "text": "",
+          "href": "https://ms.hmb.gov.tr/uploads/2024/08/Merkezi-Yonetim-Doviz-Faiz-Yapisi.pdf"
+        },
+        {
+          "text": "Merkezi Yönetim Borç Stoku Enstrüman Dağılımı",
+          "href": "https://ms.hmb.gov.tr/uploads/2026/11/Merkezi_Yonetim_Borc_Stoku_Enstruman_Dagilimi-4cea02a8dae69f33.xls"
+        },
+        {
+          "text": "",
+          "href": "https://ms.hmb.gov.tr/uploads/2026/11/Merkezi_Yonetim_Borc_Stoku_Enstruman_Dagilimi-4cea02a8dae69f33.xls"
+        },
+        {
+          "text": "",
+          "href": "https://ms.hmb.gov.tr/uploads/2024/08/Merkezi-Yonetim-Borc-Stokunun-Enstruman-Dagilimi.pdf"
+        },
+        {
+          "text": "Merkezi Yönetim Borç Stokunun Vadeye Kalan Ortalama Süresi",
+          "href": "https://ms.hmb.gov.tr/uploads/2026/11/Merkezi_Yonetim_Borc_Stokunun_Vadeye_Kalan_Ortalama_Suresi-21ebdb64e7ddf4d6.xls"
+        },
+        {
+          "text": "",
+          "href": "https://ms.hmb.gov.tr/uploads/2026/11/Merkezi_Yonetim_Borc_Stokunun_Vadeye_Kalan_Ortalama_Suresi-21ebdb64e7ddf4d6.xls"
+        },
+        {
+          "text": "",
+          "href": "https://ms.hmb.gov.tr/uploads/2024/08/Merkezi-Yonetim-Vadeye-Kalan-Ortalama-Suresi.pdf"
+        },
+        {
+          "text": "Merkezi Yönetim Borç Servisi",
+          "href": "https://ms.hmb.gov.tr/uploads/2026/01/Merkezi_Yonetim_Borc_Servisi-0a66feb4c7adb40c.xlsx"
+        },
+        {
+          "text": "",
+          "href": "https://ms.hmb.gov.tr/uploads/2026/01/Merkezi_Yonetim_Borc_Servisi-0a66feb4c7adb40c.xlsx"
+        },
+        {
+          "text": "",
+          "href": "https://ms.hmb.gov.tr/uploads/2024/08/Merkezi-Yonetim-Borc-Servisi-2.pdf"
+        }
+      ]
     },
     "tuik_enflasyon": {
       "ok": true,
