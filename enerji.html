@@ -25,7 +25,7 @@
 <meta name="twitter:description" content="Devlet, konutlara satılan elektriği ve doğalgazı maliyetinin altında fiyatlıyor. Aradaki farkı kamu şirketleri BOTAŞ ve EÜAŞ üstleniyor; bütçe de bu farkı…">
 <meta name="twitter:image" content="https://mfgyatirim.github.io/kamu-hesabi/og-card.png">
 <!-- SEO:END -->
-<link rel="stylesheet" href="site.css?v=20261215e1">
+<link rel="stylesheet" href="site.css?v=20261215e2">
 </head>
 <body>
 <header class="mast band">
@@ -111,7 +111,7 @@
   <div class="g2e blk">
    <div>
     <h3>Hane başına aylık örtük enerji desteği (Nisan 2026 sonrası tarifeler)</h3>
-    <div class="tw"><table id="tHane" class="lastnum" style="min-width:520px"><thead><tr><th>Hane tüketim profili</th><th class="num">Vatandaş<br>faturası</th><th class="num">Gerçek<br>maliyet*</th><th class="num">Aylık örtük<br>devlet desteği</th><th class="num">Devlet<br>payı</th></tr></thead><tbody></tbody></table></div>
+    <div class="tw"><table id="tHane" class="lastnum"><thead><tr><th>Hane tüketim profili</th><th class="num">Vatandaş<br>faturası</th><th class="num">Gerçek<br>maliyet*</th><th class="num">Aylık örtük<br>devlet desteği</th><th class="num">Devlet<br>payı</th></tr></thead><tbody></tbody></table></div>
     <p class="src">Elektrikte Nisan 2026 sonrası 100 kWh = 323,8 TL (EPDK) ve %55 devlet payı (Enerji Bakanı beyanı); doğalgazda 1. kademe ~12,95 TL/m³ perakende ve %64 devlet payı üzerinden hesaplanmıştır (hesap). *1 Ocak 2027'de yıllık 3.000 kWh (~250 kWh/ay) üstü elektrik aboneleri (yaklaşık 6,5 milyon hane) sübvansiyonsuz "son kaynak" tarifesine geçiyor.</p>
    </div>
    <div data-no-pdf>
@@ -343,9 +343,9 @@
 </section>
 </main>
 
-<footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Veriler HMB, SBB, TÜİK, TCMB, SGK ve Sayıştay'ın resmî yayınlarından derlenmiştir. Rakamlar 13 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="karne.html">Bütçe karnesi</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a> · <a href="https://github.com/mfgyatirim/kamu-hesabi/issues/new" target="_blank" rel="noopener">Hata bildir / Veri öner</a>.</p></div></footer>
+<footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Veriler HMB, SBB, TÜİK, TCMB, SGK ve Sayıştay'ın resmî yayınlarından derlenmiştir. Rakamlar 14 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="karne.html">Bütçe karnesi</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a> · <a href="https://github.com/mfgyatirim/kamu-hesabi/issues/new" target="_blank" rel="noopener">Hata bildir / Veri öner</a>.</p></div></footer>
 <div id="tip" role="status"></div>
-<script src="kh.js?v=20261215e1"></script>
+<script src="kh.js?v=20261215e2"></script>
 <script>
 {
 const {$,nf,esc,card,rows,svgCols,svgLines,stackBar,srcs,svgPN,dumb}=KH;
@@ -424,7 +424,7 @@ const renderEnSim=()=>{
  const cpiE=2.2*hikeE/100,cpiG=1.9*hikeG/100,cpiTot=cpiE+cpiG;
  const billAdd=Math.round(950*cE/100+2302*cG/100);
  $('enSimCards').innerHTML=[
-  card('2027 bütçe tasarrufu',nf(savTot,0)+' mr TL',`GSYH'nin %${nf(gdpPct,2)}'si (EÜAŞ ${nf(savE,0)} + BOTAŞ ${nf(savG,0)})`),
+  card('2027 bütçe tasarrufu',nf(savTot,0)+' mr TL',`GSYH'nin %${nf(gdpPct,2)}${(v=>{const f=Math.round((v%1)*100),d=f%10;if(!f)return"'ı";if(d)return({1:"'i",2:"'si",3:"'ü",4:"'ü",5:"'i",6:"'sı",7:"'si",8:"'i",9:"'u"})[d];return({10:"'u",20:"'si",30:"'u",40:"'ı",50:"'si",60:"'ı",70:"'i",80:"'i",90:"'ı"})[f]})(gdpPct)} (EÜAŞ ${nf(savE,0)} + BOTAŞ ${nf(savG,0)})`),
   card('TÜFE ilk tur etkisi','+'+nf(cpiTot,2)+' puan',`Elektrik +${nf(cpiE,2)} · Gaz +${nf(cpiG,2)} (dolaylı hariç)`),
   card('Kalan enerji görev zararı',nf(rem,0)+' mr TL','Baz 2027 enerji görev yükü: ~615 mr TL'),
   card('Ortalama hane ek faturası','+'+nf(billAdd)+' TL/ay',`Elektrik +%${nf(hikeE,0)} · Doğalgaz +%${nf(hikeG,0)}`)
