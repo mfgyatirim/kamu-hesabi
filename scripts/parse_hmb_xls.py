@@ -98,7 +98,7 @@ def to_float(val: object) -> float | None:
 
 def detect_unit_divisor(sheet: xlrd.sheet.Sheet) -> tuple[float, str]:
     for r in range(min(15, sheet.nrows)):
-        for c in range(min(18, sheet.ncols)):
+        for c in range(min(22, sheet.ncols)):
             raw = str(sheet.cell_value(r, c) or "").strip()
             if not raw:
                 continue
@@ -118,25 +118,31 @@ def find_header_row(sheet: xlrd.sheet.Sheet):
     best = None
     for r in range(min(30, sheet.nrows)):
         month_cols = {}
-        total_col = None
+        total_candidates = []
         for c in range(sheet.ncols):
             n = norm_tr(sheet.cell_value(r, c))
             if not n:
                 continue
+            matched_month = False
             for mn in NORM_MONTH_NAMES:
                 if n == mn or re.match(rf"^{mn}(?:\b|\s|\()", n):
                     if mn not in month_cols:
                         month_cols[mn] = c
-            if (
+                    matched_month = True
+                    break
+            if not matched_month and (
                 any(k in n for k in ["TOPLAM", "KUMULATIF", "OCAK-KASIM", "OCAK - KASIM", "OCAK-ARALIK", "GERCEKLESME TOPLAMI"])
                 and "ODENEK" not in n
                 and "HEDEF" not in n
                 and "ONCEKI" not in n
+                and "TAHMIN" not in n
+                and "ORAN" not in n
+                and "%" not in n
             ):
-                total_col = c
+                total_candidates.append(c)
         if len(month_cols) >= 3:
             if best is None or len(month_cols) > len(best[1]):
-                best = (r, month_cols, total_col)
+                best = (r, month_cols, total_candidates)
     return best
 
 
@@ -144,17 +150,30 @@ def match_metric(label: str) -> str | None:
     if not label:
         return None
     cl = clean_label(label)
-    if "FAIZ HARIC" in cl and ("GIDER" in cl or cl == "FAIZ HARIC"):
+    if "FAIZ HARIC" in cl and ("GIDER" in cl or "HARCAMA" in cl or cl == "FAIZ HARIC"):
         return "faiz_haric"
-    if ("BUTCE GIDERLERI" in cl or "TOPLAM GIDERLER" in cl or cl == "GIDERLER") and "FAIZ HARIC" not in cl and "GENEL BUTCE" not in cl and "OZEL BUTCE" not in cl:
+    if (
+        "BUTCE GIDERLERI" in cl
+        or "TOPLAM GIDERLER" in cl
+        or "TOPLAM HARCAMA" in cl
+        or cl in {"GIDERLER", "HARCAMALAR"}
+    ) and "FAIZ HARIC" not in cl and "GENEL BUTCE" not in cl and "OZEL BUTCE" not in cl:
         return "gider"
     if cl.startswith("PERSONEL GIDERLERI") or cl == "PERSONEL GIDERLERI":
         return "personel"
     if cl.startswith("CARI TRANSFERLER") or cl == "CARI TRANSFERLER":
         return "cari_transfer"
-    if (cl.startswith("FAIZ GIDERLERI") or cl == "FAIZ GIDERLERI" or cl == "FAIZ") and "HARIC" not in cl and "DISI" not in cl:
+    if (
+        cl.startswith("FAIZ GIDERLERI")
+        or cl.startswith("FAIZ HARCAMA")
+        or cl in {"FAIZ GIDERLERI", "FAIZ HARCAMALARI", "FAIZ"}
+    ) and "HARIC" not in cl and "DISI" not in cl:
         return "faiz"
-    if ("BUTCE GELIRLERI" in cl or "TOPLAM GELIRLER" in cl or cl == "GELIRLER") and "GENEL BUTCE" not in cl and "OZEL BUTCE" not in cl and "VERGI" not in cl and "DISI" not in cl:
+    if (
+        "BUTCE GELIRLERI" in cl
+        or "TOPLAM GELIRLER" in cl
+        or cl == "GELIRLER"
+    ) and "GENEL BUTCE" not in cl and "OZEL BUTCE" not in cl and "VERGI" not in cl and "DISI" not in cl:
         return "gelir"
     if (cl.startswith("VERGI GELIRLERI") or cl == "VERGI GELIRLERI") and "DISI" not in cl and "MAHALLI" not in cl:
         return "vergi"
@@ -188,7 +207,7 @@ def main() -> int:
         with urllib.request.urlopen(req, timeout=25) as resp:
             raw_bytes = resp.read()
     except Exception as exc:
-        print(f"HMB .xls indirme uyarısı (atlaniyor): {exc}")
+        print(f"HMB .xls indirme uyarısı (atlanıyor): {exc}")
         return 0
 
     wb = xlrd.open_workbook(file_contents=raw_bytes)
@@ -201,16 +220,13 @@ def main() -> int:
             break
 
     if not target:
-        print("Uygun ay başlık satırı bulunamadı; sayfa örnekleri:")
-        for idx in range(min(2, wb.nsheets)):
-            sh = wb.sheet_by_index(idx)
-            for rr in range(min(15, sh.nrows)):
-                print(sh.name, rr, [str(sh.cell_value(rr, cc) or "").strip() for cc in range(min(10, sh.ncols))])
+        print("Uygun ay başlık satırı bulunamadı.")
         return 0
 
-    sheet, (hdr_row, month_cols, total_col) = target
+    sheet, (hdr_row, month_cols, total_candidates) = target
     divisor, unit_raw = detect_unit_divisor(sheet)
-    print(f"Sayfa='{sheet.name}', Birim='{unit_raw}' (divisor={divisor}), BaslikSatiri={hdr_row}, Aylar={list(month_cols.keys())}, ToplamSutunu={total_col}")
+    hdr_cols = [(c, str(sheet.cell_value(hdr_row, c) or "").strip()) for c in range(sheet.ncols)]
+    print(f"Sayfa='{sheet.name}', Birim='{unit_raw}' (divisor={divisor}), BaslikSatiri={hdr_row}, Sutunlar={hdr_cols}")
 
     rows_data: dict[str, tuple[int, str]] = {}
     for r in range(hdr_row + 1, sheet.nrows):
@@ -228,11 +244,7 @@ def main() -> int:
 
     print("Eşleşen satırlar:", {k: f"r{v[0]}:{v[1]}" for k, v in rows_data.items()})
     if "gider" not in rows_data or "gelir" not in rows_data:
-        sample_rows = [
-            (r, [str(sheet.cell_value(r, c) or "").strip() for c in range(min(3, sheet.ncols))])
-            for r in range(hdr_row + 1, min(sheet.nrows, hdr_row + 45))
-        ]
-        print("UYARI: Temel satirlar eksik. Ornek satirlar:", sample_rows)
+        print("UYARI: Temel satırlar eksik.")
         return 0
 
     monthly: dict[str, dict[str, float]] = {}
@@ -259,10 +271,20 @@ def main() -> int:
         return 0
 
     latest_month = active_months[-1]
+    sum_gider = sum(monthly[m].get("gider", 0.0) for m in active_months)
+    valid_total_col = None
+    for tc in reversed(total_candidates):
+        tot_g = to_float(sheet.cell_value(rows_data["gider"][0], tc))
+        if tot_g is not None:
+            tot_g_mr = tot_g / divisor
+            if sum_gider > 0 and abs(tot_g_mr - sum_gider) / sum_gider < 0.05:
+                valid_total_col = tc
+                break
+
     ytd: dict[str, float] = {}
     for metric, (r_idx, _) in rows_data.items():
-        if total_col is not None:
-            tot_raw = to_float(sheet.cell_value(r_idx, total_col))
+        if valid_total_col is not None:
+            tot_raw = to_float(sheet.cell_value(r_idx, valid_total_col))
             if tot_raw is not None:
                 ytd[metric] = round(tot_raw / divisor, 2)
                 continue
@@ -270,6 +292,7 @@ def main() -> int:
         if vals:
             ytd[metric] = round(sum(vals), 2)
 
+    print(f"ToplamSutunuSecildi={valid_total_col} (adaylar={total_candidates})")
     print(f"Son ay: {latest_month} ({len(active_months)} ay) -> {monthly[latest_month]}")
     print(f"Kümülatif YTD -> {ytd}")
 
@@ -281,6 +304,7 @@ def main() -> int:
         "latest_month": latest_month,
         "months_count": len(active_months),
         "parsed_rows_count": len(rows_data),
+        "ytd_source": f"col_{valid_total_col}" if valid_total_col is not None else "sum_monthly",
         "ytd": ytd,
         "monthly": monthly,
     }
