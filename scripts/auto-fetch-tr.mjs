@@ -22,6 +22,16 @@ async function fetchText(url) {
   return { status: res.status, ok: res.ok, text };
 }
 
+async function fetchJson(url) {
+  const { status, ok, text } = await fetchText(url);
+  if (!ok) return { status, ok, data: null };
+  try {
+    return { status, ok, data: JSON.parse(text) };
+  } catch (err) {
+    return { status, ok: false, error: "JSON parse hatası: " + (err?.message || err), data: null };
+  }
+}
+
 function stripTags(s) {
   return String(s || "")
     .replace(/<[^>]+>/g, " ")
@@ -31,7 +41,7 @@ function stripTags(s) {
     .trim();
 }
 
-function extractLinks(html, baseUrl, reFilter, limit = 12) {
+function extractLinks(html, baseUrl, reFilter, limit = 20, category = null) {
   const out = [];
   const seen = new Set();
   const re = /<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
@@ -43,11 +53,13 @@ function extractLinks(html, baseUrl, reFilter, limit = 12) {
     try {
       href = new URL(href, baseUrl).href;
     } catch {}
-    if (!reFilter.test(text + " " + href)) continue;
-    const key = href + "|" + text;
+    if (reFilter && !reFilter.test(text + " " + href)) continue;
+    const key = (category || "") + "|" + href + "|" + text;
     if (seen.has(key)) continue;
     seen.add(key);
-    out.push({ text: text.slice(0, 180), href });
+    const item = { text: text.slice(0, 180), href };
+    if (category) item.category = category;
+    out.push(item);
     if (out.length >= limit) break;
   }
   return out;
@@ -82,6 +94,105 @@ async function fetchTcmbFx() {
   }
 }
 
+function parseMuhasebatTreeIds(renderedHtml) {
+  const fallback = { year: "2026", denge: "4026", gelir: "4027", gider: "4028" };
+  if (!renderedHtml) return fallback;
+
+  const years = [];
+  const yRe = /data-name="(20\d{2})\s+Merkezi Yönetim Konsolide Bütçe İstatistikleri"[^>]*data-id="(\d+)"/gi;
+  let ym;
+  while ((ym = yRe.exec(renderedHtml)) !== null) {
+    years.push({ year: Number(ym[1]), id: ym[2], idx: ym.index });
+  }
+  if (years.length === 0) return fallback;
+
+  years.sort((a, b) => b.year - a.year);
+  const chosen = years[0];
+  const nextYear = years.find((y) => y.idx > chosen.idx);
+  const slice = renderedHtml.slice(chosen.idx, nextYear ? nextYear.idx : chosen.idx + 3000);
+
+  const findId = (namePattern, fb) => {
+    const m = slice.match(new RegExp(`data-name="([^"]*${namePattern}[^"]*)"[^>]*data-id="(\\d+)"`, "i"));
+    return m ? m[2] : fb;
+  };
+
+  return {
+    year: String(chosen.year),
+    denge: findId("Bütçe Dengesi", fallback.denge),
+    gelir: findId("Bütçe Gelir", fallback.gelir),
+    gider: findId("Bütçe Gider", fallback.gider),
+  };
+}
+
+async function fetchMuhasebatButce() {
+  const pageUrl = "https://muhasebat.hmb.gov.tr/merkezi-yonetim-butce-istatistikleri";
+  const apiUrl = "https://muhasebat.hmb.gov.tr/portal/v2/pages?slug=merkezi-yonetim-butce-istatistikleri";
+  try {
+    const { status, ok, data } = await fetchJson(apiUrl);
+    if (!ok || !Array.isArray(data) || !data[0]?.content?.rendered) {
+      return { ok: false, status, url: pageUrl, api_url: apiUrl, links: [] };
+    }
+
+    const ids = parseMuhasebatTreeIds(data[0].content.rendered);
+    const endpoints = [
+      { category: "denge", name: "Bütçe Dengesi", id: ids.denge },
+      { category: "gelir", name: "Bütçe Gelir Tabloları", id: ids.gelir },
+      { category: "gider", name: "Bütçe Gider Tabloları", id: ids.gider },
+    ];
+
+    const filesResults = await Promise.all(
+      endpoints.map(async (ep) => {
+        const u = `https://muhasebat.hmb.gov.tr/portal/v2/files?name=${encodeURIComponent(ep.name)}&id=${ep.id}`;
+        const res = await fetchJson(u);
+        const contentHtml = res?.data?.content || "";
+        return extractLinks(contentHtml, "https://muhasebat.hmb.gov.tr", /\.xlsx?/i, 15, ep.category);
+      })
+    );
+
+    const links = filesResults.flat();
+    const dengeLinks = links.filter((l) => l.category === "denge");
+    const preferredDenge =
+      dengeLinks.find(
+        (l) => /Merkezi-Yonetim-Konsolide-Butce-Denge-Tablosu/i.test(l.href) && !/Onceki-Yilla|Karsilastirmali/i.test(l.href)
+      ) ||
+      dengeLinks.find((l) => /Denge/i.test(l.text + " " + l.href)) ||
+      dengeLinks[0] ||
+      null;
+
+    return {
+      ok: links.length > 0,
+      status,
+      url: pageUrl,
+      api_url: apiUrl,
+      year: ids.year,
+      ids: { denge: ids.denge, gelir: ids.gelir, gider: ids.gider },
+      denge_xls_url: preferredDenge ? preferredDenge.href : null,
+      links,
+    };
+  } catch (err) {
+    return { ok: false, url: pageUrl, api_url: apiUrl, error: err?.message || String(err), links: [] };
+  }
+}
+
+async function fetchHmbKamuFinansmani() {
+  const url = "https://www.hmb.gov.tr/kamu-finansmani-istatistikleri";
+  try {
+    const { status, ok, text } = await fetchText(url);
+    if (!ok) return { ok: false, status, url, links: [] };
+    let links = extractLinks(text, url, /202[67]|nakit|borç|borc|finansman|\.xlsx?|\.pdf/i, 12);
+    if (links.length === 0) {
+      const api = await fetchJson("https://www.hmb.gov.tr/portal/v2/pages?slug=kamu-finansmani-istatistikleri");
+      const rendered = Array.isArray(api?.data) ? api.data[0]?.content?.rendered || "" : "";
+      if (rendered) {
+        links = extractLinks(rendered, url, /202[67]|nakit|borç|borc|finansman|\.xlsx?|\.pdf/i, 12);
+      }
+    }
+    return { ok: true, status, url, links };
+  } catch (err) {
+    return { ok: false, url, error: err?.message || String(err), links: [] };
+  }
+}
+
 async function fetchSourceLinks(url, reFilter, limit = 12) {
   try {
     const { status, ok, text } = await fetchText(url);
@@ -103,16 +214,8 @@ async function main() {
 
   const [fx, muhasebat, hmbKamu, tuikEnflasyon] = await Promise.all([
     fetchTcmbFx(),
-    fetchSourceLinks(
-      "https://muhasebat.hmb.gov.tr/merkezi-yonetim-butce-istatistikleri",
-      /202[67]|bütçe|butce|\.xlsx?|\.pdf/i,
-      12
-    ),
-    fetchSourceLinks(
-      "https://www.hmb.gov.tr/kamu-finansmani-istatistikleri",
-      /202[67]|nakit|borç|borc|finansman|\.xlsx?|\.pdf/i,
-      12
-    ),
+    fetchMuhasebatButce(),
+    fetchHmbKamuFinansmani(),
     fetchSourceLinks(
       "https://data.tuik.gov.tr/Kategori/GetKategori?p=Enflasyon-ve-Fiyat-106",
       /Tüketici Fiyat|Enflasyon|202[67]|Bulten|HaberBultenleri/i,
@@ -144,7 +247,7 @@ async function main() {
       ...newPayload,
     };
     fs.writeFileSync(OUT_PATH, JSON.stringify(out, null, 2) + "\n", "utf8");
-    console.log("data/canli-durum.json guncellendi.");
+    console.log("data/canli-durum.json guncellendi. denge_xls_url =", out.sources.muhasebat_butce?.denge_xls_url);
   } else {
     console.log("Veri degisikligi yok; data/canli-durum.json degistirilmedi.");
   }
