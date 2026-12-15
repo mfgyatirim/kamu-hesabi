@@ -965,9 +965,300 @@ document.querySelectorAll('.mainnav details').forEach(d=>d.addEventListener('tog
     });
   };
 
+  /* 2 Saatlik Otomatik Canlı Veri Hidrasyonu (data/hmb-aylik.json → 64 sayfanın tamamı)
+     GitHub Actions yeni HMB Muhasebat / Borç / TÜİK TÜFE / TCMB FX verisini işlediğinde
+     elle HTML düzenlemeden tüm sayfaları anında günceller. */
+  const initLiveHmbSync=()=>{
+    const BAKED_KEY=202611,BAKED_CPI='2026-11',BAKED_BORC='2026 Ekim';
+    const SIM=/[?&]sim_live=1(?:&|$)/.test(location.search);
+    const AY_CASE={OCAK:'Ocak',ŞUBAT:'Şubat',MART:'Mart',NİSAN:'Nisan',MAYIS:'Mayıs',HAZİRAN:'Haziran',TEMMUZ:'Temmuz',AĞUSTOS:'Ağustos',EYLÜL:'Eylül',EKİM:'Ekim',KASIM:'Kasım',ARALIK:'Aralık'};
+    const AY_KISA={OCAK:'Oca',ŞUBAT:'Şub',MART:'Mar',NİSAN:'Nis',MAYIS:'May',HAZİRAN:'Haz',TEMMUZ:'Tem',AĞUSTOS:'Ağu',EYLÜL:'Eyl',EKİM:'Eki',KASIM:'Kas',ARALIK:'Ara'};
+    const AY_SIRA=['OCAK','ŞUBAT','MART','NİSAN','MAYIS','HAZİRAN','TEMMUZ','AĞUSTOS','EYLÜL','EKİM','KASIM','ARALIK'];
+    const normK=s=>String(s||'').toLocaleUpperCase('tr-TR').replace(/[İI]/g,'I').replace(/Ğ/g,'G').replace(/Ü/g,'U').replace(/Ş/g,'S').replace(/Ö/g,'O').replace(/Ç/g,'C').replace(/[^A-Z0-9]+/g,' ').trim();
+    const fmtMr=v=>v==null?'–':Math.abs(v)>=1000?nf(v/1000,2)+' tr TL':nf(v,Math.abs(v)<10?2:1)+' mr TL';
+    const fmtSgnMr=v=>v==null?'–':(v>=0?'+':'−')+(Math.abs(v)>=1000?nf(Math.abs(v)/1000,2)+' tr TL':nf(Math.abs(v),1)+' mr TL');
+    const fmtPct=(a,b)=>a!=null&&b>0?'%'+nf(a/b*100,1):null;
+    const fmtYoy=(a,p)=>a!=null&&p>0?(a>=p?'+':'−')+'%'+nf(Math.abs((a/p-1)*100),1):null;
+
+    fetch('data/hmb-aylik.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
+      if(!d||!d.ytd)return;
+      window.KH_LIVE=d;
+      try{document.dispatchEvent(new CustomEvent('kh:live',{detail:d}))}catch(e){}
+      const yrNum=Number(d.year)||0,mCnt=Number(d.months_count)||0;
+      const liveKey=yrNum*100+mCnt;
+      const budNew=SIM||(liveKey>BAKED_KEY);
+      const borcNew=SIM||Boolean(d.borc&&d.borc.vade_label&&d.borc.vade_label!==BAKED_BORC);
+      const cpiNew=SIM||Boolean(d.live_macro&&d.live_macro.cpi_period&&d.live_macro.cpi_period>BAKED_CPI);
+      if(!budNew&&!borcNew&&!cpiNew)return;
+
+      const ayUp=String(d.latest_month||'').toLocaleUpperCase('tr-TR');
+      const ayAd=AY_CASE[ayUp]||d.latest_month||'Son Ay';
+      const ayKisa=AY_KISA[ayUp]||ayAd.slice(0,3);
+      const donem=mCnt===12?`${yrNum} Tam Yıl`:mCnt===1?`Ocak ${yrNum}`:`Ocak–${ayAd} ${yrNum}`;
+      const donemKisa=mCnt===12?`${yrNum} Tam Yıl`:mCnt===1?`Oca ${yrNum}`:`Oca–${ayKisa} ${yrNum}`;
+      const pIso=(d.parsed_at||'').slice(0,10)||'2026-12-15';
+      const pTr=fmtTrDate(pIso);
+      const y=d.ytd,b=d.bud||{},py=d.prev_ytd||{};
+      const lastM=(d.monthly&&d.monthly[d.latest_month])||{};
+      const sgkYtd=y.sgk_primi!=null?y.sgk_primi:Math.max(0,+(y.faiz_haric-y.personel-y.mal_hizmet-y.cari_transfer-y.sermaye-y.sermaye_transfer-y.borc_verme).toFixed(2));
+      const sgkBud=b.sgk_primi!=null?b.sgk_primi:(b.faiz_haric?Math.max(0,+(b.faiz_haric-b.personel-b.mal_hizmet-b.cari_transfer-b.sermaye-b.sermaye_transfer-b.borc_verme).toFixed(2)):0);
+
+      /* 1. Alt bilgi tarihini tüm 64 sayfada güncelle */
+      const ft=document.querySelector('footer');
+      if(ft&&/Rakamlar .*? itibarıyla/.test(ft.innerHTML)){
+        ft.innerHTML=ft.innerHTML.replace(/Rakamlar .*? itibarıyla/,`Rakamlar ${esc(pTr)} itibarıyla`);
+      }
+
+      /* 2. Üst bildirim çubuğu & zil panelini canlı veriye geçir */
+      const liveId=`live-${yrNum}-${mCnt}-${(d.borc&&d.borc.vade_label)||''}-${(d.live_macro&&d.live_macro.cpi_period)||''}`;
+      let liveTitle='',liveSum='',liveLink='karne.html',liveLinkTxt=`${ayAd} ${yrNum} Bütçe Karnesi →`;
+      if(budNew){
+        const mDengeTxt=lastM.denge!=null?`${fmtSgnMr(lastM.denge)} ${lastM.denge>=0?'Fazla':'Açık'}`:fmtSgnMr(y.denge);
+        liveTitle=`${ayAd} ${yrNum} Bütçesi (${mDengeTxt}) Otomatik İşlendi — ${donem} Canlı`;
+        liveSum=`HMB Muhasebat ${donem} (${mCnt} ay) kesin gerçekleşmeleri otomatik çekildi: gider ${fmtMr(y.gider)}${b.gider?` (${fmtPct(y.gider,b.gider)})`:''}, gelir ${fmtMr(y.gelir)}${b.gelir?` (${fmtPct(y.gelir,b.gelir)})`:''}, vergi ${fmtMr(y.vergi)}${b.vergi?` (${fmtPct(y.vergi,b.vergi)})`:''}, bütçe dengesi ${fmtSgnMr(y.denge)}, faiz dışı denge ${fmtSgnMr(y.faiz_disi_denge)}.`;
+      }else if(cpiNew){
+        const lm=d.live_macro;
+        liveTitle=`TÜİK ${lm.cpi_period} Enflasyonu (%${nf(lm.cpi_yoy,2)} Yıllık) Otomatik Güncellendi`;
+        liveSum=`TCMB / TÜİK resmî tüketici enflasyonu (${lm.cpi_period}): yıllık %${nf(lm.cpi_yoy,2)}, aylık %${nf(lm.cpi_mom,2)}. TCMB satış kurları (${lm.fx_date||'güncel'}): USD ${nf(lm.usd_sell,4)} TL, EUR ${nf(lm.eur_sell,4)} TL.`;
+        liveLink='enflasyon.html';liveLinkTxt='Enflasyon sayfasına git →';
+      }else if(borcNew){
+        const vv=d.borc.vade_vals||[];
+        liveTitle=`HMB ${d.borc.vade_label} Borç Vade Verisi Otomatik Güncellendi`;
+        liveSum=`HMB Kamu Finansmanı (${d.borc.vade_label}): ortalama kalan vade iç borçta ${nf(vv[0]||0,2)} yıl, dış borçta ${nf(vv[1]||0,2)} yıl, toplamda ${nf(vv[2]||0,2)} yıl.`;
+        liveLink='borclanma.html';liveLinkTxt='Borçlanma sayfasına git →';
+      }
+      const pop=$('khNotifPop');
+      if(pop&&liveTitle){
+        const lat=pop.querySelector('.kh-notif-latest');
+        if(lat)lat.innerHTML=`<span class="kh-notif-badge">Otomatik Canlı Senkron · ${esc(pTr)}</span><div class="kh-nt">${esc(liveTitle)}</div><p>${esc(liveSum)}</p><a href="${esc(liveLink)}">${esc(liveLinkTxt)}</a>`;
+      }
+      let seen='',dismissed='';
+      try{seen=localStorage.getItem('khNotifSeen')||'';dismissed=localStorage.getItem('khNotifBarDismissed')||''}catch(e){}
+      const dot=$('khNotifDot');if(dot&&seen!==liveId)dot.hidden=false;
+      if(dismissed!==liveId&&liveTitle){
+        let bar=$('khNewBar');
+        if(!bar){
+          const anchor=document.querySelector('.sub.band')||document.querySelector('header.mast');
+          if(anchor){bar=document.createElement('div');bar.id='khNewBar';bar.className='kh-new-bar';bar.setAttribute('role','status');anchor.after(bar)}
+        }
+        if(bar){
+          bar.innerHTML=`<div class="kh-new-inner"><span class="kh-new-pill">Canlı Veri</span><span class="kh-new-msg"><b>${esc(pTr)}:</b> ${esc(liveTitle)} <a href="${esc(liveLink)}">${esc(liveLinkTxt)}</a></span><button type="button" class="kh-new-x" aria-label="Bildirimi kapat">Kapat ×</button></div>`;
+          bar.querySelector('.kh-new-x').addEventListener('click',()=>{bar.remove();if(dot)dot.hidden=true;try{localStorage.setItem('khNotifBarDismissed',liveId);localStorage.setItem('khNotifSeen',liveId)}catch(e){}});
+        }
+      }
+
+      /* Kurum lookup yardımcısı (Türkçe duyarsız + kısa ad eşleştirme) */
+      const kIdx={};
+      Object.entries(d.kurumlar||{}).forEach(([k,v])=>{kIdx[normK(k)]={name:k,ytd:v[0]/1000,bud:v[1]/1000,ytdMn:v[0],budMn:v[1],scope:v[2]}});
+      const findK=q=>{
+        const nq=normK(q);
+        if(kIdx[nq])return kIdx[nq];
+        for(const [k,v] of Object.entries(kIdx)){if(k.includes(nq)||nq.includes(k))return v}
+        return null;
+      };
+      const mkCard=(label,val,sub,cls='')=>({label,val,sub,cls});
+      const recCard=(label,obj,opts={})=>{
+        if(!obj||obj.ytd==null)return null;
+        const parts=[];
+        if(obj.bud>0)parts.push(`Ödeneğin ${fmtPct(obj.ytd,obj.bud)}'i`);
+        if(obj.last!=null)parts.push(`${ayAd}: ${fmtMr(obj.last)}`);
+        if(obj.prev>0)parts.push(`Yıllık ${fmtYoy(obj.ytd,obj.prev)}`);
+        return mkCard(label,fmtMr(obj.ytd),parts.join(' · ')||`${donem} kesin`,opts.cls||'');
+      };
+      const kurumCard=(label,q)=>{
+        const k=findK(q);if(!k)return null;
+        const parts=[];
+        if(k.bud>0)parts.push(`Bütçenin ${fmtPct(k.ytd,k.bud)}'i (${fmtMr(k.bud)})`);
+        parts.push(`${donem} gerçekleşme`);
+        return mkCard(label,fmtMr(k.ytd),parts.join(' · '));
+      };
+      const mountLiveBox=(title,cards,footNote,anchorSel)=>{
+        const valid=(cards||[]).filter(Boolean);
+        if(!valid.length)return;
+        const old=$('khLiveBox');if(old)old.remove();
+        const sec=document.querySelector(anchorSel||'main > section:first-of-type .wrap');
+        if(!sec)return;
+        const box=document.createElement('div');
+        box.id='khLiveBox';box.className='kh-live-box';
+        box.innerHTML=`<div class="kh-live-hd"><div class="kh-live-title"><span class="kh-live-pill">Canlı Resmî Veri</span><span>${esc(title)}</span></div><span class="kh-live-meta">${esc(donem)} (${mCnt} ay) · Güncelleme: ${esc(pTr)}</span></div>`+
+          `<div class="kh-live-grid">${valid.map(c=>`<div class="kh-live-card"><div class="kl">${esc(c.label)}</div><div class="kv${c.cls?' '+c.cls:''}">${esc(c.val)}</div>${c.sub?`<div class="kd">${esc(c.sub)}</div>`:''}</div>`).join('')}</div>`+
+          `<p class="kh-live-foot"><span>${esc(footNote||'HMB Muhasebat resmî bülteninden otomatik senkronize edildi (2 saatlik kontrol).')}</span><span><a href="karne.html">Aylık Bütçe Karnesi →</a> · <a href="kurum-butce.html">231 Kurum Bütçesi →</a></span></p>`;
+        const target=sec.querySelector('#liveStrip')||sec.querySelector('#figs')||sec.querySelector('#kpiCards')||sec.querySelector('.dek')||sec.querySelector('h1');
+        if(target&&target.parentNode===sec)target.after(box);
+        else sec.prepend(box);
+      };
+
+      const page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+
+      /* 3. SAYFA-ÖZEL TAM HİDRASYON (karne, kurum-butce, universiteler) */
+      if(page==='karne.html'&&budNew){
+        const kkr=document.querySelector('#ozet .section-kicker');
+        if(kkr)kkr.textContent=`AYLIK BÜTÇE KARNESİ · ${ayAd.toUpperCase()} ${yrNum} CANLI BÜLTENİ`;
+        const h1=document.querySelector('#ozet h1');
+        if(h1)h1.textContent=`${donem} döneminde ${fmtMr(y.gider)} harcandı, ${fmtMr(y.gelir)} toplandı; bütçe dengesi ${fmtSgnMr(y.denge)}`;
+        const lm=d.live_macro||{};
+        const figs=$('figs');
+        if(figs){
+          figs.innerHTML=[
+            card(`${donem} harcama`,fmtMr(y.gider),`${b.gider?yrNum+' ödeneğinin '+fmtPct(y.gider,b.gider)+"'i · ":''}${ayAd} tek ay ${fmtMr(lastM.gider)}`),
+            card(`${donem} gelir`,fmtMr(y.gelir),`Vergi tahsilatı ${fmtMr(y.vergi)}${b.vergi?' ('+fmtPct(y.vergi,b.vergi)+')':''}`),
+            card(`${mCnt} aylık bütçe dengesi`,fmtSgnMr(y.denge),`Faiz dışı denge ${fmtSgnMr(y.faiz_disi_denge)}`),
+            card(`Faiz ödemesi, ${mCnt} ay`,fmtMr(y.faiz),`${b.faiz?'Ödeneğin '+fmtPct(y.faiz,b.faiz)+"'i · ":''}vergilerin %${nf(y.faiz/y.vergi*100,1)}'i`),
+            card(`Yıllık enflasyon (${lm.cpi_period||'TÜFE'})`,lm.cpi_yoy!=null?'%'+nf(lm.cpi_yoy,2):'%30,08',`TÜFE, TÜİK/TCMB · aylık %${nf(lm.cpi_mom||0,2)}`),
+            card(`Ortalama borç vadesi (${(d.borc&&d.borc.vade_label)||'HMB'})`,d.borc&&d.borc.vade_vals?nf(d.borc.vade_vals[2],2)+' yıl':'4,01 yıl',d.borc&&d.borc.vade_vals?`İç ${nf(d.borc.vade_vals[0],2)} yıl · Dış ${nf(d.borc.vade_vals[1],2)} yıl`:'HMB Kamu Finansmanı')
+          ].join('');
+        }
+        const mKeys=AY_SIRA.filter(k=>d.monthly&&d.monthly[k]);
+        if($('chAy')&&mKeys.length){
+          const am=mKeys.map(k=>AY_KISA[k]),av=mKeys.map(k=>d.monthly[k].gider),avgB=b.gider?b.gider/12:1581.6;
+          svgCols('chAy',am,[{n:'Harcama',c:'var(--slate)',v:av}],{f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v),ref:{v:avgB,t:`Aylık ödenek ortalaması (${nf(avgB,0)} mr)`,x:'l'},top:i=>i===av.length-1?nf(av[i],0):'',topY:i=>av[i]});
+          const ayH2=document.querySelector('#aylik h2');
+          if(ayH2)ayH2.textContent=`Aylık harcama ${ayAd}'da ${fmtMr(lastM.gider)} oldu; ${donem} döneminde ödeneğin ${fmtPct(y.gider,b.gider)||'—'} kullanıldı`;
+        }
+        if($('rKal')&&b.gider){
+          const ic=d.ekod&&d.ekod.ic_faiz;
+          const kList=[
+            ['Borç verme',y.borc_verme,b.borc_verme],
+            ic&&ic.bud>0?['İç borç faizi',ic.ytd,ic.bud]:null,
+            sgkBud>0?['SGK devlet primi',sgkYtd,sgkBud]:null,
+            ['Mal ve hizmet alımı',y.mal_hizmet,b.mal_hizmet],
+            ['Faiz giderleri (toplam)',y.faiz,b.faiz],
+            ['Personel giderleri',y.personel,b.personel],
+            ['Cari transferler',y.cari_transfer,b.cari_transfer],
+            ['Sermaye giderleri (yatırım)',y.sermaye,b.sermaye],
+            ['Sermaye transferleri',y.sermaye_transfer,b.sermaye_transfer]
+          ].filter(x=>x&&x[1]!=null&&x[2]>0).map(x=>[x[0],+(x[1]/x[2]*100).toFixed(1),`${nf(x[1],1)} / ${nf(x[2],1)} mr`]).sort((a,b)=>b[1]-a[1]);
+          if(kList.length)rows('rKal',kList,{f:v=>'%'+nf(v,1),c:'var(--teal)',hc:'var(--red)',hl:r=>r[1]>=95,max:Math.max(115,...kList.map(r=>r[1])),sub:r=>r[2]});
+        }
+        if($('rTax')&&d.gelir_detay){
+          const gd=d.gelir_detay;
+          const tSpec=[['BSMV',gd.bsmv],['Gelir vergisi',gd.gelir_v],['Kurumlar vergisi',gd.kurumlar_v],['Harçlar',gd.harclar],['Dahilde KDV',gd.dahilde_kdv],['İthalde KDV',gd.ithalde_kdv],['Damga vergisi',gd.damga],['ÖTV',gd.otv_top]];
+          const tList=tSpec.filter(x=>x[1]&&x[1].bud>0).map(([nm,o])=>[nm,+(o.ytd/o.bud*100).toFixed(1),`${nf(o.ytd,1)} / ${nf(o.bud,1)} mr`]).sort((a,b)=>b[1]-a[1]);
+          if(tList.length)rows('rTax',tList,{f:v=>'%'+nf(v,1),c:'var(--slate)',hc:'var(--red)',hl:r=>r[1]>=100,max:Math.max(115,...tList.map(r=>r[1])),sub:r=>r[2]});
+        }
+        if($('tInst')&&d.kurumlar){
+          const budFb={'Karayolları Genel Müdürlüğü':389.2,'Çalışma ve Sosyal Güvenlik Bakanlığı':447.9,'Diyanet İşleri Başkanlığı':174.4,'Ulaştırma ve Altyapı Bakanlığı':525.3,'Yüksek Öğrenim Kurumları Top.':651.0,'Sağlık Bakanlığı':1474.9,'Emniyet Genel Müdürlüğü':554.5,'Adalet Bakanlığı':389.6,'Milli Eğitim Bakanlığı':1944.0,'Milli Savunma Bakanlığı':822.9,'Hazine ve Maliye Bakanlığı':8890.3,'Afet ve Acil Durum Yönetimi Başkanlığı':373.5};
+          const instRows=Object.entries(budFb).map(([kn,fb])=>{
+            const f=findK(kn);if(!f)return null;
+            const bv=f.bud>0?f.bud:(yrNum===2026?fb:0);
+            const disp=kn==='Yüksek Öğrenim Kurumları Top.'?'Üniversiteler (toplam)':kn==='Afet ve Acil Durum Yönetimi Başkanlığı'?'AFAD':kn;
+            return [disp,f.ytd,bv];
+          }).filter(Boolean).sort((a,b)=>(b[2]?b[1]/b[2]:0)-(a[2]?a[1]/a[2]:0));
+          const th=$('tInst').querySelector('thead th:nth-child(2)');
+          if(th)th.innerHTML=`${esc(donemKisa)}<br>milyar TL`;
+          $('tInst').tBodies[0].innerHTML=instRows.map(r=>{const p=r[2]>0?r[1]/r[2]*100:null;return `<tr><td>${esc(r[0])}</td><td class="num">${nf(r[1],1)}</td><td class="num">${r[2]>0?nf(r[2],1):'–'}</td><td class="num"${p>100?' style="color:var(--red);font-weight:700"':''}>${p!=null?'%'+nf(p,1):'–'}</td></tr>`}).join('');
+        }
+        if(window.KH&&window.KH.refreshInfo)window.KH.refreshInfo();
+        return;
+      }
+
+      if(page==='kurum-butce.html'&&budNew){
+        const th=$('tOdak')&&$('tOdak').querySelector('thead th:nth-child(6)');
+        if(th)th.innerHTML=`${yrNum}<br>${esc(mCnt===12?'Tam Yıl':donemKisa)}`;
+        if($('tOdak')){
+          $('tOdak').querySelectorAll('tbody tr').forEach(trEl=>{
+            const nm=trEl.cells[0]?trEl.cells[0].textContent.trim():'';
+            const q=/Yükseköğretim/i.test(nm)?'Yüksek Öğrenim Kurumları Top.':nm;
+            const f=findK(q);
+            if(f&&trEl.cells[5])trEl.cells[5].textContent=nf(f.ytdMn,f.ytdMn<100?1:0);
+          });
+        }
+        mountLiveBox(`${donem} Kurum Bütçeleri Canlı Özeti (${d.kurumlar_count||231} Kurum)`,[
+          mkCard(`Merkezi Yönetim (${donem})`,fmtMr(y.gider),b.gider?`Ödeneğin ${fmtPct(y.gider,b.gider)}'i`:''),
+          kurumCard('Hazine ve Maliye Bakanlığı','Hazine ve Maliye Bakanlığı'),
+          kurumCard('Milli Eğitim Bakanlığı','Milli Eğitim Bakanlığı'),
+          kurumCard('Sağlık Bakanlığı','Sağlık Bakanlığı'),
+          kurumCard('Milli Savunma Bakanlığı','Milli Savunma Bakanlığı'),
+          kurumCard('Karayolları (KGM)','Karayolları Genel Müdürlüğü')
+        ],`Odak kurum tablosundaki (24 kurum) ${donemKisa} sütunu ${d.kurumlar_count||231} kurumluk canlı HMB Muhasebat dosyalarından otomatik güncellendi.`);
+        return;
+      }
+
+      if(page==='universiteler.html'&&budNew){
+        const u=d.universiteler||{};
+        const th=$('tUni')&&$('tUni').querySelector('thead th:nth-child(4)');
+        if(th)th.innerHTML=`${yrNum}<br>${esc(mCnt===12?'Tam Yıl':donemKisa)}`;
+        if($('tUni')){
+          $('tUni').querySelectorAll('tbody tr').forEach(trEl=>{
+            const nm=trEl.cells[0]?trEl.cells[0].textContent.trim().replace('Üni.','Üniversitesi'):'';
+            const f=findK(nm);
+            if(f&&trEl.cells[3])trEl.cells[3].textContent=nf(f.ytd,2);
+          });
+        }
+        mountLiveBox(`${donem} Devlet Üniversiteleri Canlı Gerçekleşmesi`,[
+          mkCard(`${u.count||128} Devlet Üniversitesi Toplam`,fmtMr(u.total_bn),u.bud_bn?`Ödeneğin ${fmtPct(u.total_bn,u.bud_bn)}'i (${fmtMr(u.bud_bn)})`:''),
+          kurumCard('Gençlik ve Spor (KYK dahil)','Gençlik ve Spor Bakanlığı'),
+          kurumCard('YÖK','Yükseköğretim Kurulu'),
+          u.top15&&u.top15[0]?mkCard('1. '+u.top15[0][0],fmtMr(u.top15[0][1]),`Ödenek: ${fmtMr(u.top15[0][2])}`):null
+        ],`Aşağıdaki en büyük 15 üniversite tablosu ${donem} canlı HMB Muhasebat özel bütçe gerçekleşmeleriyle otomatik güncellendi.`);
+        return;
+      }
+
+      /* 4. TÜM DİĞER 60 SAYFA İÇİN DEKLARATİF SEKTÖR / MAKRO CANLI KART KAYDI */
+      const gd=d.gelir_detay||{},ek=d.ekod||{},fk=d.fkod||{},pr=d.program||{},lm=d.live_macro||{};
+      const baseSummary=()=>[
+        mkCard(`${donem} Harcama`,fmtMr(y.gider),`${b.gider?'Ödeneğin '+fmtPct(y.gider,b.gider)+"'i · ":''}${ayAd}: ${fmtMr(lastM.gider)}`),
+        mkCard(`${donem} Gelir`,fmtMr(y.gelir),`Vergi: ${fmtMr(y.vergi)}${b.vergi?' ('+fmtPct(y.vergi,b.vergi)+')':''}`),
+        mkCard(`${mCnt} Aylık Bütçe Dengesi`,fmtSgnMr(y.denge),`${ayAd} tek ay: ${fmtSgnMr(lastM.denge)}`,y.denge<0?'neg':'pos'),
+        mkCard(`Faiz Ödemesi (${mCnt} ay)`,fmtMr(y.faiz),`Faiz dışı denge: ${fmtSgnMr(y.faiz_disi_denge)}`)
+      ];
+      const MAP={
+        'index.html':()=>({t:`${donem} Merkezi Yönetim Bütçesi Canlı Özeti`,c:[...baseSummary(),mkCard(`TCMB USD / EUR (${lm.fx_date||'Canlı'})`,lm.usd_sell?`${nf(lm.usd_sell,2)} / ${nf(lm.eur_sell,2)} TL`:'–',lm.cpi_yoy!=null?`TÜFE (${lm.cpi_period}): %${nf(lm.cpi_yoy,2)}`:'')]}),
+        'vergiler.html':()=>({t:`${donem} Merkezi Yönetim Vergi Tahsilatı`,c:[mkCard('Toplam Vergi',fmtMr(y.vergi),`${b.vergi?'Hedefin '+fmtPct(y.vergi,b.vergi)+"'i · ":''}${ayAd}: ${fmtMr(lastM.vergi)}`),recCard('Gelir Vergisi',gd.gelir_v),recCard('Kurumlar Vergisi',gd.kurumlar_v),recCard('Dahilde KDV',gd.dahilde_kdv),recCard('İthalde KDV',gd.ithalde_kdv),recCard('ÖTV Toplam',gd.otv_top)]}),
+        'borclanma.html':()=>({always:borcNew,t:`${donem} Faiz Ödemeleri & HMB Borç Vadesi`,c:[mkCard(`Toplam Faiz (${donem})`,fmtMr(y.faiz),`${b.faiz?'Ödeneğin '+fmtPct(y.faiz,b.faiz)+"'i · ":''}${ayAd}: ${fmtMr(lastM.faiz)}`,'neg'),recCard('İç Borç Faizi',ek.ic_faiz),recCard('Dış Borç Faizi',ek.dis_faiz),d.borc&&d.borc.vade_vals?mkCard(`Ortalama Kalan Vade (${d.borc.vade_label})`,nf(d.borc.vade_vals[2],2)+' yıl',`İç borç ${nf(d.borc.vade_vals[0],2)} yıl · Dış borç ${nf(d.borc.vade_vals[1],2)} yıl`):null]}),
+        'butce-uygulama.html':()=>({t:`${donem} Ekonomik Sınıflandırma Gerçekleşmesi`,c:[mkCard('Toplam Gider',fmtMr(y.gider),b.gider?`Ödeneğin ${fmtPct(y.gider,b.gider)}'i`:''),mkCard('Personel + SGK Primi',fmtMr(y.personel+sgkYtd),b.personel?`Personel ${fmtPct(y.personel,b.personel)}`:''),mkCard('Cari Transferler',fmtMr(y.cari_transfer),b.cari_transfer?`Ödeneğin ${fmtPct(y.cari_transfer,b.cari_transfer)}'i`:''),mkCard('Sermaye Gideri (Yatırım)',fmtMr(y.sermaye),b.sermaye?`Ödeneğin ${fmtPct(y.sermaye,b.sermaye)}'i`:''),mkCard('Borç Verme',fmtMr(y.borc_verme),b.borc_verme?`Ödeneğin ${fmtPct(y.borc_verme,b.borc_verme)}'i`:''),recCard('Gizli Hizmet (03.4.50)',ek.gizli_hizmet)]}),
+        'butce-tahmini.html':()=>({t:`Resmî ${ayAd} ${yrNum} Muhasebat Gerçekleşmesi (Canlı Doğrulama)`,c:[mkCard(`${ayAd} Toplam Gelir`,fmtMr(lastM.gelir),`${donem} kümülatif: ${fmtMr(y.gelir)}`),mkCard(`${ayAd} Vergi Geliri`,fmtMr(lastM.vergi),`${donem} kümülatif: ${fmtMr(y.vergi)}`),mkCard(`${ayAd} Faiz Dışı Gider`,fmtMr(lastM.faiz_haric),`${donem} kümülatif: ${fmtMr(y.faiz_haric)}`),mkCard(`${ayAd} Faiz Gideri`,fmtMr(lastM.faiz),`${donem} kümülatif: ${fmtMr(y.faiz)}`),mkCard(`${ayAd} Bütçe Dengesi`,fmtSgnMr(lastM.denge),`${donem} kümülatif: ${fmtSgnMr(y.denge)}`,lastM.denge<0?'neg':'pos')]}),
+        'egitim.html':()=>({t:`${donem} Eğitim Bütçesi Canlı Gerçekleşmesi`,c:[kurumCard('Milli Eğitim Bakanlığı','Milli Eğitim Bakanlığı'),recCard('Eğitim Hizmetleri (Fonksiyonel)',fk['9']),recCard('İlköğretim & Okul Öncesi',fk['9.1']),recCard('Ortaöğretim',fk['9.2']),recCard('Yükseköğretim',fk['9.4'])]}),
+        'saglik.html':()=>({t:`${donem} Sağlık Bütçesi Canlı Gerçekleşmesi`,c:[kurumCard('Sağlık Bakanlığı','Sağlık Bakanlığı'),recCard('Sağlık Hizmetleri (Fonksiyonel)',fk['7']),recCard('Hastane Hizmetleri',fk['7.3']),recCard('Halk Sağlığı',fk['7.4']),recCard('SGK Sağlık Primi Transferi',ek.sgk_saglik_primi)]}),
+        'saglik-cepten.html':()=>({t:`${donem} Sağlık & SGK Primi Canlı Özeti`,c:[kurumCard('Sağlık Bakanlığı','Sağlık Bakanlığı'),recCard('Hastane Hizmetleri (Fonksiyonel)',fk['7.3']),recCard('SGK Sağlık Primi (Ödeme Gücü Olmayan)',ek.sgk_saglik_primi),kurumCard('TİTCK (İlaç Kurumu)','Türkiye İlaç ve Tıbbi Cihaz Kurumu')]}),
+        'savunma.html':()=>({t:`${donem} Savunma & Güvenlik Canlı Gerçekleşmesi`,c:[kurumCard('Milli Savunma Bakanlığı','Milli Savunma Bakanlığı'),kurumCard('Jandarma Genel Komutanlığı','Jandarma Genel Komutanlığı'),kurumCard('MİT Başkanlığı','Milli İstihbarat Teşkilatı Başkanlığı'),recCard('Savunma Hizmetleri (Fonksiyonel)',fk['2']),recCard('Gizli Hizmet Gideri',ek.gizli_hizmet)]}),
+        'adalet.html':()=>({t:`${donem} Adalet & İç Güvenlik Canlı Gerçekleşmesi`,c:[kurumCard('Adalet Bakanlığı','Adalet Bakanlığı'),kurumCard('Emniyet Genel Müdürlüğü','Emniyet Genel Müdürlüğü'),kurumCard('İçişleri Bakanlığı','İçişleri Bakanlığı'),recCard('Kamu Düzeni ve Güvenlik (Fkod 03)',fk['3']),recCard('Hukuk ve Adalet Programı',pr.hukuk_adalet)]}),
+        'ulastirma.html':()=>({t:`${donem} Ulaştırma & Altyapı Canlı Gerçekleşmesi`,c:[kurumCard('Ulaştırma ve Altyapı Bakanlığı','Ulaştırma ve Altyapı Bakanlığı'),kurumCard('Karayolları Genel Müdürlüğü','Karayolları Genel Müdürlüğü'),recCard('Karayolu Programı',pr.karayolu),recCard('Demiryolu Programı',pr.demiryolu),recCard('Yol Kamulaştırma',ek.yol_kam)]}),
+        'tarim.html':()=>({t:`${donem} Tarım Destekleri Canlı Gerçekleşmesi`,c:[kurumCard('Tarım ve Orman Bakanlığı','Tarım ve Orman Bakanlığı'),recCard('Tarımsal Destekleme Toplam',ek.tarim_destek),recCard('Bitkisel Üretim Desteği',ek.tarim_bitkisel),recCard('Hayvancılık Desteği',ek.tarim_hayvancilik),recCard('Ziraat Faiz Farkı Desteği',ek.ziraat_faiz)]}),
+        'ucuz-krediler.html':()=>({t:`${donem} Hazine Faiz Farkı (Ucuz Kredi) Yükü`,c:[recCard('Mali Kurumlar Görevlendirme Toplam',ek.mali_kurum_gorev),recCard('Ziraat Bankası (Tarım Kredisi)',ek.ziraat_faiz),recCard('Halkbank (Esnaf Kredisi)',ek.halkbank_faiz)]}),
+        'kamu-bankalari.html':()=>({t:`${donem} Kamu Bankaları Hazine Görevlendirme Akışı`,c:[recCard('Mali Kurumlar Görevlendirme Toplam',ek.mali_kurum_gorev),recCard('Ziraat Bankası Faiz Farkı',ek.ziraat_faiz),recCard('Halkbank Faiz Farkı',ek.halkbank_faiz),kurumCard('BDDK Harcaması','Bankacılık Düzenleme ve Denetleme Kurumu')]}),
+        'sosyal-guvenlik.html':()=>({t:`${donem} Bütçeden SGK'ya Aktarılan Kaynak`,c:[mkCard('SGK Toplam Bütçe Transferi',fmtMr(ek.sgk_toplam&&ek.sgk_toplam.ytd),'Görevlendirme + Hazine yardımı (İŞKUR hariç)'),recCard('SGK Görevlendirme Giderleri',ek.sgk_gorev),recCard('SGK Devlet Katkısı',ek.sgk_devlet_katkisi),recCard('SGK Prim Teşvikleri',ek.sgk_prim_tesvik),recCard('Emekli Bayram İkramiyesi',ek.bayram_ikramiyesi)]}),
+        'emeklilik.html':()=>({t:`${donem} Emeklilik, SGK & BES Canlı Gerçekleşmesi`,c:[mkCard('SGK Toplam Bütçe Transferi',fmtMr(ek.sgk_toplam&&ek.sgk_toplam.ytd),`${donem} kesin`),recCard('Emekli Bayram İkramiyesi',ek.bayram_ikramiyesi),recCard('SGK Açık Finansmanı',ek.sgk_acik_fin),recCard('BES Devlet Katkısı',ek.bes_devlet_katkisi)]}),
+        'sosyal-yardim.html':()=>({t:`${donem} Sosyal Yardım & Koruma Canlı Gerçekleşmesi`,c:[kurumCard('Aile ve Sosyal Hizmetler Bakanlığı','Aile ve Sosyal Hizmetler Bakanlığı'),recCard('Sosyal Koruma (Fkod 10)',fk['10']),recCard('Yoksullukla Mücadele Programı',pr.yoksulluk),recCard('SGK Sağlık Primi (Yeşil Kart/GSS)',ek.sgk_saglik_primi)]}),
+        'afet.html':()=>({t:`${donem} Afet & Kentsel Dönüşüm Canlı Gerçekleşmesi`,c:[kurumCard('AFAD','Afet ve Acil Durum Yönetimi Başkanlığı'),kurumCard('Kentsel Dönüşüm Başkanlığı','Kentsel Dönüşüm Başkanlığı'),kurumCard('Çevre, Şehircilik ve İklim Bak.','Çevre, Şehircilik ve İklim Değişikliği Bakanlığı'),recCard('Afet & Şehircilik Programı',pr.afet_sehircilik)]}),
+        'konut.html':()=>({t:`${donem} İskân, Kentsel Dönüşüm & Tapu Harcı`,c:[recCard('İskân ve Toplum Refahı (Fkod 06)',fk['6']),recCard('İskân İşleri (Fkod 06.1)',fk['6.1']),kurumCard('Kentsel Dönüşüm Başkanlığı','Kentsel Dönüşüm Başkanlığı'),recCard('Tapu Harcı Tahsilatı',gd.tapu_harci)]}),
+        'tasarruf.html':()=>({t:`${donem} Tasarruf Tedbirleri Kapsamındaki Kalemler`,c:[recCard('Temsil ve Tanıtma (03.6)',ek.temsil),recCard('Taşıt Kiralama (Tüm Kodlar)',ek.tasit_kira_tum),recCard('Bina Kiralama',ek.bina_kira),recCard('Personel Servisi Kiralama',ek.servis_kira),recCard('Taşıt Alımları (06.1.40)',ek.tasit_alim),recCard('Yolluklar Toplam (03.3)',ek.yolluk)]}),
+        'tasinmazlar.html':()=>({t:`${donem} Hazine Taşınmaz Satışları & Kiralamalar`,c:[recCard('Taşınmaz Satış Geliri',gd.tasinmaz_satis),recCard('2B Arazi Satışı',gd.iki_b_satis),recCard('Ecrimisil Geliri',gd.ecrimisil),recCard('İrtifak Hakkı Geliri',gd.irtifak),recCard('Toplam Kamu Kiralama Gideri',ek.kiralar)]}),
+        'ozellestirme.html':()=>({t:`${donem} Özelleştirme & Taşınmaz Gelirleri`,c:[recCard('Özelleştirme Fonu Aktarımı',gd.ozellestirme_fon),recCard('Taşınmaz Satış Geliri',gd.tasinmaz_satis),recCard('2B Arazi Satışı',gd.iki_b_satis),kurumCard('Özelleştirme İdaresi','Özelleştirme İdaresi Başkanlığı')]}),
+        'yatirim.html':()=>({t:`${donem} Kamu Yatırımları (Sermaye) Gerçekleşmesi`,c:[mkCard('Sermaye Giderleri (Doğrudan Yatırım)',fmtMr(y.sermaye),`${b.sermaye?'Ödeneğin '+fmtPct(y.sermaye,b.sermaye)+"'i · ":''}${ayAd}: ${fmtMr(lastM.sermaye)}`),mkCard('Sermaye Transferleri',fmtMr(y.sermaye_transfer),b.sermaye_transfer?`Ödeneğin ${fmtPct(y.sermaye_transfer,b.sermaye_transfer)}'i`:''),recCard('Kamulaştırma Toplam',ek.kamulastirma),kurumCard('Karayolları (KGM)','Karayolları Genel Müdürlüğü'),kurumCard('Devlet Su İşleri (DSİ)','Devlet Su İşleri Genel Müdürlüğü')]}),
+        'proje-maliyetleri.html':()=>({t:`${donem} Kamulaştırma & Yatırım Akışı`,c:[recCard('Kamulaştırma Toplam (06.4)',ek.kamulastirma),recCard('Yol Kamulaştırması',ek.yol_kam),recCard('Baraj / DSİ Kamulaştırması',ek.baraj_kam),mkCard('Sermaye Giderleri Toplam',fmtMr(y.sermaye),b.sermaye?`Ödeneğin ${fmtPct(y.sermaye,b.sermaye)}'i`:'')]}),
+        'su-altyapi.html':()=>({t:`${donem} DSİ & Su Altyapısı Canlı Gerçekleşmesi`,c:[kurumCard('Devlet Su İşleri (DSİ)','Devlet Su İşleri Genel Müdürlüğü'),recCard('Baraj Kamulaştırması',ek.baraj_kam),kurumCard('Orman Genel Müdürlüğü','Orman Genel Müdürlüğü'),kurumCard('Türkiye Su Enstitüsü','Türkiye Su Enstitüsü')]}),
+        'kultur.html':()=>({t:`${donem} Kültür, Spor ve Din Canlı Gerçekleşmesi`,c:[kurumCard('Diyanet İşleri Başkanlığı','Diyanet İşleri Başkanlığı'),kurumCard('Gençlik ve Spor Bakanlığı','Gençlik ve Spor Bakanlığı'),kurumCard('Kültür ve Turizm Bakanlığı','Kültür ve Turizm Bakanlığı'),recCard('Din Hizmetleri Programı',pr.din_hizmetleri),recCard('Spor Programı',pr.spor)]}),
+        'iklim.html':()=>({t:`${donem} Çevre & İklim Bütçesi Canlı Gerçekleşmesi`,c:[kurumCard('İklim Değişikliği Başkanlığı','İklim Değişikliği Başkanlığı'),recCard('Çevre Koruma (Fkod 05)',fk['5']),recCard('Çevre Koruma Programı',pr.cevre_koruma),kurumCard('Doğa Koruma ve Milli Parklar','Doğa Koruma ve Milli Parklar Genel Müdürlüğü')]}),
+        'cezalar.html':()=>({t:`${donem} Para Cezaları & Harç Tahsilatı`,c:[recCard('Trafik Para Cezaları',gd.trafik_cezasi),recCard('Müsadere Gelirleri',gd.musadere),recCard('Harçlar Toplam',gd.harclar),recCard('Tapu Harcı',gd.tapu_harci)]}),
+        'dijital-kamu.html':()=>({t:`${donem} ÖİV, BTK & Siber Güvenlik Canlı Verisi`,c:[recCard('Özel İletişim Vergisi (ÖİV)',gd.oiv),kurumCard('BTK Harcaması','Bilgi Teknolojileri ve İletişim Kurumu'),kurumCard('Siber Güvenlik Başkanlığı','Siber Güvenlik Başkanlığı'),kurumCard('RTÜK Harcaması','Radyo ve Televizyon Üst Kurulu')]}),
+        'arge.html':()=>({t:`${donem} Ar-Ge, TÜBİTAK & Bilim Harcamaları`,c:[kurumCard('TÜBİTAK','Türkiye Bilimsel ve Teknolojik Araştırma Kurumu'),kurumCard('Sanayi ve Teknoloji Bakanlığı','Sanayi ve Teknoloji Bakanlığı'),recCard('SGK Ar-Ge Prim Teşviki',ek.sgk_arge_tesvik),kurumCard('Türkiye Uzay Ajansı','Türkiye Uzay Ajansı Başkanlığı')]}),
+        'dis-ticaret.html':()=>({t:`${donem} Dış Ticaret Vergileri Canlı Tahsilatı`,c:[recCard('İthalde Alınan KDV',gd.ithalde_kdv),recCard('Gümrük Vergileri',gd.gumruk),recCard('Ek Mali Yükümlülük',gd.ek_mali_yuk),kurumCard('Ticaret Bakanlığı','Ticaret Bakanlığı')]}),
+        'dis-yardimlar.html':()=>({t:`${donem} Dışişleri, TİKA, YTB & Göç İdaresi`,c:[kurumCard('Dışişleri Bakanlığı','Dışişleri Bakanlığı'),kurumCard('Göç İdaresi Başkanlığı','Göç İdaresi Başkanlığı'),kurumCard('TİKA','Türk İşbirliği ve Koordinasyon Ajansı Başkanlığı'),kurumCard('YTB','Yurtdışı Türkler ve Akraba Topluluklar Başkanlığı')]}),
+        'enerji.html':()=>({t:`${donem} Enerji Bütçesi & Akaryakıt ÖTV`,c:[kurumCard('Enerji ve Tabii Kaynaklar Bak.','Enerji ve Tabii Kaynaklar Bakanlığı'),recCard('Petrol ve Doğalgaz ÖTV',gd.otv_petrol),recCard('Kamu Elektrik Gideri',ek.elektrik),kurumCard('EPDK','Enerji Piyasası Düzenleme Kurumu'),kurumCard('TENMAK','Türkiye Enerji, Nükleer ve Maden Araştırma Kurumu')]}),
+        'madencilik.html':()=>({t:`${donem} MTA, MAPEG & Enerji Bakanlığı`,c:[kurumCard('MTA','Maden Tetkik ve Arama Genel Müdürlüğü'),kurumCard('MAPEG','Maden ve Petrol İşleri Genel Müdürlüğü'),kurumCard('Enerji ve Tabii Kaynaklar Bak.','Enerji ve Tabii Kaynaklar Bakanlığı')]}),
+        'calisanlar.html':()=>({t:`${donem} Kamu Personel & SGK Primi Harcaması`,c:[mkCard(`Personel Giderleri (${donem})`,fmtMr(y.personel),`${b.personel?'Ödeneğin '+fmtPct(y.personel,b.personel)+"'i · ":''}${ayAd}: ${fmtMr(lastM.personel)}`),mkCard(`SGK Devlet Primi (${donem})`,fmtMr(sgkYtd),sgkBud?`Ödeneğin ${fmtPct(sgkYtd,sgkBud)}'i`:''),mkCard('Toplam Personel Payı',`%${nf((y.personel+sgkYtd)/y.gider*100,1)}`,`Merkezi yönetim giderinin %${nf((y.personel+sgkYtd)/y.gider*100,1)}'i`)]}),
+        'enflasyon.html':()=>({always:cpiNew,t:`TCMB / TÜİK Canlı Enflasyon & Kur (${lm.cpi_period||donem})`,c:[mkCard(`Yıllık TÜFE (${lm.cpi_period||'Son'})`,lm.cpi_yoy!=null?'%'+nf(lm.cpi_yoy,2):'–',lm.cpi_mom!=null?`Aylık değişim: %${nf(lm.cpi_mom,2)}`:''),mkCard(`TCMB USD Satış (${lm.fx_date||'Canlı'})`,lm.usd_sell?nf(lm.usd_sell,4)+' TL':'–','Resmî TCMB döviz satış'),mkCard(`TCMB EUR Satış (${lm.fx_date||'Canlı'})`,lm.eur_sell?nf(lm.eur_sell,4)+' TL':'–','Resmî TCMB döviz satış'),...baseSummary().slice(0,2)]}),
+        'alim-gucu.html':()=>({always:cpiNew,t:`Canlı TÜFE & Kur Göstergeleri (${lm.cpi_period||donem})`,c:[mkCard(`Yıllık TÜFE (${lm.cpi_period||'Son'})`,lm.cpi_yoy!=null?'%'+nf(lm.cpi_yoy,2):'–',lm.cpi_mom!=null?`Aylık: %${nf(lm.cpi_mom,2)}`:''),mkCard(`TCMB USD (${lm.fx_date||'Canlı'})`,lm.usd_sell?nf(lm.usd_sell,4)+' TL':'–','Resmî TCMB satış'),recCard('Harçlar Tahsilatı',gd.harclar),recCard('Gelir Vergisi',gd.gelir_v)]}),
+        'merkez-bankasi.html':()=>({always:cpiNew,t:`TCMB Günlük Kur, TÜFE & Bütçe Dengesi (${lm.fx_date||donem})`,c:[mkCard(`TCMB USD Satış (${lm.fx_date||'Canlı'})`,lm.usd_sell?nf(lm.usd_sell,4)+' TL':'–','Resmî TCMB today.xml'),mkCard(`TCMB EUR Satış (${lm.fx_date||'Canlı'})`,lm.eur_sell?nf(lm.eur_sell,4)+' TL':'–','Resmî TCMB today.xml'),mkCard(`Yıllık TÜFE (${lm.cpi_period||'Son'})`,lm.cpi_yoy!=null?'%'+nf(lm.cpi_yoy,2):'–',lm.cpi_mom!=null?`Aylık: %${nf(lm.cpi_mom,2)}`:''),mkCard(`${donem} Bütçe Dengesi`,fmtSgnMr(y.denge),`${ayAd}: ${fmtSgnMr(lastM.denge)}`,y.denge<0?'neg':'pos')]}),
+        'vergi-inceleme.html':()=>({t:`${donem} GİB & Vergi Tahsilatı Canlı Özeti`,c:[kurumCard('Gelir İdaresi Başkanlığı','Gelir İdaresi Başkanlığı'),mkCard('Toplam Vergi',fmtMr(y.vergi),b.vergi?`Hedefin ${fmtPct(y.vergi,b.vergi)}'i`:''),recCard('Gelir Vergisi',gd.gelir_v),recCard('Kurumlar Vergisi',gd.kurumlar_v)]}),
+        'tesvikler.html':()=>({t:`${donem} Prim & Tarım Teşvikleri Canlı Özeti`,c:[recCard('SGK Prim Teşvikleri',ek.sgk_prim_tesvik),recCard('SGK Ar-Ge Teşviki',ek.sgk_arge_tesvik),recCard('Tarımsal Destekler',ek.tarim_destek),kurumCard('KOSGEB','Küçük ve Orta Ölçekli İşletmeleri Geliştirme ve Destekleme İdaresi Başkanlığı')]}),
+        'partiler.html':()=>({t:`${donem} TBMM & Cumhurbaşkanlığı Bütçe Gerçekleşmesi`,c:[kurumCard('TBMM','Türkiye Büyük Millet Meclisi'),kurumCard('Cumhurbaşkanlığı','Cumhurbaşkanlığı'),mkCard('Genel Bütçe Vergi Bazı',fmtMr(y.vergi),'Hazine yardımı kanunen genel bütçe gelirine endeksli')]}),
+        'ihale.html':()=>({t:`${donem} Kamu İhale Kurumu & Yatırım Harcaması`,c:[kurumCard('Kamu İhale Kurumu','Kamu İhale Kurumu'),mkCard('Mal ve Hizmet Alımı',fmtMr(y.mal_hizmet),b.mal_hizmet?`Ödeneğin ${fmtPct(y.mal_hizmet,b.mal_hizmet)}'i`:''),mkCard('Sermaye Giderleri',fmtMr(y.sermaye),b.sermaye?`Ödeneğin ${fmtPct(y.sermaye,b.sermaye)}'i`:'')]}),
+        'sayistay.html':()=>({t:`${donem} Sayıştay & Merkezi Yönetim Bütçe Özeti`,c:[kurumCard('Sayıştay','Sayıştay'),...baseSummary().slice(0,3)]}),
+        'english.html':()=>({t:`Live Official Budget Actuals (${donem})`,c:[mkCard('Total Expenditure',fmtMr(y.gider),b.gider?`${fmtPct(y.gider,b.gider)} of annual budget`:''),mkCard('Total Revenue',fmtMr(y.gelir),`Tax revenue: ${fmtMr(y.vergi)}`),mkCard('Budget Balance',fmtSgnMr(y.denge),`Primary balance: ${fmtSgnMr(y.faiz_disi_denge)}`,y.denge<0?'neg':'pos'),mkCard('Interest Payments',fmtMr(y.faiz),b.faiz?`${fmtPct(y.faiz,b.faiz)} of budget`:'')]})
+      };
+      const spec=(MAP[page]&&MAP[page]())||(budNew?{t:`${donem} Merkezi Yönetim Bütçesi Canlı Özeti`,c:baseSummary()}:null);
+      if(spec&&(budNew||spec.always)){
+        mountLiveBox(spec.t,spec.c,page==='english.html'?'Auto-synced every 2 hours from Republic of Türkiye Ministry of Treasury & Finance (HMB Muhasebat) official tables.':undefined);
+      }
+    }).catch(()=>{});
+  };
+
   const boot=()=>{const ft=document.querySelector('footer');if(ft&&/1[34] Aralık 2026/.test(ft.innerHTML))ft.innerHTML=ft.innerHTML.replace(/1[34] Aralık 2026/,'15 Aralık 2026');
     initHeaderTools();
     initProgress();
+    initLiveHmbSync();
     khIdle(()=>{initUnitBar();infoInit();zoomInit()},180);
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();

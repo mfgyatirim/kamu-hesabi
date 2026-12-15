@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-15T12:33:55.572Z",
+  "checked_at": "2026-12-15T19:19:01.906Z",
   "fx": {
     "ok": true,
     "status": 200,
@@ -14,6 +14,88 @@
       "selling": 55.029
     }
   },
+  "cpi": {
+    "ok": true,
+    "status": 200,
+    "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Istatistikler/Enflasyon+Verileri/Tuketici+Fiyatlari",
+    "latest": {
+      "period": "2026-11",
+      "yoy": 30.08,
+      "mom": 1.11
+    },
+    "recent": [
+      {
+        "period": "2026-11",
+        "yoy": 30.08,
+        "mom": 1.11
+      },
+      {
+        "period": "2026-10",
+        "yoy": 29.77,
+        "mom": 2.58
+      },
+      {
+        "period": "2026-09",
+        "yoy": 29.73,
+        "mom": 1.84
+      },
+      {
+        "period": "2026-08",
+        "yoy": 31.51,
+        "mom": 1.84
+      },
+      {
+        "period": "2026-07",
+        "yoy": 31.75,
+        "mom": 1.78
+      },
+      {
+        "period": "2026-06",
+        "yoy": 32.11,
+        "mom": 0.99
+      },
+      {
+        "period": "2026-05",
+        "yoy": 32.61,
+        "mom": 1.71
+      },
+      {
+        "period": "2026-04",
+        "yoy": 32.37,
+        "mom": 4.18
+      },
+      {
+        "period": "2026-03",
+        "yoy": 30.87,
+        "mom": 1.94
+      },
+      {
+        "period": "2026-02",
+        "yoy": 31.53,
+        "mom": 2.96
+      },
+      {
+        "period": "2026-01",
+        "yoy": 30.65,
+        "mom": 4.84
+      },
+      {
+        "period": "2025-12",
+        "yoy": 30.89,
+        "mom": 0.89
+      },
+      {
+        "period": "2025-11",
+        "yoy": 31.07,
+        "mom": 0.87
+      },
+      {
+        "period": "2025-10",
+        "yoy": 32.87,
+        "mom": 2.55
+      }
+    ]
+  },
   "sources": {
     "muhasebat_butce": {
       "ok": true,
@@ -21,12 +103,35 @@
       "url": "https://muhasebat.hmb.gov.tr/merkezi-yonetim-butce-istatistikleri",
       "api_url": "https://muhasebat.hmb.gov.tr/portal/v2/pages?slug=merkezi-yonetim-butce-istatistikleri",
       "year": "2026",
+      "prev_year": "2025",
       "ids": {
         "denge": "4026",
         "gelir": "4027",
-        "gider": "4028"
+        "gider": "4028",
+        "gb_gider": "4030",
+        "gb_gelir": "4031",
+        "ob_gider": "4034",
+        "ddk_gider": "4038"
       },
       "denge_xls_url": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Konsolide-Butce-Denge-Tablosu-c999e78fa1cae302.xls",
+      "files": {
+        "my_denge": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Konsolide-Butce-Denge-Tablosu-c999e78fa1cae302.xls",
+        "my_gelir_detay2": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Butce-Gelirleri-Ay-Ici-Tahsilatlari-Detay2-69bc67c278ebf81b.xls",
+        "my_gider_ekod4": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Butce-Giderleri-Ay-Ici-Gerceklesmeleri-Ekod4-0fc50bcdfa104017.xls",
+        "my_gider_fkod3": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Butce-Giderleri-Ay-Ici-Gerceklesmeleri-Fkod3-2fbc2314beb855fb.xls",
+        "my_gider_program": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Butce-Giderleri-Ay-Ici-Gerceklesmeleri-Program-Siniflandirmasi-b9ff8ee0f4cea812.xls",
+        "my_gider_ekofonk": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Butce-Giderleri-Gerceklesmeleri-Eko_Fonk-09498170d3e8e018.xls",
+        "gb_gelir_ekod4": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Genel-Butce-Gelirleri-Ay-Ici-Tahsilatlari-Ekod4-64b575fa21c3c718.xls",
+        "gb_kurulus": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Kurulus-Bazinda-Odenek-ve-Harcamalar-Tablosu-77a96de866ea4af4.xls",
+        "ob_kurulus": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Kurulus-Bazinda-Odenek-ve-Harcamalar-Tablosu-dd4b0c93ff43d79a.xls",
+        "ddk_kurulus": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Kurulus-Bazinda-Odenek-ve-Harcamalar-Tablosu-611052fe00f67ad4.xls",
+        "prev_my_denge": "https://ms.hmb.gov.tr/uploads/sites/3/2026/07/Merkezi-Yonetim-Konsolide-Butce-Denge-Tablosu-fc42d75877dbffcb.xls",
+        "prev_my_gider_ekod4": "https://ms.hmb.gov.tr/uploads/sites/3/2026/07/Merkezi-Yonetim-Butce-Giderleri-Ay-Ici-Gerceklesmeleri-Ekod4-806ef1f194ed6f4d.xls",
+        "prev_my_gider_fkod3": "https://ms.hmb.gov.tr/uploads/sites/3/2026/07/Merkezi-Yonetim-Butce-Giderleri-Ay-Ici-Gerceklesmeleri-Fkod3-986c3d05ac4843df.xls",
+        "prev_my_gelir_detay2": "https://ms.hmb.gov.tr/uploads/sites/3/2026/07/Merkezi-Yonetim-Butce-Gelirleri-Ay-Ici-Tahsilatlari-Detay2-1eef1485e5ba3f79.xls",
+        "prev_gb_kurulus": "https://ms.hmb.gov.tr/uploads/sites/3/2026/07/Kurulus-Bazinda-Odenek-ve-Harcamalar-Tablosu-236e051b2f2ae827.xls",
+        "prev_ob_kurulus": "https://ms.hmb.gov.tr/uploads/sites/3/2026/07/Kurulus-Bazinda-Odenek-ve-Harcamalar-Tablosu-c00ad0ae23824b2a.xls"
+      },
       "links": [
         {
           "text": "Merkezi Yönetim Konsolide Bütçe Denge Tablosu",
@@ -74,13 +179,15 @@
       "ok": true,
       "status": 200,
       "url": "https://www.hmb.gov.tr/kamu-finansmani-istatistikleri",
+      "files": {
+        "borc_doviz_faiz": "https://ms.hmb.gov.tr/uploads/2026/11/Merkezi_Yonetim_Borc_Stoku_Doviz-Faiz_Yapisi-b5b50d03c8e6b160.xls",
+        "borc_vade": "https://ms.hmb.gov.tr/uploads/2026/11/Merkezi_Yonetim_Borc_Stokunun_Vadeye_Kalan_Ortalama_Suresi-21ebdb64e7ddf4d6.xls",
+        "borc_enstruman": "https://ms.hmb.gov.tr/uploads/2026/11/Merkezi_Yonetim_Borc_Stoku_Enstruman_Dagilimi-4cea02a8dae69f33.xls",
+        "nakit_denge": null
+      },
       "links": [
         {
           "text": "Merkezi Yönetim Borç Stoku Döviz-Faiz Yapısı",
-          "href": "https://ms.hmb.gov.tr/uploads/2026/11/Merkezi_Yonetim_Borc_Stoku_Doviz-Faiz_Yapisi-b5b50d03c8e6b160.xls"
-        },
-        {
-          "text": "",
           "href": "https://ms.hmb.gov.tr/uploads/2026/11/Merkezi_Yonetim_Borc_Stoku_Doviz-Faiz_Yapisi-b5b50d03c8e6b160.xls"
         },
         {
@@ -93,18 +200,10 @@
         },
         {
           "text": "",
-          "href": "https://ms.hmb.gov.tr/uploads/2026/11/Merkezi_Yonetim_Borc_Stoku_Enstruman_Dagilimi-4cea02a8dae69f33.xls"
-        },
-        {
-          "text": "",
           "href": "https://ms.hmb.gov.tr/uploads/2024/08/Merkezi-Yonetim-Borc-Stokunun-Enstruman-Dagilimi.pdf"
         },
         {
           "text": "Merkezi Yönetim Borç Stokunun Vadeye Kalan Ortalama Süresi",
-          "href": "https://ms.hmb.gov.tr/uploads/2026/11/Merkezi_Yonetim_Borc_Stokunun_Vadeye_Kalan_Ortalama_Suresi-21ebdb64e7ddf4d6.xls"
-        },
-        {
-          "text": "",
           "href": "https://ms.hmb.gov.tr/uploads/2026/11/Merkezi_Yonetim_Borc_Stokunun_Vadeye_Kalan_Ortalama_Suresi-21ebdb64e7ddf4d6.xls"
         },
         {
@@ -117,19 +216,41 @@
         },
         {
           "text": "",
-          "href": "https://ms.hmb.gov.tr/uploads/2026/01/Merkezi_Yonetim_Borc_Servisi-0a66feb4c7adb40c.xlsx"
+          "href": "https://ms.hmb.gov.tr/uploads/2024/08/Merkezi-Yonetim-Borc-Servisi-2.pdf"
+        },
+        {
+          "text": "TLREF'e Endeksli Senetler",
+          "href": "https://ms.hmb.gov.tr/uploads/2026/12/TLREFe-Endeksli-Tahviller-1e1843f3269a4899.xls"
         },
         {
           "text": "",
-          "href": "https://ms.hmb.gov.tr/uploads/2024/08/Merkezi-Yonetim-Borc-Servisi-2.pdf"
+          "href": "https://ms.hmb.gov.tr/uploads/2024/12/TLREFe-Endeksli-Senetler_Metaveri.pdf"
+        },
+        {
+          "text": "TL Cinsi Kira Sertifikaları",
+          "href": "https://ms.hmb.gov.tr/uploads/2026/11/Kira-Sertifikasi-6b49753dadd42627.xlsx"
+        },
+        {
+          "text": "",
+          "href": "https://ms.hmb.gov.tr/uploads/2024/12/TL-Cinsi-Kira_Sertifikalari_-1.pdf"
+        },
+        {
+          "text": "Altına Dayalı Kira Sertifikaları",
+          "href": "https://ms.hmb.gov.tr/uploads/2026/10/Altina-Dayali-Kira-Sertifikasi-0162d2777e3052bf.xlsx"
+        },
+        {
+          "text": "",
+          "href": "https://ms.hmb.gov.tr/uploads/2024/12/Altina-Dayali-Kira_Sertifikalari_-1.pdf"
+        },
+        {
+          "text": "Döviz Cinsi Kira Sertifikası",
+          "href": "https://ms.hmb.gov.tr/uploads/2026/08/Doviz-Cinsi-Kira-Sertifikasi-98531f42081446b7.xlsx"
+        },
+        {
+          "text": "",
+          "href": "https://ms.hmb.gov.tr/uploads/2024/12/Doviz-Cinsi-Kira_Sertifikasi_-1.pdf"
         }
       ]
-    },
-    "tuik_enflasyon": {
-      "ok": true,
-      "status": 200,
-      "url": "https://data.tuik.gov.tr/Kategori/GetKategori?p=Enflasyon-ve-Fiyat-106",
-      "links": []
     }
   }
 }

@@ -56,10 +56,14 @@ if (fs.existsSync(ARCHIVE_TAKVIM)) {
   veriTakvimi = vm.runInNewContext(tvMatch[1]);
 }
 
-// 2. Parse UPD from kh.js
+// 2. Parse UPD from kh.js + live auto-sync status from data/hmb-aylik.json
 const khCode = fs.readFileSync(KH_PATH, "utf8");
 const updMatch = khCode.match(/\/\*UPD\*\/([\s\S]*?)\/\*UPD\*\//);
 const UPD = updMatch ? JSON.parse(updMatch[1]) : {};
+const HMB_PATH = path.join(ROOT, "data", "hmb-aylik.json");
+let hmbLive = null;
+try { if (fs.existsSync(HMB_PATH)) hmbLive = JSON.parse(fs.readFileSync(HMB_PATH, "utf8")); } catch {}
+const hmbSyncDate = (hmbLive && hmbLive.parsed_at ? hmbLive.parsed_at.slice(0, 10) : "") || "";
 
 // 3. Classify releases relative to TODAY
 const guncellemeGerekli = [];
@@ -70,7 +74,13 @@ const gelecek30Gun = [];
 for (const item of veriTakvimi) {
   const diff = daysDiff(item.tarih, TODAY);
   const pageFile = (item.sayfa || "index").replace(/\.html$/, "") + ".html";
-  const lastUpdated = UPD[pageFile] || "2026-12-09";
+  let lastUpdated = UPD[pageFile] || "2026-12-09";
+  if (hmbLive && hmbSyncDate && hmbSyncDate > lastUpdated) {
+    const isBud = /bütçe gerçekleşme|merkezi yönetim bütçe|muhasebat/i.test(item.ad || "");
+    const isCpi = /tüfe|enflasyon/i.test(item.ad || "") && hmbLive.live_macro?.cpi_period >= item.tarih.slice(0, 7);
+    const isBorc = /borç stoku|borç yönetimi/i.test(item.ad || "") && hmbLive.borc?.vade_label && hmbLive.borc.vade_label !== "2026 Ekim";
+    if (isBud || isCpi || isBorc) lastUpdated = hmbSyncDate;
+  }
   const row = {
     tarih: item.tarih,
     gunFarki: diff,
