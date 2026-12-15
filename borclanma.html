@@ -25,7 +25,7 @@
 <meta name="twitter:description" content="Merkezi yönetimin borcunun yarısı döviz ve altın cinsinden. Bütçe 2027'de 3,98 trilyon TL faiz ödemeyi öngörüyor; bu, her 100 TL'lik vergi gelirinin 20 TL'si…">
 <meta name="twitter:image" content="https://mfgyatirim.github.io/kamu-hesabi/og-card.png">
 <!-- SEO:END -->
-<link rel="stylesheet" href="site.css?v=20261215e1">
+<link rel="stylesheet" href="site.css?v=20261215e2">
 </head>
 <body>
 <header class="mast band">
@@ -383,7 +383,7 @@
 </main>
 <footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Veriler HMB, SBB, TÜİK, TCMB, SGK ve Sayıştay'ın resmî yayınlarından derlenmiştir. Rakamlar 14 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="karne.html">Bütçe karnesi</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a> · <a href="https://github.com/mfgyatirim/kamu-hesabi/issues/new" target="_blank" rel="noopener">Hata bildir / Veri öner</a>.</p></div></footer>
 <div id="tip" role="status"></div>
-<script src="kh.js?v=20261215e1"></script>
+<script src="kh.js?v=20261215e2"></script>
 <script>
 {
 const {$,nf,esc,card,rows,svgCols,svgLines,svgPN,stackBar,srcs}=KH;
@@ -438,7 +438,7 @@ svgCols('chRoll',RL.map(r=>r[0]),[{n:'Borç servisi',c:'var(--slate)',v:RL.map(r
 const EB=[['2002',3.29],['2003',5.28],['2004',5.74],['2005',6.49],['2006',7.02],['2007',4.62],['2008',4.0],['2009',3.75],['2010',6.7],['2011',4.17],['2012',7.11],['2013',6.14],['2014',7.31],['2015',3.0],['2016',5.5],['2017',9.66],['2018',7.71],['2019',11.17],['2020',8.75],['2021',10.04],['2022',11.0],['2023',10.0],['2024',12.94],['2025',13.01],['2026',13.6]];
 svgCols('chBond',EB.map(e=>e[0]),[{n:'Yurt dışı tahvil',c:'var(--red)',v:EB.map(e=>e[1])}],{every:3,f:v=>nf(v,2)+' milyar $',ax:v=>nf(v),short:yr,top:i=>nf(EB[i][1],1),topY:i=>EB[i][1]});
 $('tBond').tBodies[0].innerHTML=[['14.01.2026','14.03.2033','Dolar tahvil','2.000 mn $','%6,300','%6,350','245 bp'],['14.01.2026','14.01.2038','Dolar tahvil','1.500 mn $','%6,875','%6,900','276 bp'],['10.02.2026','10.03.2034','Avro tahvil','2.000 mn € (2.360 mn $)','%5,150','%5,200','242 bp'],['22.04.2026','22.05.2031','Dolar tahvil','2.000 mn $','%6,375','%6,400','250 bp'],['02.07.2026','02.07.2032','Kira sertifikası (sukuk)','2.750 mn $','%6,700','%6,750','260 bp'],['30.09.2026','30.01.2037','Sürdürülebilir tahvil','1.500 mn $','%7,500','%7,650','253 bp'],['25.11.2026','25.11.2034','Yeşil avro tahvil','1.250 mn €','%5,850','%6,125','272,5 bp']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="num">${r[3]}</td><td class="num">${r[4]}</td><td class="num">${r[5]}</td><td class="num">${r[6]}</td></tr>`).join('');
-rows('rMix',[['Dolar cinsi',22.9],['Sabit kuponlu TL',23.3],['Değişken faizli TL',21.1],['Altın',14.9],['Kuponsuz TL',9.0],['TL kira sertifikası',4.7],['TÜFE\'ye endeksli',3.0],['Avro cinsi',1.0]],{f:v=>'%'+nf(v,1),c:'var(--red)'});
+rows('rMix',[['Sabit kuponlu TL',23.3],['Dolar cinsi',22.9],['Değişken faizli TL',21.1],['Altın',14.9],['Kuponsuz TL',9.0],['TL kira sertifikası',4.7],['TÜFE\'ye endeksli',3.0],['Avro cinsi',1.0]],{f:v=>'%'+nf(v,1),c:'var(--red)'});
 
 /* faiz */
 const IN=[['2002',51.7,85.7],['2003',58.5,70.9],['2004',56.5,56.3],['2005',45.7,38.2],['2006',46.0,33.4],['2007',48.8,31.9],['2008',50.7,30.1],['2009',53.2,30.9],['2010',48.3,22.9],['2011',42.2,16.6],['2012',48.4,17.4],['2013',50.0,15.3],['2014',49.9,14.2],['2015',53.0,13.0],['2016',50.2,10.9],['2017',56.7,10.6],['2018',74.0,11.9],['2019',99.9,14.8],['2020',134.0,16.1],['2021',180.9,15.5],['2022',310.9,13.2],['2023',674.6,15.0],['2024',1270.5,17.4],['2025',2054.4,18.6],['2026',2824.9,19.4,1],['2027',3975.0,20.0,1]];
@@ -478,7 +478,7 @@ $('ihaleKpi').innerHTML=[
  card('İhale faizi − AOFM','+165 bp','8 Ara 301G bono %40,65 vs AOFM %39,0')
 ].join('');
 const RR=[['2021',90.1,0],['2022',132.3,0],['2023',139.5,0],['2024',133.1,0],['2025',133.0,0],['26/11A',92.0,0],['Ara*',90.1,1],['Oca*',95.0,1],['Şub*',94.8,1],['27P*',100.0,1]];
-svgCols('chRollRate',RR.map(r=>r[0]),[{n:'İç borç çevirme oranı',c:'var(--slate)',v:RR.map(r=>r[1])}],{vmax:160,f:v=>'%'+nf(v,1),ax:v=>'%'+nf(v),every:2,short:c=>c.replace(/^20/,'’'),proj:RR.map(r=>r[2]),top:i=>'%'+nf(RR[i][1],0),topY:i=>RR[i][1],topAll:1,ref:{v:100,t:'%100 (Net yeni borç eşiği)',c:'var(--red)',x:'l'},tipx:i=>RR[i][2]?'<br><i>HMB stratejisi / 2027 Program hedefi</i>':'<br><i>Gerçekleşme (HMB)</i>'});
+svgCols('chRollRate',RR.map(r=>r[0]),[{n:'İç borç çevirme oranı',c:'var(--slate)',v:RR.map(r=>r[1])}],{vmax:160,f:v=>'%'+nf(v,1),ax:v=>'%'+nf(v),every:2,short:c=>c.replace(/^20/,'’'),proj:RR.map(r=>r[2]),top:i=>'%'+nf(RR[i][1],0),topY:i=>RR[i][1],topAll:1,ref:{v:100,t:'%100 (Net yeni borç eşiği)',c:'var(--red)',x:'r',dx:-46},tipx:i=>RR[i][2]?'<br><i>HMB stratejisi / 2027 Program hedefi</i>':'<br><i>Gerçekleşme (HMB)</i>'});
 
 const W27=[
  // [ay, iç servis, dış servis, proj, not]
@@ -495,7 +495,7 @@ const W27=[
  ['Kas*',547.0,85.0,1,'2027 Finansman Programı kalanı (hesap)'],
  ['Ara*',547.0,84.3,1,'2027 Finansman Programı kalanı (hesap)']
 ];
-svgCols('chWall27',W27.map(w=>w[0]),[{n:'İç borç servisi',c:'var(--slate)',v:W27.map(w=>w[1])},{n:'Dış borç servisi',c:'var(--red)',v:W27.map(w=>w[2])}],{stack:1,every:2,f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v),proj:W27.map(w=>w[3]),top:i=>nf(W27[i][1]+W27[i][2],0),topY:i=>W27[i][1]+W27[i][2],topAll:1,tipx:i=>`<br>Toplam: ${nf(W27[i][1]+W27[i][2],1)} mr TL<br><i>${W27[i][4]}</i>`});
+svgCols('chWall27',W27.map(w=>w[0]),[{n:'İç borç servisi',c:'var(--slate)',v:W27.map(w=>w[1])},{n:'Dış borç servisi',c:'var(--red)',v:W27.map(w=>w[2])}],{stack:1,xAt:(i,n,w)=>w>=360||i===0||i===1||i===6||i===11,f:v=>nf(v,1)+' milyar TL',ax:v=>nf(v),proj:W27.map(w=>w[3]),top:i=>nf(W27[i][1]+W27[i][2],0),topY:i=>W27[i][1]+W27[i][2],topAll:1,tipx:i=>`<br>Toplam: ${nf(W27[i][1]+W27[i][2],1)} mr TL<br><i>${W27[i][4]}</i>`});
 
 const SP=[['2022',17.0,12.8],['2023',20.8,22.5],['2024',38.6,48.5],['2025',38.8,43.2],['O–A 26',40.5,40.0],['Eki 26',38.4,39.0],['8 Ara',40.65,39.0]];
 svgLines('chSpread',SP.map(s=>s[0]),[{n:'Hazine ihale bileşik faizi',c:'var(--red)',v:SP.map(s=>s[1])},{n:'TCMB AOFM (efektif)',c:'var(--teal)',v:SP.map(s=>s[2])}],{min:0,max:55,ticks:[0,10,20,30,40,50],ax:v=>'%'+v,f:v=>'%'+nf(v,2)});
