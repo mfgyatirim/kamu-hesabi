@@ -1,0 +1,145 @@
+{
+  "parsed_at": "2026-12-15T12:46:46.621376Z",
+  "source_url": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Konsolide-Butce-Denge-Tablosu-c999e78fa1cae302.xls",
+  "year": "2026",
+  "unit": "milyar TL",
+  "unit_detected": "(Bin TL)",
+  "latest_month": "KASIM",
+  "months_count": 11,
+  "parsed_rows_count": 9,
+  "ytd_source": "col_14",
+  "ytd": {
+    "gider": 17352.01,
+    "faiz_haric": 14667.26,
+    "personel": 4732.88,
+    "cari_transfer": 6191.65,
+    "faiz": 2684.76,
+    "gelir": 15174.28,
+    "vergi": 13117.24,
+    "denge": -2177.73,
+    "faiz_disi_denge": 507.03
+  },
+  "monthly": {
+    "OCAK": {
+      "gider": 1635.79,
+      "faiz_haric": 1179.37,
+      "personel": 502.3,
+      "cari_transfer": 513.64,
+      "faiz": 456.42,
+      "gelir": 1421.24,
+      "vergi": 1181.22,
+      "denge": -214.54,
+      "faiz_disi_denge": 241.87
+    },
+    "ŞUBAT": {
+      "gider": 1329.23,
+      "faiz_haric": 1145.53,
+      "personel": 390.19,
+      "cari_transfer": 547.93,
+      "faiz": 183.7,
+      "gelir": 1353.59,
+      "vergi": 1121.98,
+      "denge": 24.37,
+      "faiz_disi_denge": 208.06
+    },
+    "MART": {
+      "gider": 1460.42,
+      "faiz_haric": 1224.46,
+      "personel": 406.44,
+      "cari_transfer": 542.22,
+      "faiz": 235.96,
+      "gelir": 1230.54,
+      "vergi": 1057.17,
+      "denge": -229.87,
+      "faiz_disi_denge": 6.09
+    },
+    "NİSAN": {
+      "gider": 1524.89,
+      "faiz_haric": 1267.26,
+      "personel": 397.65,
+      "cari_transfer": 521.51,
+      "faiz": 257.63,
+      "gelir": 1186.16,
+      "vergi": 1012.19,
+      "denge": -338.73,
+      "faiz_disi_denge": -81.09
+    },
+    "MAYIS": {
+      "gider": 1384.39,
+      "faiz_haric": 1255.45,
+      "personel": 407.51,
+      "cari_transfer": 524.36,
+      "faiz": 128.94,
+      "gelir": 1086.17,
+      "vergi": 931.52,
+      "denge": -298.22,
+      "faiz_disi_denge": -169.28
+    },
+    "HAZİRAN": {
+      "gider": 1395.47,
+      "faiz_haric": 1193.86,
+      "personel": 389.47,
+      "cari_transfer": 465.59,
+      "faiz": 201.61,
+      "gelir": 1509.63,
+      "vergi": 1315.66,
+      "denge": 114.16,
+      "faiz_disi_denge": 315.77
+    },
+    "TEMMUZ": {
+      "gider": 1790.5,
+      "faiz_haric": 1463.74,
+      "personel": 461.57,
+      "cari_transfer": 611.45,
+      "faiz": 326.76,
+      "gelir": 1412.4,
+      "vergi": 1234.84,
+      "denge": -378.1,
+      "faiz_disi_denge": -51.34
+    },
+    "AĞUSTOS": {
+      "gider": 1642.06,
+      "faiz_haric": 1444.98,
+      "personel": 430.26,
+      "cari_transfer": 624.73,
+      "faiz": 197.08,
+      "gelir": 1654.91,
+      "vergi": 1473.31,
+      "denge": 12.85,
+      "faiz_disi_denge": 209.93
+    },
+    "EYLÜL": {
+      "gider": 1785.39,
+      "faiz_haric": 1522.35,
+      "personel": 455.64,
+      "cari_transfer": 679.38,
+      "faiz": 263.04,
+      "gelir": 1253.15,
+      "vergi": 1074.09,
+      "denge": -532.24,
+      "faiz_disi_denge": -269.2
+    },
+    "EKİM": {
+      "gider": 1779.38,
+      "faiz_haric": 1478.06,
+      "personel": 441.97,
+      "cari_transfer": 615.22,
+      "faiz": 301.32,
+      "gelir": 1298.28,
+      "vergi": 1141.12,
+      "denge": -481.09,
+      "faiz_disi_denge": -179.78
+    },
+    "KASIM": {
+      "gider": 1624.51,
+      "faiz_haric": 1492.2,
+      "personel": 449.88,
+      "cari_transfer": 545.61,
+      "faiz": 132.31,
+      "gelir": 1768.2,
+      "vergi": 1574.14,
+      "denge": 143.69,
+      "faiz_disi_denge": 276.0
+    }
+  }
+}
