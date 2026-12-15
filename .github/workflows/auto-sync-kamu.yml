@@ -2,7 +2,7 @@ name: 2 Saatlik Otomatik Veri Takibi ve Güncelleme
 
 on:
   schedule:
-    - cron: '0 */2 * * *'
+    - cron: '23 */2 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -16,17 +16,18 @@ permissions:
 jobs:
   auto-sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Depoyu çek
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Node.js 20 kur
-        uses: actions/setup-node@v4
+      - name: Node.js 24 kur
+        uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Python 3.12 ve xlrd kur
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -46,7 +47,7 @@ jobs:
           if [ -f /tmp/guncellik.md ]; then cat /tmp/guncellik.md; fi
 
       - name: Geciken / yeni resmî veri varsa hatırlatıcı Issue aç veya güncelle
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         with:
           script: |
             const fs = require('fs');
