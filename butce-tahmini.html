@@ -25,7 +25,7 @@
 <meta name="twitter:description" content="Resmî bütçe sonuçları açıklanmadan önce 5 katmanlı tahmin algoritmasıyla üretilen aylık merkezi yönetim bütçe öngörüsü: (1) 7 Aralık Kasım 2026 Hazine nakit…">
 <meta name="twitter:image" content="https://mfgyatirim.github.io/kamu-hesabi/og-card.png">
 <!-- SEO:END -->
-<link rel="stylesheet" href="site.css?v=20261215e1">
+<link rel="stylesheet" href="site.css?v=20261215e2">
 </head>
 <body>
 <header class="mast band">
@@ -252,9 +252,9 @@
 </section>
 </main>
 
-<footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Veriler HMB, SBB, TÜİK, TCMB, SGK ve Sayıştay'ın resmî yayınlarından derlenmiştir. Rakamlar 13 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="karne.html">Bütçe karnesi</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a> · <a href="https://github.com/mfgyatirim/kamu-hesabi/issues/new" target="_blank" rel="noopener">Hata bildir / Veri öner</a>.</p></div></footer>
+<footer class="band"><div class="wrap"><p style="font:700 20px 'Libre Caslon Text',Georgia,serif">Kamu Hesabı</p><p>Türkiye'de kamu maliyesine dair resmi verilerin bağımsız derlemesi. Veriler HMB, SBB, TÜİK, TCMB, SGK ve Sayıştay'ın resmî yayınlarından derlenmiştir. Rakamlar 14 Aralık 2026 itibarıyla açıklanmış son verilerdir. <a href="index.html">Genel bakışa dön</a> · <a href="karne.html">Bütçe karnesi</a> · <a href="yontem.html">Yöntem ve sözlük</a> · <a href="degisiklik.html">Değişiklik günlüğü</a> · <a href="takvim.html">Veri yayın takvimi</a> · <a href="veri.json" data-zip>Tüm veriyi indir (zip)</a> · <a href="https://github.com/mfgyatirim/kamu-hesabi/issues/new" target="_blank" rel="noopener">Hata bildir / Veri öner</a>.</p></div></footer>
 <div id="tip" role="status"></div>
-<script src="kh.js?v=20261215e1"></script>
+<script src="kh.js?v=20261215e2"></script>
 <script>
 {
 const {$,nf,esc,card,rows,svgCols,svgPN}=KH;
@@ -482,7 +482,7 @@ function renderAll(){
   card('Aralık 2026 dengesi (T)',sgn(R.ara.bal,1)+' mr TL',`Gider ${tlU(R.ara.gid.tot)} · Yıl sonu sıçraması`),
   card('2026 yıl sonu açığı (T)',tl(R.y26.bal),`GSYH %${nf(Math.abs(R.y26.gdpPct),2)} · OVP −2,63 tr`),
   card('Ocak 2027 itfası (Resmî)','777,8 mr TL','Anapara 280,1 + Faiz 497,7 mr (5,6× Ara)'),
-  card('Ocak 2027 faiz gideri (T)',nf(R.oca.gid.faiz,1)+' mr TL',`2027 ödeneğinin %${nf(R.oca.gid.faiz/3975*100,1)}'i tek ayda`),
+  card('Ocak 2027 faiz gideri (T)',nf(R.oca.gid.faiz,1)+' mr TL',((v)=>`2027 ödeneğinin %${nf(v,1)}${(d=>d?({1:"'i",2:"'si",3:"'ü",4:"'ü",5:"'i",6:"'sı",7:"'si",8:"'i",9:"'u"})[d]:"'ı")(Math.round(v*10)%10)} tek ayda`)(R.oca.gid.faiz/3975*100)),
   card('Ocak 2027 dengesi (T)',sgn(R.oca.bal,1)+' mr TL',`Faiz dışı ${sgn(R.oca.fdd,1)} mr fazla`)
  ].join('');
 
