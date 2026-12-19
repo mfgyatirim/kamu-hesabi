@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-18T13:20:28.745Z",
+  "checked_at": "2026-12-19T23:13:38.181Z",
   "fx": {
     "ok": true,
     "status": 200,
@@ -116,7 +116,7 @@
       "denge_xls_url": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Konsolide-Butce-Denge-Tablosu-c999e78fa1cae302.xls",
       "files": {
         "my_denge": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Konsolide-Butce-Denge-Tablosu-c999e78fa1cae302.xls",
-        "my_gelir_detay2": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Butce-Gelirleri-Ay-Ici-Tahsilatlari-Detay2-69bc67c278ebf81b.xls",
+        "my_gelir_detay2": null,
         "my_gider_ekod4": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Butce-Giderleri-Ay-Ici-Gerceklesmeleri-Ekod4-0fc50bcdfa104017.xls",
         "my_gider_fkod3": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Butce-Giderleri-Ay-Ici-Gerceklesmeleri-Fkod3-2fbc2314beb855fb.xls",
         "my_gider_program": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Butce-Giderleri-Ay-Ici-Gerceklesmeleri-Program-Siniflandirmasi-b9ff8ee0f4cea812.xls",
@@ -126,8 +126,8 @@
         "ob_kurulus": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Kurulus-Bazinda-Odenek-ve-Harcamalar-Tablosu-dd4b0c93ff43d79a.xls",
         "ddk_kurulus": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Kurulus-Bazinda-Odenek-ve-Harcamalar-Tablosu-611052fe00f67ad4.xls",
         "prev_my_denge": "https://ms.hmb.gov.tr/uploads/sites/3/2026/07/Merkezi-Yonetim-Konsolide-Butce-Denge-Tablosu-fc42d75877dbffcb.xls",
-        "prev_my_gider_ekod4": "https://ms.hmb.gov.tr/uploads/sites/3/2026/07/Merkezi-Yonetim-Butce-Giderleri-Ay-Ici-Gerceklesmeleri-Ekod4-806ef1f194ed6f4d.xls",
-        "prev_my_gider_fkod3": "https://ms.hmb.gov.tr/uploads/sites/3/2026/07/Merkezi-Yonetim-Butce-Giderleri-Ay-Ici-Gerceklesmeleri-Fkod3-986c3d05ac4843df.xls",
+        "prev_my_gider_ekod4": null,
+        "prev_my_gider_fkod3": null,
         "prev_my_gelir_detay2": "https://ms.hmb.gov.tr/uploads/sites/3/2026/07/Merkezi-Yonetim-Butce-Gelirleri-Ay-Ici-Tahsilatlari-Detay2-1eef1485e5ba3f79.xls",
         "prev_gb_kurulus": "https://ms.hmb.gov.tr/uploads/sites/3/2026/07/Kurulus-Bazinda-Odenek-ve-Harcamalar-Tablosu-236e051b2f2ae827.xls",
         "prev_ob_kurulus": "https://ms.hmb.gov.tr/uploads/sites/3/2026/07/Kurulus-Bazinda-Odenek-ve-Harcamalar-Tablosu-c00ad0ae23824b2a.xls"
@@ -142,11 +142,6 @@
           "text": "Merkezi Yönetim Konsolide Bütçe Denge Tablosu (Önceki Yılla Karşılaştırmalı)",
           "href": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Konsolide-Butce-Denge-Tablosu-Onceki-Yilla-Karsilastirmali-8956c88f36170824.xls",
           "category": "denge"
-        },
-        {
-          "text": "Merkezi Yönetim Bütçe Gelirleri Ay İçi Tahsilatları (Detay2)",
-          "href": "https://ms.hmb.gov.tr/uploads/sites/3/2026/12/Merkezi-Yonetim-Butce-Gelirleri-Ay-Ici-Tahsilatlari-Detay2-69bc67c278ebf81b.xls",
-          "category": "gelir"
         },
         {
           "text": "Merkezi Yönetim Bütçe Giderleri Gerçekleşmeleri Eko_Fonk",
