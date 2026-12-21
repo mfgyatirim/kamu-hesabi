@@ -1,17 +1,17 @@
 {
-  "checked_at": "2026-12-20T05:23:29.339Z",
+  "checked_at": "2026-12-21T23:08:53.359Z",
   "fx": {
     "ok": true,
     "status": 200,
     "url": "https://www.tcmb.gov.tr/kurlar/today.xml",
-    "tarih": "18.12.2026",
+    "tarih": "21.12.2026",
     "USD": {
-      "buying": 51.2318,
-      "selling": 51.3241
+      "buying": 51.3481,
+      "selling": 51.4406
     },
     "EUR": {
-      "buying": 54.9333,
-      "selling": 55.0322
+      "buying": 54.901,
+      "selling": 54.9999
     }
   },
   "cpi": {
@@ -180,15 +180,15 @@
       "status": 200,
       "url": "https://www.hmb.gov.tr/kamu-finansmani-istatistikleri",
       "files": {
-        "borc_doviz_faiz": "https://ms.hmb.gov.tr/uploads/2026/11/Merkezi_Yonetim_Borc_Stoku_Doviz-Faiz_Yapisi-b5b50d03c8e6b160.xls",
-        "borc_vade": "https://ms.hmb.gov.tr/uploads/2026/11/Merkezi_Yonetim_Borc_Stokunun_Vadeye_Kalan_Ortalama_Suresi-21ebdb64e7ddf4d6.xls",
-        "borc_enstruman": "https://ms.hmb.gov.tr/uploads/2026/11/Merkezi_Yonetim_Borc_Stoku_Enstruman_Dagilimi-4cea02a8dae69f33.xls",
+        "borc_doviz_faiz": "https://ms.hmb.gov.tr/uploads/2026/12/Merkezi_Yonetim_Borc_Stoku_Doviz-Faiz_Yapisi-ea2f8acc7a5b529e.xls",
+        "borc_vade": "https://ms.hmb.gov.tr/uploads/2026/12/Merkezi_Yonetim_Borc_Stokunun_Vadeye_Kalan_Ortalama_Suresi-28141d28a9cc7b28.xls",
+        "borc_enstruman": "https://ms.hmb.gov.tr/uploads/2026/12/Merkezi_Yonetim_Borc_Stoku_Enstruman_Dagilimi-84cb7933cd63d42a.xls",
         "nakit_denge": null
       },
       "links": [
         {
           "text": "Merkezi Yönetim Borç Stoku Döviz-Faiz Yapısı",
-          "href": "https://ms.hmb.gov.tr/uploads/2026/11/Merkezi_Yonetim_Borc_Stoku_Doviz-Faiz_Yapisi-b5b50d03c8e6b160.xls"
+          "href": "https://ms.hmb.gov.tr/uploads/2026/12/Merkezi_Yonetim_Borc_Stoku_Doviz-Faiz_Yapisi-ea2f8acc7a5b529e.xls"
         },
         {
           "text": "",
@@ -196,7 +196,7 @@
         },
         {
           "text": "Merkezi Yönetim Borç Stoku Enstrüman Dağılımı",
-          "href": "https://ms.hmb.gov.tr/uploads/2026/11/Merkezi_Yonetim_Borc_Stoku_Enstruman_Dagilimi-4cea02a8dae69f33.xls"
+          "href": "https://ms.hmb.gov.tr/uploads/2026/12/Merkezi_Yonetim_Borc_Stoku_Enstruman_Dagilimi-84cb7933cd63d42a.xls"
         },
         {
           "text": "",
@@ -204,7 +204,7 @@
         },
         {
           "text": "Merkezi Yönetim Borç Stokunun Vadeye Kalan Ortalama Süresi",
-          "href": "https://ms.hmb.gov.tr/uploads/2026/11/Merkezi_Yonetim_Borc_Stokunun_Vadeye_Kalan_Ortalama_Suresi-21ebdb64e7ddf4d6.xls"
+          "href": "https://ms.hmb.gov.tr/uploads/2026/12/Merkezi_Yonetim_Borc_Stokunun_Vadeye_Kalan_Ortalama_Suresi-28141d28a9cc7b28.xls"
         },
         {
           "text": "",
