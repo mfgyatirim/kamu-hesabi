@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-22T15:59:38.110Z",
+  "checked_at": "2026-12-22T17:32:38.675Z",
   "fx": {
     "ok": true,
     "status": 200,
@@ -251,6 +251,16 @@
           "href": "https://ms.hmb.gov.tr/uploads/2024/12/Doviz-Cinsi-Kira_Sertifikasi_-1.pdf"
         }
       ]
+    },
+    "butce_kanunu_takip": {
+      "ok": true,
+      "target_year": "2027",
+      "rg_url": "https://www.resmigazete.gov.tr/",
+      "sbb_url": "https://www.sbb.gov.tr/merkezi-yonetim-butce-kanunlari/",
+      "rg_hit": false,
+      "rg_titles": [],
+      "sbb_published": false,
+      "sbb_links": []
     }
   }
 }

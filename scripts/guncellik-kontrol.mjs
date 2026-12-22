@@ -76,9 +76,11 @@ for (const item of veriTakvimi) {
   const pageFile = (item.sayfa || "index").replace(/\.html$/, "") + ".html";
   let lastUpdated = UPD[pageFile] || "2026-12-09";
   if (hmbLive && hmbSyncDate && hmbSyncDate > lastUpdated) {
-    const isBud = /bütçe gerçekleşme|merkezi yönetim bütçe|muhasebat/i.test(item.ad || "");
-    const isCpi = /tüfe|enflasyon/i.test(item.ad || "") && hmbLive.live_macro?.cpi_period >= item.tarih.slice(0, 7);
-    const isBorc = /borç stoku|borç yönetimi/i.test(item.ad || "") && hmbLive.borc?.vade_label && hmbLive.borc.vade_label !== "2026 Ekim";
+    const [iy, im] = item.tarih.slice(0, 7).split("-").map(Number);
+    const prevYm = im === 1 ? `${iy - 1}-12` : `${iy}-${String(im - 1).padStart(2, "0")}`;
+    const isBud = /bütçe gerçekleşme|merkezi yönetim bütçe|muhasebat/i.test(item.ad || "") && hmbLive.year && `${hmbLive.year}-${String(hmbLive.months_count || 0).padStart(2, "0")}` >= prevYm;
+    const isCpi = /tüfe|enflasyon/i.test(item.ad || "") && hmbLive.live_macro?.cpi_period && hmbLive.live_macro.cpi_period >= prevYm;
+    const isBorc = /merkezi yönetim borç stoku/i.test(item.ad || "") && hmbLive.borc?.stok_ym && hmbLive.borc.stok_ym >= prevYm;
     if (isBud || isCpi || isBorc) lastUpdated = hmbSyncDate;
   }
   const row = {
@@ -102,6 +104,24 @@ for (const item of veriTakvimi) {
     gelecek7Gun.push(row);
   } else if (diff > 7 && diff <= 30) {
     gelecek30Gun.push(row);
+  }
+}
+
+// 3b. Resmî Gazete / SBB yeni Bütçe Kanunu yayını tespit edildiyse otomatik ekle
+if (hmbLive?.butce_kanunu && (hmbLive.butce_kanunu.rg_hit || hmbLive.butce_kanunu.sbb_published)) {
+  const ty = hmbLive.butce_kanunu.target_year || "2027";
+  const already = guncellemeGerekli.some((r) => new RegExp(`${ty}.*Bütçe Kanunu`, "i").test(r.ad || ""));
+  if (!already && (UPD["index.html"] || "") < TODAY) {
+    guncellemeGerekli.unshift({
+      tarih: TODAY,
+      gunFarki: 0,
+      ad: `${ty} Yılı Merkezi Yönetim Bütçe Kanunu (Resmî Gazete / SBB yayını tespit edildi)`,
+      kurum: "TBMM / Resmî Gazete / SBB",
+      durum: "Canlı Tespit",
+      sayfa: "index.html",
+      sayfaSonGuncelleme: UPD["index.html"] || "2026-12-22",
+      kaynak: hmbLive.butce_kanunu.rg_hit ? hmbLive.butce_kanunu.rg_url : hmbLive.butce_kanunu.sbb_url,
+    });
   }
 }
 

@@ -311,6 +311,58 @@ async function fetchHmbKamuFinansmani() {
   }
 }
 
+/**
+ * Resmî Gazete & SBB Bütçe Kanunları takipçisi:
+ * Yeni yılın Merkezi Yönetim Bütçe Kanunu veya Kesin Hesap Kanunu Resmî Gazete'de
+ * ya da SBB'de yayımlandığı saat otomatik tespit eder.
+ */
+async function fetchBudgetLawWatch() {
+  const nowYear = new Date(Date.now() + 3 * 3600 * 1000).getUTCFullYear();
+  const targetYear = nowYear + 1; // Aralık 2026 -> 2027 Bütçe Kanunu
+  const rgUrl = "https://www.resmigazete.gov.tr/";
+  const sbbUrl = "https://www.sbb.gov.tr/merkezi-yonetim-butce-kanunlari/";
+  const out = {
+    ok: false,
+    target_year: String(targetYear),
+    rg_url: rgUrl,
+    sbb_url: sbbUrl,
+    rg_hit: false,
+    rg_titles: [],
+    sbb_published: false,
+    sbb_links: [],
+  };
+  try {
+    const [rgRes, sbbRes] = await Promise.all([
+      fetchText(rgUrl).catch(() => ({ ok: false, text: "" })),
+      fetchText(sbbUrl).catch(() => ({ ok: false, text: "" })),
+    ]);
+    if (rgRes.ok && rgRes.text) {
+      out.ok = true;
+      const plain = stripTags(rgRes.text.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " "));
+      const rgRe = new RegExp(`(?:${targetYear}|${nowYear})\\s+Yılı\\s+Merkezi\\s+Yönetim\\s+Bütçe\\s+Kanunu|Merkezi\\s+Yönetim\\s+Kesin\\s+Hesap\\s+Kanunu|\\b760[01]\\b`, "gi");
+      const hits = [...plain.matchAll(rgRe)].map((m) => plain.slice(Math.max(0, m.index - 20), Math.min(plain.length, m.index + 120)).trim());
+      if (hits.length) {
+        out.rg_hit = true;
+        out.rg_titles = [...new Set(hits)].slice(0, 5);
+      }
+    }
+    if (sbbRes.ok && sbbRes.text) {
+      out.ok = true;
+      const lawRe = new RegExp(`(?:^|[^\\d])${targetYear}\\s+Yılı\\s+(?:Merkezi\\s+Yönetim\\s+)?Bütçe\\s+Kanunu`, "i");
+      const uploadRe = new RegExp(`uploads/${nowYear}/12/[^"']*${targetYear}[^"']*\\.(?:xlsx?|pdf)`, "gi");
+      const sbbMatches = [...sbbRes.text.matchAll(uploadRe)].map((m) => m[0]);
+      const links = extractLinks(sbbRes.text, sbbUrl, new RegExp(`${targetYear}.*Bütçe\\s+Kanunu|${targetYear}-Yili-.*Butce`, "i"), 10);
+      if (lawRe.test(stripTags(sbbRes.text)) || sbbMatches.length > 0 || links.length > 0) {
+        out.sbb_published = true;
+        out.sbb_links = links.slice(0, 8);
+      }
+    }
+  } catch (err) {
+    out.error = err?.message || String(err);
+  }
+  return out;
+}
+
 async function main() {
   let existing = null;
   if (fs.existsSync(OUT_PATH)) {
@@ -319,11 +371,12 @@ async function main() {
     } catch {}
   }
 
-  const [fx, muhasebat, hmbKamu, tcmbCpi] = await Promise.all([
+  const [fx, muhasebat, hmbKamu, tcmbCpi, budgetLaw] = await Promise.all([
     fetchTcmbFx(),
     fetchMuhasebatButce(),
     fetchHmbKamuFinansmani(),
     fetchTcmbCpi(),
+    fetchBudgetLawWatch(),
   ]);
 
   const keepValid = (next, prev) => (!next?.ok && prev?.ok ? prev : next);
@@ -334,6 +387,7 @@ async function main() {
     sources: {
       muhasebat_butce: keepValid(muhasebat, existing?.sources?.muhasebat_butce),
       hmb_kamu_finansmani: keepValid(hmbKamu, existing?.sources?.hmb_kamu_finansmani),
+      butce_kanunu_takip: keepValid(budgetLaw, existing?.sources?.butce_kanunu_takip),
     },
   };
 

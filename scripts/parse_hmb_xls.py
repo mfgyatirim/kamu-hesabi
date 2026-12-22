@@ -568,22 +568,112 @@ def parse_kurulus(wb: xlrd.Book | None, months_n: int, scope: str) -> dict[str, 
 
 
 def parse_borc_books(wb_df: xlrd.Book | None, wb_vade: xlrd.Book | None) -> dict | None:
-    """HMB Merkezi Yönetim Borç Stoku Döviz-Faiz & Ortalama Vade .xls ayrıştırıcısı."""
+    """HMB Merkezi Yönetim Borç Stoku Döviz-Faiz (milyar TL & paylar) + Ortalama Vade ayrıştırıcısı."""
     borc: dict = {}
     if wb_df is not None:
         try:
+            # Sheet 0 is the latest year (e.g. '2026', auto-rolls to '2027')
             sh = wb_df.sheet_by_index(0)
-            # Find latest year/month row with numeric domestic/external/total TL debt
-            for r in range(sh.nrows - 1, 2, -1):
-                vals = [sh.cell_value(r, c) for c in range(min(12, sh.ncols))]
-                nums = [to_float(v) for v in vals]
-                pos = [x for x in nums if x is not None and x > 1000]
-                lbl = " ".join(str(v or "").strip() for v in vals[:3]).strip()
-                if len(pos) >= 3 and re.search(r"202[5-9]", lbl):
-                    borc["raw_label"] = lbl
+            yr_m = re.search(r"(202[5-9]|203\d)", str(sh.name or ""))
+            yr_str = yr_m.group(1) if yr_m else "2026"
+            # Dynamic column mapping from row 4 group headers + row 5 sub-headers
+            # Standard HMB layout (Milyon TL):
+            # col 5: İÇ BORÇ TOPLAM, col 8: DIŞ BORÇ TOPLAM, col 12: TL TOPLAM,
+            # col 15: DÖVİZ TOPLAM, col 16/17/18: SABİT/DEĞİŞKEN/TÜFE, col 19: TOPLAM STOK
+            div_to_bn = 1000.0
+            for r_u in range(min(6, sh.nrows)):
+                row_txt = " ".join(norm_tr(sh.cell_value(r_u, c)) for c in range(sh.ncols))
+                if "BIN TL" in row_txt:
+                    div_to_bn = 1_000_000.0
                     break
-        except Exception:
-            pass
+                if "MILYON TL" in row_txt:
+                    div_to_bn = 1000.0
+                    break
+            col_ic, col_dis, col_tl, col_fx, col_tot = 5, 8, 12, 15, 19
+            col_sab, col_deg, col_tuf = 16, 17, 18
+            # Verify via header rows if present
+            grp_row = None
+            for r_h in range(min(8, sh.nrows)):
+                r_txt = " ".join(norm_tr(sh.cell_value(r_h, c)) for c in range(sh.ncols))
+                if "IC BORC" in r_txt and "DIS BORC" in r_txt and "TOPLAM STOK" in r_txt:
+                    grp_row = r_h
+                    break
+            if grp_row is not None and grp_row + 1 < sh.nrows:
+                cur_grp = ""
+                for c in range(sh.ncols):
+                    g = norm_tr(sh.cell_value(grp_row, c))
+                    if g:
+                        cur_grp = g
+                    sub = norm_tr(sh.cell_value(grp_row + 1, c))
+                    if "IC BORC" in cur_grp and sub == "TOPLAM":
+                        col_ic = c
+                    elif "DIS BORC" in cur_grp and sub == "TOPLAM":
+                        col_dis = c
+                    elif "TL STOK" in cur_grp and sub == "TOPLAM":
+                        col_tl = c
+                    elif "DOVIZ STOK" in cur_grp and sub == "TOPLAM":
+                        col_fx = c
+                    elif "TOPLAM STOK" in cur_grp:
+                        if sub == "SABIT":
+                            col_sab = c
+                        elif sub == "DEGISKEN":
+                            col_deg = c
+                        elif "TUFE" in sub:
+                            col_tuf = c
+                        elif sub == "TOPLAM":
+                            col_tot = c
+
+            # Find latest populated month row (Ocak..Aralık)
+            latest_row = None
+            latest_month_idx = -1
+            latest_month_disp = ""
+            for r in range(min(sh.nrows, 25)):
+                lbl_raw = " ".join(str(sh.cell_value(r, c) or "").strip() for c in range(min(2, sh.ncols))).strip()
+                n_lbl = norm_tr(lbl_raw)
+                if n_lbl in NORM_MONTH_NAMES:
+                    tot_v = to_float(sh.cell_value(r, col_tot)) if col_tot < sh.ncols else None
+                    if tot_v is not None and tot_v > 1000:
+                        m_idx = NORM_MONTH_NAMES.index(n_lbl)
+                        if m_idx >= latest_month_idx:
+                            latest_month_idx = m_idx
+                            latest_month_disp = lbl_raw
+                            latest_row = r
+
+            if latest_row is not None:
+                def gv(c_idx):
+                    v = to_float(sh.cell_value(latest_row, c_idx)) if c_idx < sh.ncols else None
+                    return round(v / div_to_bn, 2) if v is not None else None
+
+                tot = gv(col_tot)
+                ic = gv(col_ic)
+                dis = gv(col_dis)
+                tl = gv(col_tl)
+                fx = gv(col_fx)
+                sab = gv(col_sab)
+                deg = gv(col_deg)
+                tuf = gv(col_tuf)
+                if tot and tot > 0:
+                    borc["stok_label"] = f"{yr_str} {latest_month_disp}"
+                    borc["stok_ym"] = f"{yr_str}-{latest_month_idx + 1:02d}"
+                    borc["toplam_bn"] = tot
+                    if ic is not None:
+                        borc["ic_borc_bn"] = ic
+                    if dis is not None:
+                        borc["dis_borc_bn"] = dis
+                    if tl is not None:
+                        borc["tl_borc_bn"] = tl
+                        borc["tl_pct"] = round(tl / tot * 100.0, 1)
+                    if fx is not None:
+                        borc["doviz_borc_bn"] = fx
+                        borc["doviz_pct"] = round(fx / tot * 100.0, 1)
+                    if sab is not None:
+                        borc["sabit_pct"] = round(sab / tot * 100.0, 1)
+                    if deg is not None:
+                        borc["degisken_pct"] = round(deg / tot * 100.0, 1)
+                    if tuf is not None:
+                        borc["tufe_pct"] = round(tuf / tot * 100.0, 1)
+        except Exception as exc:
+            print(f"  [UYARI] borc_doviz_faiz ayrıştırılamadı: {exc}")
     if wb_vade is not None:
         try:
             sh = wb_vade.sheet_by_index(0)
@@ -591,8 +681,7 @@ def parse_borc_books(wb_df: xlrd.Book | None, wb_vade: xlrd.Book | None) -> dict
                 vals = [sh.cell_value(r, c) for c in range(min(10, sh.ncols))]
                 lbl = " ".join(str(v or "").strip() for v in vals[:2]).strip()
                 nums = [to_float(v) for v in vals[2:] if to_float(v) is not None]
-                if len(nums) >= 3 and re.search(r"202[5-9]", lbl):
-                    # Typical columns: İç borç (yıl/ay), Dış borç, Toplam
+                if len(nums) >= 3 and re.search(r"202[5-9]|203\d", lbl):
                     borc["vade_label"] = lbl
                     borc["vade_vals"] = [round(x, 2) for x in nums[:6]]
                     break
@@ -777,6 +866,7 @@ def main() -> int:
         "kurumlar_count": len(kurumlar),
         "kurumlar": kurumlar,
         "borc": borc_info,
+        "butce_kanunu": canli.get("sources", {}).get("butce_kanunu_takip") or None,
         "live_macro": {
             "fx_date": canli.get("fx", {}).get("tarih"),
             "usd_sell": canli.get("fx", {}).get("USD", {}).get("selling"),

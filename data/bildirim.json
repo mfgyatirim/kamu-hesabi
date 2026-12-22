@@ -1,29 +1,35 @@
 {
-  "id": "2026-12-15-v9",
-  "tarih": "2026-12-15",
-  "etiket": "Tüm Site Güncellendi",
-  "baslik": "Kasım 2026 Bütçesi (+143,7 mr TL Fazla) Tüm Sayfalara & 230 Kuruma İşlendi",
-  "ozet": "HMB Muhasebat Ocak–Kasım 2026 (11 ay) kesin gerçekleşmeleri tüm 35+ bütçe/sektör sayfasına ve 230 kurum bütçesine eksiksiz işlendi: 11 aylık gider 17,35 tr TL (%91,4), gelir 15,17 tr TL (%93,3), vergi 13,12 tr TL (%94,8), bütçe açığı −2,18 tr TL, faiz dışı fazla +507,0 mr TL. Bütçe Tahmin Motoru Kasım sapma karnesiyle kalibre edildi.",
+  "id": "2026-12-22-v10",
+  "tarih": "2026-12-22",
+  "etiket": "TBMM & HMB Güncellendi",
+  "baslik": "7600 s. 2027 Bütçe Kanunu (27,31 tr TL), Kasım Borç Stoku (16,65 tr TL) & TCMB Rezervleri İşlendi",
+  "ozet": "21 Aralık'ta TBMM'de kabul edilen 7600 sayılı 2027 Bütçe Kanunu (27,31 tr TL gider, 23,44 tr TL gelir, −3,87 tr TL açık) ve 2025 Kesin Hesap Kanunu, HMB 30 Kasım borç stoku (16,65 tr TL, %50,1 TL / %49,9 döviz, vade 3,99 yıl) ve TCMB 11 Aralık rezervleri (144,30 mr $, swap hariç +3,10 mr $) ile 2027 Para Politikası Metni tüm ilgili sayfalara işlendi.",
   "link": "karne.html",
-  "linkMetin": "Kasım 2026 Bütçe Karnesi'ni incele →",
+  "linkMetin": "Güncel Bütçe Karnesi & Borç verilerini incele →",
   "yaklasan": [
     {
-      "tarih": "2026-12-17",
-      "ad": "PPK toplantı özeti",
-      "kurum": "TCMB",
-      "sayfa": "merkez-bankasi.html"
-    },
-    {
-      "tarih": "2026-12-18",
-      "ad": "2027 Yılı Para Politikası metni",
-      "kurum": "TCMB",
-      "sayfa": "merkez-bankasi.html"
-    },
-    {
-      "tarih": "2026-12-21",
-      "ad": "Merkezi yönetim borç stoku (Kasım 2026)",
-      "kurum": "HMB",
+      "tarih": "2026-12-31",
+      "ad": "7600 s. 2027 Bütçe Kanunu Resmî Gazete yayımı & 3.Çeyrek AB Borç Stoku",
+      "kurum": "RG / HMB",
       "sayfa": "borclanma.html"
+    },
+    {
+      "tarih": "2027-01-04",
+      "ad": "Aralık 2026 TÜFE ve 2026 yıl sonu enflasyonu",
+      "kurum": "TÜİK",
+      "sayfa": "enflasyon.html"
+    },
+    {
+      "tarih": "2027-01-15",
+      "ad": "2026 Tam Yıl Merkezi Yönetim Bütçe Gerçekleşmesi",
+      "kurum": "HMB",
+      "sayfa": "karne.html"
+    },
+    {
+      "tarih": "2027-01-21",
+      "ad": "2027 yılının ilk PPK faiz kararı (2027'de 8 toplantı)",
+      "kurum": "TCMB",
+      "sayfa": "merkez-bankasi.html"
     }
   ]
 }

@@ -249,7 +249,7 @@ const khIdle=(fn,t=120)=>{if(window.requestIdleCallback)requestIdleCallback(fn,{
 window.addEventListener('DOMContentLoaded',()=>khIdle(tblInit,100));
 
 /* sayfa son güncelleme etiketi (değişiklik günlüğünden) */
-const UPD=/*UPD*/{"yontem.html":"2026-12-09","index.html":"2026-12-15","karne.html":"2026-12-15","butce-tahmini.html":"2026-12-15","alim-gucu.html":"2026-12-09","cezalar.html":"2026-12-09","partiler.html":"2026-12-09","universiteler.html":"2026-12-09","tasinmazlar.html":"2026-12-09","ucuz-krediler.html":"2026-12-09","vergi-inceleme.html":"2026-12-09","madencilik.html":"2026-12-09","belediye-sirketleri.html":"2026-12-09","dis-yardimlar.html":"2026-12-09","su-altyapi.html":"2026-12-09","saglik-cepten.html":"2026-12-09","dijital-kamu.html":"2026-12-09","proje-maliyetleri.html":"2026-12-09","karsilastir.html":"2026-12-09","kultur.html":"2026-12-09","arge.html":"2026-12-09","ulastirma.html":"2026-12-09","tasarruf.html":"2026-12-09","butce-uygulama.html":"2026-12-09","sosyal-guvenlik.html":"2026-12-09","sosyal-yardim.html":"2026-12-09","afet.html":"2026-12-09","emeklilik.html":"2026-12-09","calisanlar.html":"2026-12-09","egitim.html":"2026-12-09","konut.html":"2026-12-09","tesvikler.html":"2026-12-09","vergi-aflari.html":"2026-12-09","adalet.html":"2026-12-09","belediyeler.html":"2026-12-09","savunma.html":"2026-12-09","ihale.html":"2026-12-09","vergiler.html":"2026-12-13","enerji.html":"2026-12-14","iklim.html":"2026-12-09","tarim.html":"2026-12-09","borclanma.html":"2026-12-15","kamu-bankalari.html":"2026-12-09","merkez-bankasi.html":"2026-12-14","kosullu.html":"2026-12-09","tvf.html":"2026-12-09","kit.html":"2026-12-09","ozellestirme.html":"2026-12-09","english.html":"2026-12-09","vergi-harcamalari.html":"2026-12-09","degisiklik.html":"2026-12-15","enflasyon.html":"2026-12-09","vergim.html":"2026-12-09","takvim.html":"2026-12-14","sayistay.html":"2026-12-09","butce-simulatoru.html":"2026-12-09","fon.html":"2026-12-09","yatirim.html":"2026-12-09","koi.html":"2026-12-09","dunya.html":"2026-12-09","dis-ticaret.html":"2026-12-14","saglik.html":"2026-12-09","il.html":"2026-12-09","kurum-butce.html":"2026-12-09"}/*UPD*/;
+const UPD=/*UPD*/{"yontem.html":"2026-12-09","index.html":"2026-12-22","karne.html":"2026-12-22","butce-tahmini.html":"2026-12-15","alim-gucu.html":"2026-12-09","cezalar.html":"2026-12-09","partiler.html":"2026-12-09","universiteler.html":"2026-12-09","tasinmazlar.html":"2026-12-09","ucuz-krediler.html":"2026-12-09","vergi-inceleme.html":"2026-12-09","madencilik.html":"2026-12-09","belediye-sirketleri.html":"2026-12-09","dis-yardimlar.html":"2026-12-09","su-altyapi.html":"2026-12-09","saglik-cepten.html":"2026-12-09","dijital-kamu.html":"2026-12-09","proje-maliyetleri.html":"2026-12-09","karsilastir.html":"2026-12-09","kultur.html":"2026-12-22","arge.html":"2026-12-09","ulastirma.html":"2026-12-22","tasarruf.html":"2026-12-09","butce-uygulama.html":"2026-12-09","sosyal-guvenlik.html":"2026-12-09","sosyal-yardim.html":"2026-12-09","afet.html":"2026-12-09","emeklilik.html":"2026-12-09","calisanlar.html":"2026-12-09","egitim.html":"2026-12-09","konut.html":"2026-12-09","tesvikler.html":"2026-12-09","vergi-aflari.html":"2026-12-09","adalet.html":"2026-12-09","belediyeler.html":"2026-12-09","savunma.html":"2026-12-09","ihale.html":"2026-12-09","vergiler.html":"2026-12-13","enerji.html":"2026-12-14","iklim.html":"2026-12-09","tarim.html":"2026-12-09","borclanma.html":"2026-12-22","kamu-bankalari.html":"2026-12-09","merkez-bankasi.html":"2026-12-22","kosullu.html":"2026-12-09","tvf.html":"2026-12-09","kit.html":"2026-12-09","ozellestirme.html":"2026-12-09","english.html":"2026-12-09","vergi-harcamalari.html":"2026-12-09","degisiklik.html":"2026-12-22","enflasyon.html":"2026-12-09","vergim.html":"2026-12-09","takvim.html":"2026-12-22","sayistay.html":"2026-12-09","butce-simulatoru.html":"2026-12-22","fon.html":"2026-12-09","yatirim.html":"2026-12-09","koi.html":"2026-12-09","dunya.html":"2026-12-09","dis-ticaret.html":"2026-12-14","saglik.html":"2026-12-09","il.html":"2026-12-09","kurum-butce.html":"2026-12-22"}/*UPD*/;
 const updInit=()=>{const pg=(location.pathname.split('/').pop()||'index.html');if(pg==='degisiklik.html')return;const d=UPD[pg];if(!d)return;const h=document.querySelector('main h1');if(!h)return;const AYS=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];const [y,m,g]=d.split('-').map(Number);const dek=h.nextElementSibling&&h.nextElementSibling.classList.contains('dek')?h.nextElementSibling:h;const e=document.createElement('p');e.className='upd';e.innerHTML=`Son güncelleme: <time datetime="${d}">${g} ${AYS[m-1]} ${y}</time> · <a href="degisiklik.html#g${d}">Ne değişti?</a>`;dek.insertAdjacentElement('afterend',e)};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',updInit);else updInit();
 
@@ -606,7 +606,7 @@ document.querySelectorAll('.mainnav details').forEach(d=>d.addEventListener('tog
   };
 
   /* Yeni Veri Bildirimleri — data/bildirim.json'dan scripts/build.mjs ile eşitlenir */
-  const KH_NOTIF=/*NOTIF*/{"id":"2026-12-15-v9","tarih":"2026-12-15","etiket":"Tüm Site Güncellendi","baslik":"Kasım 2026 Bütçesi (+143,7 mr TL Fazla) Tüm Sayfalara & 230 Kuruma İşlendi","ozet":"HMB Muhasebat Ocak–Kasım 2026 (11 ay) kesin gerçekleşmeleri tüm 35+ bütçe/sektör sayfasına ve 230 kurum bütçesine eksiksiz işlendi: 11 aylık gider 17,35 tr TL (%91,4), gelir 15,17 tr TL (%93,3), vergi 13,12 tr TL (%94,8), bütçe açığı −2,18 tr TL, faiz dışı fazla +507,0 mr TL. Bütçe Tahmin Motoru Kasım sapma karnesiyle kalibre edildi.","link":"karne.html","linkMetin":"Kasım 2026 Bütçe Karnesi'ni incele →","yaklasan":[{"tarih":"2026-12-17","ad":"PPK toplantı özeti","kurum":"TCMB","sayfa":"merkez-bankasi.html"},{"tarih":"2026-12-18","ad":"2027 Yılı Para Politikası metni","kurum":"TCMB","sayfa":"merkez-bankasi.html"},{"tarih":"2026-12-21","ad":"Merkezi yönetim borç stoku (Kasım 2026)","kurum":"HMB","sayfa":"borclanma.html"}]}/*NOTIF*/;
+  const KH_NOTIF=/*NOTIF*/{"id":"2026-12-22-v10","tarih":"2026-12-22","etiket":"TBMM & HMB Güncellendi","baslik":"7600 s. 2027 Bütçe Kanunu (27,31 tr TL), Kasım Borç Stoku (16,65 tr TL) & TCMB Rezervleri İşlendi","ozet":"21 Aralık'ta TBMM'de kabul edilen 7600 sayılı 2027 Bütçe Kanunu (27,31 tr TL gider, 23,44 tr TL gelir, −3,87 tr TL açık) ve 2025 Kesin Hesap Kanunu, HMB 30 Kasım borç stoku (16,65 tr TL, %50,1 TL / %49,9 döviz, vade 3,99 yıl) ve TCMB 11 Aralık rezervleri (144,30 mr $, swap hariç +3,10 mr $) ile 2027 Para Politikası Metni tüm ilgili sayfalara işlendi.","link":"karne.html","linkMetin":"Güncel Bütçe Karnesi & Borç verilerini incele →","yaklasan":[{"tarih":"2026-12-31","ad":"7600 s. 2027 Bütçe Kanunu Resmî Gazete yayımı & 3.Çeyrek AB Borç Stoku","kurum":"RG / HMB","sayfa":"borclanma.html"},{"tarih":"2027-01-04","ad":"Aralık 2026 TÜFE ve 2026 yıl sonu enflasyonu","kurum":"TÜİK","sayfa":"enflasyon.html"},{"tarih":"2027-01-15","ad":"2026 Tam Yıl Merkezi Yönetim Bütçe Gerçekleşmesi","kurum":"HMB","sayfa":"karne.html"},{"tarih":"2027-01-21","ad":"2027 yılının ilk PPK faiz kararı (2027'de 8 toplantı)","kurum":"TCMB","sayfa":"merkez-bankasi.html"}]}/*NOTIF*/;
 
   const fmtTrDate=iso=>{const AYS=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];const [y,m,g]=String(iso||'').split('-').map(Number);return g&&m?`${g} ${AYS[m-1]} ${y}`:iso};
   const relDay=iso=>{const now=new Date();const t0=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());const [y,m,g]=String(iso||'').split('-').map(Number);if(!y)return iso;const d=Math.round((Date.UTC(y,m-1,g)-t0)/86400000);if(d===0)return 'Bugün';if(d===1)return 'Yarın';if(d>1&&d<=14)return d+' gün sonra';if(d<0)return 'Yayınlandı';return fmtTrDate(iso)};
@@ -1005,7 +1005,7 @@ document.querySelectorAll('.mainnav details').forEach(d=>d.addEventListener('tog
      GitHub Actions yeni HMB Muhasebat / Borç / TÜİK TÜFE / TCMB FX verisini işlediğinde
      elle HTML düzenlemeden tüm sayfaları anında günceller. */
   const initLiveHmbSync=()=>{
-    const BAKED_KEY=202611,BAKED_CPI='2026-11',BAKED_BORC='2026 Ekim';
+    const BAKED_KEY=202611,BAKED_CPI='2026-11',BAKED_BORC='2026 Kasım',BAKED_BORC_YM='2026-11';
     const SIM=/[?&]sim_live=1(?:&|$)/.test(location.search);
     const AY_CASE={OCAK:'Ocak',ŞUBAT:'Şubat',MART:'Mart',NİSAN:'Nisan',MAYIS:'Mayıs',HAZİRAN:'Haziran',TEMMUZ:'Temmuz',AĞUSTOS:'Ağustos',EYLÜL:'Eylül',EKİM:'Ekim',KASIM:'Kasım',ARALIK:'Aralık'};
     const AY_KISA={OCAK:'Oca',ŞUBAT:'Şub',MART:'Mar',NİSAN:'Nis',MAYIS:'May',HAZİRAN:'Haz',TEMMUZ:'Tem',AĞUSTOS:'Ağu',EYLÜL:'Eyl',EKİM:'Eki',KASIM:'Kas',ARALIK:'Ara'};
@@ -1023,9 +1023,10 @@ document.querySelectorAll('.mainnav details').forEach(d=>d.addEventListener('tog
       const yrNum=Number(d.year)||0,mCnt=Number(d.months_count)||0;
       const liveKey=yrNum*100+mCnt;
       const budNew=SIM||(liveKey>BAKED_KEY);
-      const borcNew=SIM||Boolean(d.borc&&d.borc.vade_label&&d.borc.vade_label!==BAKED_BORC);
+      const borcNew=SIM||Boolean(d.borc&&((d.borc.stok_ym&&d.borc.stok_ym>BAKED_BORC_YM)||(d.borc.vade_label&&d.borc.vade_label!==BAKED_BORC)));
       const cpiNew=SIM||Boolean(d.live_macro&&d.live_macro.cpi_period&&d.live_macro.cpi_period>BAKED_CPI);
-      if(!budNew&&!borcNew&&!cpiNew)return;
+      const lawNew=Boolean(d.butce_kanunu&&(d.butce_kanunu.rg_hit||d.butce_kanunu.sbb_published));
+      if(!budNew&&!borcNew&&!cpiNew&&!lawNew)return;
 
       const ayUp=String(d.latest_month||'').toLocaleUpperCase('tr-TR');
       const ayAd=AY_CASE[ayUp]||d.latest_month||'Son Ay';
@@ -1046,7 +1047,7 @@ document.querySelectorAll('.mainnav details').forEach(d=>d.addEventListener('tog
       }
 
       /* 2. Üst bildirim çubuğu & zil panelini canlı veriye geçir */
-      const liveId=`live-${yrNum}-${mCnt}-${(d.borc&&d.borc.vade_label)||''}-${(d.live_macro&&d.live_macro.cpi_period)||''}`;
+      const liveId=`live-${yrNum}-${mCnt}-${(d.borc&&(d.borc.stok_ym||d.borc.vade_label))||''}-${(d.live_macro&&d.live_macro.cpi_period)||''}-${lawNew?'rg':''}`;
       let liveTitle='',liveSum='',liveLink='karne.html',liveLinkTxt=`${ayAd} ${yrNum} Bütçe Karnesi →`;
       if(budNew){
         const mDengeTxt=lastM.denge!=null?`${fmtSgnMr(lastM.denge)} ${lastM.denge>=0?'Fazla':'Açık'}`:fmtSgnMr(y.denge);
@@ -1059,9 +1060,15 @@ document.querySelectorAll('.mainnav details').forEach(d=>d.addEventListener('tog
         liveLink='enflasyon.html';liveLinkTxt='Enflasyon sayfasına git →';
       }else if(borcNew){
         const vv=d.borc.vade_vals||[];
-        liveTitle=`HMB ${d.borc.vade_label} Borç Vade Verisi Otomatik Güncellendi`;
-        liveSum=`HMB Kamu Finansmanı (${d.borc.vade_label}): ortalama kalan vade iç borçta ${nf(vv[0]||0,2)} yıl, dış borçta ${nf(vv[1]||0,2)} yıl, toplamda ${nf(vv[2]||0,2)} yıl.`;
+        const bLbl=d.borc.stok_label||d.borc.vade_label||'Güncel';
+        liveTitle=`HMB ${bLbl} Merkezi Yönetim Borç Stoku${d.borc.toplam_bn?' ('+fmtMr(d.borc.toplam_bn)+')':''} Otomatik Güncellendi`;
+        liveSum=`HMB Kamu Finansmanı (${bLbl}): ${d.borc.toplam_bn?'toplam stok '+fmtMr(d.borc.toplam_bn)+' (iç '+fmtMr(d.borc.ic_borc_bn)+', dış '+fmtMr(d.borc.dis_borc_bn)+'; %'+nf(d.borc.tl_pct||0,1)+' TL / %'+nf(d.borc.doviz_pct||0,1)+' döviz), ':''}ortalama kalan vade ${nf(vv[2]||0,2)} yıl (iç ${nf(vv[0]||0,2)} / dış ${nf(vv[1]||0,2)}).`;
         liveLink='borclanma.html';liveLinkTxt='Borçlanma sayfasına git →';
+      }else if(lawNew){
+        const bk=d.butce_kanunu;
+        liveTitle=`${bk.target_year||'2027'} Yılı Bütçe Kanunu Resmî Gazete / SBB\'de Yayımlandı`;
+        liveSum=`Resmî Gazete ve SBB otomatik takipçisi ${bk.target_year||'2027'} Yılı Merkezi Yönetim Bütçe Kanunu yayımını tespit etti. Kesin (A) ve (B) cetveli kalemleri işleniyor.`;
+        liveLink='karne.html';liveLinkTxt='Bütçe Karnesine git →';
       }
       const pop=$('khNotifPop');
       if(pop&&liveTitle){
@@ -1241,7 +1248,7 @@ document.querySelectorAll('.mainnav details').forEach(d=>d.addEventListener('tog
       const MAP={
         'index.html':()=>({t:`${donem} Merkezi Yönetim Bütçesi Canlı Özeti`,c:[...baseSummary(),mkCard(`TCMB USD / EUR (${lm.fx_date||'Canlı'})`,lm.usd_sell?`${nf(lm.usd_sell,2)} / ${nf(lm.eur_sell,2)} TL`:'–',lm.cpi_yoy!=null?`TÜFE (${lm.cpi_period}): %${nf(lm.cpi_yoy,2)}`:'')]}),
         'vergiler.html':()=>({t:`${donem} Merkezi Yönetim Vergi Tahsilatı`,c:[mkCard('Toplam Vergi',fmtMr(y.vergi),`${b.vergi?'Hedefin '+fmtPct(y.vergi,b.vergi)+"'i · ":''}${ayAd}: ${fmtMr(lastM.vergi)}`),recCard('Gelir Vergisi',gd.gelir_v),recCard('Kurumlar Vergisi',gd.kurumlar_v),recCard('Dahilde KDV',gd.dahilde_kdv),recCard('İthalde KDV',gd.ithalde_kdv),recCard('ÖTV Toplam',gd.otv_top)]}),
-        'borclanma.html':()=>({always:borcNew,t:`${donem} Faiz Ödemeleri & HMB Borç Vadesi`,c:[mkCard(`Toplam Faiz (${donem})`,fmtMr(y.faiz),`${b.faiz?'Ödeneğin '+fmtPct(y.faiz,b.faiz)+"'i · ":''}${ayAd}: ${fmtMr(lastM.faiz)}`,'neg'),recCard('İç Borç Faizi',ek.ic_faiz),recCard('Dış Borç Faizi',ek.dis_faiz),d.borc&&d.borc.vade_vals?mkCard(`Ortalama Kalan Vade (${d.borc.vade_label})`,nf(d.borc.vade_vals[2],2)+' yıl',`İç borç ${nf(d.borc.vade_vals[0],2)} yıl · Dış borç ${nf(d.borc.vade_vals[1],2)} yıl`):null]}),
+        'borclanma.html':()=>({always:borcNew,t:`${(d.borc&&d.borc.stok_label)||donem} Borç Stoku, Döviz Yapısı & Faiz Ödemeleri`,c:[d.borc&&d.borc.toplam_bn?mkCard(`Merkezi Borç Stoku (${d.borc.stok_label})`,fmtMr(d.borc.toplam_bn),`İç ${fmtMr(d.borc.ic_borc_bn)} · Dış ${fmtMr(d.borc.dis_borc_bn)}`):null,d.borc&&d.borc.doviz_pct!=null?mkCard(`Döviz / TL Payı (${d.borc.stok_label})`,`%${nf(d.borc.doviz_pct,1)} Döviz`,`TL %${nf(d.borc.tl_pct,1)} · Sabit %${nf(d.borc.sabit_pct||0,1)} / Değ. %${nf(d.borc.degisken_pct||0,1)}`):null,d.borc&&d.borc.vade_vals?mkCard(`Ortalama Kalan Vade (${d.borc.vade_label})`,nf(d.borc.vade_vals[2],2)+' yıl',`İç borç ${nf(d.borc.vade_vals[0],2)} yıl · Dış borç ${nf(d.borc.vade_vals[1],2)} yıl`):null,mkCard(`Toplam Faiz (${donem})`,fmtMr(y.faiz),`${b.faiz?'Ödeneğin '+fmtPct(y.faiz,b.faiz)+"'i · ":''}${ayAd}: ${fmtMr(lastM.faiz)}`,'neg')]}),
         'butce-uygulama.html':()=>({t:`${donem} Ekonomik Sınıflandırma Gerçekleşmesi`,c:[mkCard('Toplam Gider',fmtMr(y.gider),b.gider?`Ödeneğin ${fmtPct(y.gider,b.gider)}'i`:''),mkCard('Personel + SGK Primi',fmtMr(y.personel+sgkYtd),b.personel?`Personel ${fmtPct(y.personel,b.personel)}`:''),mkCard('Cari Transferler',fmtMr(y.cari_transfer),b.cari_transfer?`Ödeneğin ${fmtPct(y.cari_transfer,b.cari_transfer)}'i`:''),mkCard('Sermaye Gideri (Yatırım)',fmtMr(y.sermaye),b.sermaye?`Ödeneğin ${fmtPct(y.sermaye,b.sermaye)}'i`:''),mkCard('Borç Verme',fmtMr(y.borc_verme),b.borc_verme?`Ödeneğin ${fmtPct(y.borc_verme,b.borc_verme)}'i`:''),recCard('Gizli Hizmet (03.4.50)',ek.gizli_hizmet)]}),
         'butce-tahmini.html':()=>({t:`Resmî ${ayAd} ${yrNum} Muhasebat Gerçekleşmesi (Canlı Doğrulama)`,c:[mkCard(`${ayAd} Toplam Gelir`,fmtMr(lastM.gelir),`${donem} kümülatif: ${fmtMr(y.gelir)}`),mkCard(`${ayAd} Vergi Geliri`,fmtMr(lastM.vergi),`${donem} kümülatif: ${fmtMr(y.vergi)}`),mkCard(`${ayAd} Faiz Dışı Gider`,fmtMr(lastM.faiz_haric),`${donem} kümülatif: ${fmtMr(y.faiz_haric)}`),mkCard(`${ayAd} Faiz Gideri`,fmtMr(lastM.faiz),`${donem} kümülatif: ${fmtMr(y.faiz)}`),mkCard(`${ayAd} Bütçe Dengesi`,fmtSgnMr(lastM.denge),`${donem} kümülatif: ${fmtSgnMr(y.denge)}`,lastM.denge<0?'neg':'pos')]}),
         'egitim.html':()=>({t:`${donem} Eğitim Bütçesi Canlı Gerçekleşmesi`,c:[kurumCard('Milli Eğitim Bakanlığı','Milli Eğitim Bakanlığı'),recCard('Eğitim Hizmetleri (Fonksiyonel)',fk['9']),recCard('İlköğretim & Okul Öncesi',fk['9.1']),recCard('Ortaöğretim',fk['9.2']),recCard('Yükseköğretim',fk['9.4'])]}),
@@ -1291,7 +1298,7 @@ document.querySelectorAll('.mainnav details').forEach(d=>d.addEventListener('tog
     }).catch(()=>{});
   };
 
-  const boot=()=>{const ft=document.querySelector('footer');if(ft&&/1[34] Aralık 2026/.test(ft.innerHTML))ft.innerHTML=ft.innerHTML.replace(/1[34] Aralık 2026/,'15 Aralık 2026');
+  const boot=()=>{const ft=document.querySelector('footer');if(ft&&/1[345] Aralık 2026/.test(ft.innerHTML))ft.innerHTML=ft.innerHTML.replace(/1[345] Aralık 2026/,'22 Aralık 2026');
     initHeaderTools();
     initProgress();
     initLiveHmbSync();
