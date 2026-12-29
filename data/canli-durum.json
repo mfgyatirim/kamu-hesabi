@@ -1,17 +1,17 @@
 {
-  "checked_at": "2026-12-28T19:16:17.273Z",
+  "checked_at": "2026-12-29T12:52:11.399Z",
   "fx": {
     "ok": true,
     "status": 200,
     "url": "https://www.tcmb.gov.tr/kurlar/today.xml",
-    "tarih": "28.12.2026",
+    "tarih": "29.12.2026",
     "USD": {
-      "buying": 51.5575,
-      "selling": 51.6504
+      "buying": 51.5831,
+      "selling": 51.6761
     },
     "EUR": {
-      "buying": 55.0729,
-      "selling": 55.1721
+      "buying": 55.0504,
+      "selling": 55.1496
     }
   },
   "cpi": {
