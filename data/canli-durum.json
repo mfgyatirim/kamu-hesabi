@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-31T17:58:58.373Z",
+  "checked_at": "2026-12-31T23:46:08.464Z",
   "fx": {
     "ok": true,
     "status": 200,
@@ -254,49 +254,13 @@
     },
     "butce_kanunu_takip": {
       "ok": true,
-      "target_year": "2027",
+      "target_year": "2028",
       "rg_url": "https://www.resmigazete.gov.tr/",
       "sbb_url": "https://www.sbb.gov.tr/merkezi-yonetim-butce-kanunlari/",
-      "rg_hit": true,
-      "rg_titles": [
-        "lı Resmî Gazete’de, 2027 Yılı Merkezi Yönetim Bütçe Kanunu yayımlanmıştır. 31/12/2026 tarihli ve 33477 2. mükerrer sayılı Resmî Gazete’de, 2",
-        "azete’de, 2025 Yılı Merkezi Yönetim Kesin Hesap Kanunu yayımlanmıştır. 31/12/2026 tarihli ve 33477 3. mükerrer sayılı Resmî Gazete’de, Cumhu"
-      ],
-      "sbb_published": true,
-      "sbb_links": [
-        {
-          "text": "DOC",
-          "href": "https://www.sbb.gov.tr/wp-content/uploads/2026/12/1-2027-Yili-Merkezi-Yonetim-Butce-Kanunu.doc"
-        },
-        {
-          "text": "PDF",
-          "href": "https://www.sbb.gov.tr/wp-content/uploads/2026/12/1-2027-Yili-Merkezi-Yonetim-Butce-Kanunu.pdf"
-        },
-        {
-          "text": "XLS",
-          "href": "https://www.sbb.gov.tr/wp-content/uploads/2026/12/2a-2027-Yili-Genel-Butceli-Idareler-Ekonomik-Kod-Icmali-ile-2028-2029-Gider-Tahminleri.xlsx"
-        },
-        {
-          "text": "PDF",
-          "href": "https://www.sbb.gov.tr/wp-content/uploads/2026/12/2a-2027-Yili-Genel-Butceli-Idareler-Ekonomik-Kod-Icmali-ile-2028-2029-Gider-Tahminleri.pdf"
-        },
-        {
-          "text": "XLS",
-          "href": "https://www.sbb.gov.tr/wp-content/uploads/2026/12/2c-2027-Yili-Ozel-Butceli-Diger-Idareler-Ekonomik-Kod-Icmali-ile-2028-2029-Gider-Tahminleri.xlsx"
-        },
-        {
-          "text": "PDF",
-          "href": "https://www.sbb.gov.tr/wp-content/uploads/2026/12/2c-2027-Yili-Ozel-Butceli-Diger-Idareler-Ekonomik-Kod-Icmali-ile-2028-2029-Gider-Tahminleri.pdf"
-        },
-        {
-          "text": "XLS",
-          "href": "https://www.sbb.gov.tr/wp-content/uploads/2026/12/4-2027-Yili-Vergi-Harcamalari-Listesi_2027Butcesi.xlsx"
-        },
-        {
-          "text": "PDF",
-          "href": "https://www.sbb.gov.tr/wp-content/uploads/2026/12/4-2027-Yili-Vergi-Harcamalari-Listesi_2027Butcesi.pdf"
-        }
-      ]
+      "rg_hit": false,
+      "rg_titles": [],
+      "sbb_published": false,
+      "sbb_links": []
     }
   }
 }
